@@ -1,10 +1,12 @@
 {
   "id": "tftl",
   "name": "Tales from the Loop",
-  "shortName": "TFTL",
+  "shortName": "TftL/TftF",
   "version": "0.1.0",
-  "author": "Brioche Masquée",
-  "descr": "Système pour **Tales from the Loop** (Enfants), avec **Things from the Flood** (Ados) comme réglage de jeu. Mécaniques seulement : Stéréotypes, Règles et objets sont du contenu, livrés en modules.",
-  "shortDescr": "Tales from the Loop et Things from the Flood",
-  "repository": "https://github.com/BriocheMasquee/tftl"
+  "author": "Free League Publishing (game), Brioche Masquée (system)",
+  "descr": "Retro-futuristic science fiction role-playing game set in the 1980s and 1990s: children (*Tales from the Loop*), then teenagers (*Things from the Flood*), facing the mysteries of the Loop.",
+  "shortDescr": "Roleplaying in the '80s/'90s that never was",
+  "repository": "https://github.com/BriocheMasquee/tftl",
+  "website": "https://freeleaguepublishing.com/games/tales-from-the-loop-rpg/",
+  "banner": "images/banner.png"
 }
