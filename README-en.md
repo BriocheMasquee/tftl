@@ -1,5 +1,7 @@
 <div align="center">
 
+  ![Tales from the Loop / Things from the Flood](images/banner.png)
+
   # Tales from the Loop
 
   Game system for [Encounter+](https://itunes.apple.com/us/app/encounter+/id1170693487?ls=1&mt=8)
@@ -14,8 +16,12 @@
 > [!NOTE]
 > This system contains no game content (rules, Types, items, book text, artwork…). It provides the structure the game needs: sheets, views, theme and settings. Content is loaded separately, in modules.
 
-> [!WARNING]
-> Work in progress (0.1.0): nothing has been released yet, so there is no `.system` file to install.
+## Installation
+
+1. Download `tftl.system` from the [latest release](https://github.com/BriocheMasquee/tftl/releases/latest).
+2. Open the file with Encounter+ (Settings, then Import). The system installs and becomes the primary system.
+
+The system requires Encounter+ 5.3.0 or later (interactive sheets).
 
 ## What is *Tales from the Loop*?
 
@@ -39,6 +45,5 @@ Encounter+ 5.3.0 or later (interactive sheets).
 ## Credits and notices
 
 - Unofficial fan project: it is not affiliated with or endorsed by Free League Publishing, Arkhane Asylum Publishing or Simon Stålenhag. *Tales from the Loop* and *Things from the Flood* belong to their respective owners.
-- The logos and the sheet footers reproduce elements from the books, owned by their respective owners.
 - Library icons: see [icons/CREDITS.md](icons/CREDITS.md) ([game-icons.net](https://game-icons.net), CC BY 3.0).
-- The system code is released under the [MIT license](LICENSE); this license does not cover the logos and the book elements mentioned above.
+- The system code is released under the [MIT license](LICENSE); this license does not cover the works and trademarks of their respective owners.

@@ -6,7 +6,8 @@
   "author": "Free League Publishing (game), Brioche Masquée (system)",
   "descr": "Retro-futuristic science fiction role-playing game set in the 1980s and 1990s: children (*Tales from the Loop*), then teenagers (*Things from the Flood*), facing the mysteries of the Loop.",
   "shortDescr": "Roleplaying in the '80s/'90s that never was",
+  "banner": "images/banner.png",
   "repository": "https://github.com/BriocheMasquee/tftl",
-  "website": "https://freeleaguepublishing.com/games/tales-from-the-loop-rpg/",
-  "banner": "images/banner.png"
+  "package": "https://github.com/BriocheMasquee/tftl/releases/latest/download/manifest.json",
+  "website": "https://freeleaguepublishing.com/games/tales-from-the-loop-rpg/"
 }

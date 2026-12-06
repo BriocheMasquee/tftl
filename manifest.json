@@ -1,0 +1,13 @@
+{
+  "id": "tftl",
+  "name": "Tales from the Loop",
+  "type": "system",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "5.3.0"
+  },
+  "download": "https://github.com/BriocheMasquee/tftl/releases/download/0.1.0/tftl.system",
+  "repository": "https://github.com/BriocheMasquee/tftl",
+  "website": "https://freeleaguepublishing.com/games/tales-from-the-loop-rpg/",
+  "description": "Retro-futuristic science fiction role-playing game set in the 1980s and 1990s: children (*Tales from the Loop*), then teenagers (*Things from the Flood*), facing the mysteries of the Loop."
+}
