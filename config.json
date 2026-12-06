@@ -7,12 +7,12 @@
         "bars": [],
         "states": { "defeated": "#1 < 0" }
       },
-      // L'Enfant s'ouvre sur la carte views/kid.html, dont le bouton « Ouvrir la fiche » mène à sheets/official/ (comme sotdl, daggerheart, dragonbane).
+      // L'Enfant s'ouvre sur la carte views/kid.html, dont le bouton « Ouvrir la fiche » mène à sheets/kid/ (comme sotdl, daggerheart, dragonbane).
       // Retour à la vue native (views/kid.json) : supprimer ce bloc `view` et recharger le système.
       "view": {
         "renderer": "html",
         "template": "kid",
-        "sheet": "official"
+        "sheet": "kid"
       },
       // États liés au suivi de combat (modèle sotdl : un drapeau par État dans le schéma, nom = nom de la Règle de type condition, lien explicite `reference` vers cette Règle). Pas d'icône (choix de Pierre).
       "statusEffects": [

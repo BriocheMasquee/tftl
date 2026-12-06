@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
-{# Carte de l'Enfant (vue rapide), option 2 de Pierre (2026-12-06) : gabarit des entités (rail vertical orange/jaune, titre Impact, libellés orange, étiquettes, puces carrées). Styles : styles/default.css (classes tl-card*, tl-k*). Chance, Fierté et États se cochent (SDK). Le bouton « Ouvrir la fiche » mène à sheets/official.
+{# Carte de l'Enfant (vue rapide), option 2 de Pierre (2026-12-06) : gabarit des entités (rail vertical orange/jaune, titre Impact, libellés orange, étiquettes, puces carrées). Styles : styles/default.css (classes tl-card*, tl-k*). Chance, Fierté et États se cochent (SDK). Le bouton « Ouvrir la fiche » mène à sheets/kid.
    Retour à la vue native (views/kid.json) : supprimer le bloc `view` de l'Enfant dans config.json. #}
 <main class="tl-card">
   {# Enfant neuf (ni Stéréotype ni âge) : carte d'accueil avec un grand bouton ; la fiche ouvre alors toute seule la fenêtre de création. #}
@@ -8,7 +8,7 @@
   <div class="tl-kid">
     <div class="tl-krail"><span>{{ 'Entity.Kid' | l }}</span><img class="tl-lr" src="{{ env.systemURL|default: '/' }}images/riksenergi.png" alt=""><img class="tl-lk" src="{{ env.systemURL|default: '/' }}images/krafta.png" alt=""></div>
     <div class="tl-kbody">
-      <div class="tl-khead"><div><h1 class="tl-ktitle" data-text="name">{{ name }}</h1><div class="tl-ksub">{% if data.stereotype.name %}{{ data.stereotype.name }}{% endif %}{% if data.age %}{% if data.stereotype.name %} · {% endif %}{{ data.age }} {{ 'Kid.Years' | l }}{% endif %}</div></div>{% if env.sheetURL %}<a class="tl-open" href="{{ env.sheetURL }}">{{ 'Sheet.Open' | l }}</a>{% else %}<a class="tl-open" href="/sheets/official/?id={{ id }}">{{ 'Sheet.Open' | l }}</a>{% endif %}</div>
+      <div class="tl-khead"><div><h1 class="tl-ktitle" data-text="name">{{ name }}</h1><div class="tl-ksub">{% if data.stereotype.name %}{{ data.stereotype.name }}{% endif %}{% if data.age %}{% if data.stereotype.name %} · {% endif %}{{ data.age }} {{ 'Kid.Years' | l }}{% endif %}</div></div>{% if env.sheetURL %}<a class="tl-open" href="{{ env.sheetURL }}">{{ 'Sheet.Open' | l }}</a>{% else %}<a class="tl-open" href="/sheets/kid/?id={{ id }}">{{ 'Sheet.Open' | l }}</a>{% endif %}</div>
       <div class="tl-kul"></div>
       <div class="tl-kat"><div><b>{{ data.attributes.body | default: 0 }}</b><span>{{ 'Attribute.Body' | l }}</span></div><div><b>{{ data.attributes.tech | default: 0 }}</b><span>{{ 'Attribute.Tech' | l }}</span></div><div><b>{{ data.attributes.heart | default: 0 }}</b><span>{{ 'Attribute.Heart' | l }}</span></div><div><b>{{ data.attributes.mind | default: 0 }}</b><span>{{ 'Attribute.Mind' | l }}</span></div></div>
       <span class="tl-label tl-kl">{{ 'Kid.Skills' | l }}</span>
@@ -26,7 +26,7 @@
     </div>
   </div>
   {% else %}
-  <div class="tl-new">{% if env.sheetURL %}<a class="tl-big" href="{{ env.sheetURL }}">{{ 'Card.StartCreation' | l }}</a>{% else %}<a class="tl-big" href="/sheets/official/?id={{ id }}">{{ 'Card.StartCreation' | l }}</a>{% endif %}</div>
+  <div class="tl-new">{% if env.sheetURL %}<a class="tl-big" href="{{ env.sheetURL }}">{{ 'Card.StartCreation' | l }}</a>{% else %}<a class="tl-big" href="/sheets/kid/?id={{ id }}">{{ 'Card.StartCreation' | l }}</a>{% endif %}</div>
   {% endif %}
 </main>
 {% endblock %}
