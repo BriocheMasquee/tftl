@@ -1,0 +1,44 @@
+{
+  "spacing": 8,
+  "padding": [
+    16
+  ],
+  "views": [
+    {
+      "style": "title",
+      "value": "{{name}}"
+    },
+    {
+      "style": "subtitle",
+      "value": "{{data.type | map: 'NPCType'}}"
+    },
+    {
+      "style": "subtitle",
+      "value": "{% if data.quote %}« {{data.quote}} »{% endif %}"
+    },
+    {
+      "type": "text",
+      "value": "{{descr}}"
+    },
+    {
+      "type": "vStack",
+      "spacing": 2,
+      "views": [
+        {
+          "style": "heading5",
+          "value": "{{'NPC.SpecialAttributes'|l}}"
+        },
+        {
+          "type": "list",
+          "attribute": "data.specialAttributes",
+          "views": [
+            {
+              "type": "text",
+              "value": "• **{{name}} {{level}}**{% if note %} — {{note}}{% endif %}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

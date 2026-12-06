@@ -1,0 +1,15 @@
+{
+  "title": "Entity.Item",
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Item.Bonus",
+          "type": "number",
+          "attribute": "data.bonus"
+        }
+      ]
+    }
+  ]
+}

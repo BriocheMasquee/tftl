@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+{# Vue de l'Objet. Style : styles/default.css. Repli : views/item.json (supprimer le bloc `view` de l'Item dans config.json). #}
+<main class="tl-entity tl-item{% if attributes.ruleset == 'tftf' %} tl-tftf{% endif %}">
+  <div class="tl-rail"><span>{{ 'Item.Title'|l }}</span><img class="tl-lr" src="{{ env.systemURL|default: '/' }}images/riksenergi.png" alt=""><img class="tl-lk" src="{{ env.systemURL|default: '/' }}images/krafta.png" alt=""></div>
+  <div class="tl-body">
+  {% if image %}<img class="tl-fig" src="{{ image|resolvePath }}" alt="">{% endif %}
+  <h1 class="tl-title">{{ name }}</h1>
+  {% if data.bonus %}<div class="tl-bonus"><b>{{ data.bonus }}</b><span>{{ 'Item.BonusDice'|l }}</span></div>{% endif %}
+  {% if descr %}<div class="tl-text">{% markdown %}{{ descr }}{% endmarkdown %}</div>{% endif %}
+  {% if sourceFormatted %}<div class="tl-source">{% include "source.html" %}</div>{% endif %}
+  </div>
+</main>
+{% endblock %}

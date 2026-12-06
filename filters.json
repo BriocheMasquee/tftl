@@ -1,0 +1,178 @@
+{
+  "NPC": {
+    "params": [
+      {
+        "attribute": "data.type",
+        "attributeType": "NPCType",
+        "title": "Common.Type"
+      },
+      {
+        "attribute": "sources.name",
+        "title": "Common.Source",
+        "dynamic": true
+      }
+    ],
+    "group": [
+      {
+        "attribute": "data.type",
+        "attributeType": "NPCType",
+        "title": "Common.Type"
+      }
+    ],
+    "sort": [
+      {
+        "attribute": "name",
+        "title": "Common.Name"
+      }
+    ]
+  },
+  "Type": {
+    "params": [
+      {
+        "attribute": "attributes.ruleset",
+        "attributeType": "Ruleset",
+        "title": "Type.Ruleset"
+      },
+      {
+        "attribute": "data.keySkills.skills",
+        "attributeType": "Skill",
+        "title": "Type.KeySkills"
+      },
+      {
+        "attribute": "sources.name",
+        "title": "Common.Source",
+        "dynamic": true
+      }
+    ],
+    "group": [],
+    "sort": [
+      {
+        "attribute": "name",
+        "title": "Common.Name"
+      }
+    ]
+  },
+  "Rule": {
+    "params": [
+      {
+        "attribute": "attributes.ruleset",
+        "attributeType": "Ruleset",
+        "title": "Type.Ruleset"
+      },
+      {
+        "attribute": "type",
+        "attributeType": "RuleType",
+        "title": "Common.Type"
+      },
+      {
+        "attribute": "sources.name",
+        "title": "Common.Source",
+        "dynamic": true
+      }
+    ],
+    "group": [
+      {
+        "attribute": "type",
+        "attributeType": "RuleType",
+        "title": "Common.Type"
+      }
+    ],
+    "sort": [
+      {
+        "attribute": "name",
+        "title": "Common.Name"
+      }
+    ]
+  },
+  "Item": {
+    "params": [
+      {
+        "attribute": "data.bonus",
+        "title": "Item.Bonus",
+        "dynamic": true
+      },
+      {
+        "attribute": "sources.name",
+        "title": "Common.Source",
+        "dynamic": true
+      }
+    ],
+    "group": [],
+    "sort": [
+      {
+        "attribute": "name",
+        "title": "Common.Name"
+      },
+      {
+        "attribute": "data.bonus",
+        "title": "Item.Bonus"
+      }
+    ]
+  },
+  "Kid": {
+    "params": [
+      {
+        "attribute": "data.stereotype.name",
+        "title": "Entity.Type",
+        "dynamic": true
+      },
+      {
+        "attribute": "data.age",
+        "title": "Kid.Age",
+        "dynamic": true
+      }
+    ],
+    "group": [],
+    "sort": [
+      {
+        "attribute": "name",
+        "title": "Common.Name"
+      },
+      {
+        "attribute": "data.age",
+        "title": "Kid.Age"
+      }
+    ]
+  },
+  "Table": {
+    "params": [
+      {
+        "attribute": "sources.name",
+        "title": "Common.Source",
+        "dynamic": true
+      }
+    ],
+    "group": [],
+    "sort": [
+      {
+        "attribute": "name",
+        "title": "Common.Name"
+      }
+    ]
+  },
+  "Teen": {
+    "params": [
+      {
+        "attribute": "data.stereotype.name",
+        "title": "Entity.Type",
+        "dynamic": true
+      },
+      {
+        "attribute": "data.age",
+        "title": "Kid.Age",
+        "dynamic": true
+      }
+    ],
+    "group": [],
+    "sort": [
+      {
+        "attribute": "name",
+        "title": "Common.Name"
+      },
+      {
+        "attribute": "data.age",
+        "title": "Kid.Age"
+      }
+    ]
+  }
+}

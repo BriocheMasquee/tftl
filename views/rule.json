@@ -1,0 +1,50 @@
+{
+  "spacing": 8,
+  "padding": [
+    16
+  ],
+  "views": [
+    {
+      "style": "ruleTitle",
+      "value": "{{name}}"
+    },
+    {
+      "type": "hStack",
+      "views": [
+        {
+          "type": "divider",
+          "bgColor": "#F28801",
+          "height": 5,
+          "width": 56
+        },
+        {
+          "type": "spacer"
+        }
+      ]
+    },
+    {
+      "type": "hStack",
+      "visibleIf": "{{type}}",
+      "views": [
+        {
+          "style": "ruleTag",
+          "value": "{{ type | map: 'RuleType' | l }}"
+        },
+        {
+          "type": "spacer"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "value": "{{descr}}"
+    },
+    {
+      "type": "text",
+      "style": "source",
+      "alignment": "trailing",
+      "value": "{{'Common.Source'|l}} : {{ sourceFormatted }}",
+      "visibleIf": "{{sourceFormatted}}"
+    }
+  ]
+}

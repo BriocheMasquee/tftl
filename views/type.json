@@ -1,0 +1,135 @@
+{
+  "spacing": 8,
+  "padding": [
+    16
+  ],
+  "views": [
+    {
+      "style": "title",
+      "value": "{{name}}"
+    },
+    {
+      "type": "text",
+      "value": "{{descr}}"
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "text",
+      "value": "**{{'Type.KeySkills'|l}}** : {% for s in data.keySkills.skills %}{{ s | map: 'Skill' }}{% if forloop.last %}{% else %}, {% endif %}{% endfor %}"
+    },
+    {
+      "type": "vStack",
+      "spacing": 2,
+      "views": [
+        {
+          "style": "heading5",
+          "value": "{{'Type.IconicItems'|l}}"
+        },
+        {
+          "type": "text",
+          "value": "{{data.iconicItems}}"
+        }
+      ]
+    },
+    {
+      "type": "vStack",
+      "spacing": 2,
+      "views": [
+        {
+          "style": "heading5",
+          "value": "{{'Type.Problems'|l}}"
+        },
+        {
+          "type": "text",
+          "value": "{{data.problems}}"
+        }
+      ]
+    },
+    {
+      "type": "vStack",
+      "spacing": 2,
+      "views": [
+        {
+          "style": "heading5",
+          "value": "{{'Type.Drives'|l}}"
+        },
+        {
+          "type": "text",
+          "value": "{{data.drives}}"
+        }
+      ]
+    },
+    {
+      "type": "vStack",
+      "spacing": 2,
+      "views": [
+        {
+          "style": "heading5",
+          "value": "{{'Type.Prides'|l}}"
+        },
+        {
+          "type": "text",
+          "value": "{{data.prides}}"
+        }
+      ]
+    },
+    {
+      "type": "vStack",
+      "spacing": 2,
+      "views": [
+        {
+          "style": "heading5",
+          "value": "{{'Type.KidRelations'|l}}"
+        },
+        {
+          "type": "text",
+          "value": "{{data.kidRelations}}"
+        }
+      ]
+    },
+    {
+      "type": "vStack",
+      "spacing": 2,
+      "views": [
+        {
+          "style": "heading5",
+          "value": "{{'Type.NPCRelations'|l}}"
+        },
+        {
+          "type": "text",
+          "value": "{{data.npcRelations}}"
+        }
+      ]
+    },
+    {
+      "type": "vStack",
+      "spacing": 2,
+      "views": [
+        {
+          "style": "heading5",
+          "value": "{{'Type.Anchors'|l}}"
+        },
+        {
+          "type": "text",
+          "value": "{{data.anchors}}"
+        }
+      ]
+    },
+    {
+      "type": "vStack",
+      "spacing": 2,
+      "views": [
+        {
+          "style": "heading5",
+          "value": "{{'Type.Names'|l}}"
+        },
+        {
+          "type": "text",
+          "value": "{{data.names}}"
+        }
+      ]
+    }
+  ]
+}

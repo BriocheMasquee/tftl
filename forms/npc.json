@@ -1,0 +1,39 @@
+{
+  "title": "Entity.NPC",
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Common.Type",
+          "type": "picker",
+          "attribute": "data.type",
+          "attributeType": "NPCType"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "NPC.Quote",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "data.quote",
+          "placeholder": "NPC.Quote"
+        }
+      ]
+    },
+    {
+      "title": "NPC.SpecialAttributes",
+      "type": "list",
+      "attribute": "data.specialAttributes",
+      "custom": {
+        "itemDetail": "{{ 'NPC.Difficulty' | l }} {{ level }}"
+      },
+      "form": {
+        "title": "NPC.SpecialAttribute",
+        "partial": "special-attribute"
+      }
+    }
+  ]
+}

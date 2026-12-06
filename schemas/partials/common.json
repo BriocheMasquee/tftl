@@ -1,0 +1,14 @@
+{
+  "Relationship": {
+    "name": "string",
+    "text": "text"
+  },
+  "Scar": {
+    "name": "string",
+    "accepted": "boolean"
+  },
+  "Hook": {
+    "name": "string",
+    "text": "text"
+  }
+}

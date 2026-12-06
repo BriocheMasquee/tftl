@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+{# Carte de l'Enfant (vue rapide), option 2 de Pierre (2026-12-06) : gabarit des entités (rail vertical orange/jaune, titre Impact, libellés orange, étiquettes, puces carrées). Styles : styles/default.css (classes tl-card*, tl-k*). Chance, Fierté et États se cochent (SDK). Le bouton « Ouvrir la fiche » mène à sheets/official.
+   Retour à la vue native (views/kid.json) : supprimer le bloc `view` de l'Enfant dans config.json. #}
+<main class="tl-card">
+  {# Enfant neuf (ni Stéréotype ni âge) : carte d'accueil avec un grand bouton ; la fiche ouvre alors toute seule la fenêtre de création. #}
+  {% if data.stereotype.name or data.age %}
+  <div class="tl-kid">
+    <div class="tl-krail"><span>{{ 'Entity.Kid' | l }}</span><img class="tl-lr" src="{{ env.systemURL|default: '/' }}images/riksenergi.png" alt=""><img class="tl-lk" src="{{ env.systemURL|default: '/' }}images/krafta.png" alt=""></div>
+    <div class="tl-kbody">
+      <div class="tl-khead"><div><h1 class="tl-ktitle" data-text="name">{{ name }}</h1><div class="tl-ksub">{% if data.stereotype.name %}{{ data.stereotype.name }}{% endif %}{% if data.age %}{% if data.stereotype.name %} · {% endif %}{{ data.age }} {{ 'Kid.Years' | l }}{% endif %}</div></div>{% if env.sheetURL %}<a class="tl-open" href="{{ env.sheetURL }}">{{ 'Sheet.Open' | l }}</a>{% else %}<a class="tl-open" href="/sheets/official/?id={{ id }}">{{ 'Sheet.Open' | l }}</a>{% endif %}</div>
+      <div class="tl-kul"></div>
+      <div class="tl-kat"><div><b>{{ data.attributes.body | default: 0 }}</b><span>{{ 'Attribute.Body' | l }}</span></div><div><b>{{ data.attributes.tech | default: 0 }}</b><span>{{ 'Attribute.Tech' | l }}</span></div><div><b>{{ data.attributes.heart | default: 0 }}</b><span>{{ 'Attribute.Heart' | l }}</span></div><div><b>{{ data.attributes.mind | default: 0 }}</b><span>{{ 'Attribute.Mind' | l }}</span></div></div>
+      <span class="tl-label tl-kl">{{ 'Kid.Skills' | l }}</span>
+      <div class="tl-fams"><div class="tl-fam"><span class="tl-fl">{{ 'Attribute.Body' | l }}</span><div class="tl-tags"><span class="tl-tag{% if data.skills.move == nil or data.skills.move == 0 %} z{% endif %}{% for s in data.stereotype.keySkills.skills %}{% if s == 'move' %} k{% endif %}{% endfor %}">{{ 'Skill.Move' | l }} {{ data.skills.move | default: 0 }}</span><span class="tl-tag{% if data.skills.force == nil or data.skills.force == 0 %} z{% endif %}{% for s in data.stereotype.keySkills.skills %}{% if s == 'force' %} k{% endif %}{% endfor %}">{{ 'Skill.Force' | l }} {{ data.skills.force | default: 0 }}</span><span class="tl-tag{% if data.skills.sneak == nil or data.skills.sneak == 0 %} z{% endif %}{% for s in data.stereotype.keySkills.skills %}{% if s == 'sneak' %} k{% endif %}{% endfor %}">{{ 'Skill.Sneak' | l }} {{ data.skills.sneak | default: 0 }}</span></div></div><div class="tl-fam"><span class="tl-fl">{{ 'Attribute.Tech' | l }}</span><div class="tl-tags"><span class="tl-tag{% if data.skills.calculate == nil or data.skills.calculate == 0 %} z{% endif %}{% for s in data.stereotype.keySkills.skills %}{% if s == 'calculate' %} k{% endif %}{% endfor %}">{{ 'Skill.Calculate' | l }} {{ data.skills.calculate | default: 0 }}</span><span class="tl-tag{% if data.skills.tinker == nil or data.skills.tinker == 0 %} z{% endif %}{% for s in data.stereotype.keySkills.skills %}{% if s == 'tinker' %} k{% endif %}{% endfor %}">{{ 'Skill.Tinker' | l }} {{ data.skills.tinker | default: 0 }}</span><span class="tl-tag{% if data.skills.program == nil or data.skills.program == 0 %} z{% endif %}{% for s in data.stereotype.keySkills.skills %}{% if s == 'program' %} k{% endif %}{% endfor %}">{{ 'Skill.Program' | l }} {{ data.skills.program | default: 0 }}</span></div></div><div class="tl-fam"><span class="tl-fl">{{ 'Attribute.Heart' | l }}</span><div class="tl-tags"><span class="tl-tag{% if data.skills.lead == nil or data.skills.lead == 0 %} z{% endif %}{% for s in data.stereotype.keySkills.skills %}{% if s == 'lead' %} k{% endif %}{% endfor %}">{{ 'Skill.Lead' | l }} {{ data.skills.lead | default: 0 }}</span><span class="tl-tag{% if data.skills.charm == nil or data.skills.charm == 0 %} z{% endif %}{% for s in data.stereotype.keySkills.skills %}{% if s == 'charm' %} k{% endif %}{% endfor %}">{{ 'Skill.Charm' | l }} {{ data.skills.charm | default: 0 }}</span><span class="tl-tag{% if data.skills.contact == nil or data.skills.contact == 0 %} z{% endif %}{% for s in data.stereotype.keySkills.skills %}{% if s == 'contact' %} k{% endif %}{% endfor %}">{{ 'Skill.Contact' | l }} {{ data.skills.contact | default: 0 }}</span></div></div><div class="tl-fam"><span class="tl-fl">{{ 'Attribute.Mind' | l }}</span><div class="tl-tags"><span class="tl-tag{% if data.skills.comprehend == nil or data.skills.comprehend == 0 %} z{% endif %}{% for s in data.stereotype.keySkills.skills %}{% if s == 'comprehend' %} k{% endif %}{% endfor %}">{{ 'Skill.Comprehend' | l }} {{ data.skills.comprehend | default: 0 }}</span><span class="tl-tag{% if data.skills.investigate == nil or data.skills.investigate == 0 %} z{% endif %}{% for s in data.stereotype.keySkills.skills %}{% if s == 'investigate' %} k{% endif %}{% endfor %}">{{ 'Skill.Investigate' | l }} {{ data.skills.investigate | default: 0 }}</span><span class="tl-tag{% if data.skills.empathize == nil or data.skills.empathize == 0 %} z{% endif %}{% for s in data.stereotype.keySkills.skills %}{% if s == 'empathize' %} k{% endif %}{% endfor %}">{{ 'Skill.Empathize' | l }} {{ data.skills.empathize | default: 0 }}</span></div></div></div>
+      <span class="tl-label tl-kl">{{ 'Card.Reserves' | l }}</span>
+      <div class="tl-kres">
+        <span><b>{{ 'Kid.Luck' | l }}</b><span class="tl-pips" data-count="data.luck" data-max="view.data.luckMax"><input type="checkbox" aria-label="{{ 'Kid.Luck' | l }} 1"{% if data.luck >= 1 %} checked{% endif %}><input type="checkbox" aria-label="{{ 'Kid.Luck' | l }} 2"{% if data.luck >= 2 %} checked{% endif %}><input type="checkbox" aria-label="{{ 'Kid.Luck' | l }} 3"{% if data.luck >= 3 %} checked{% endif %}><input type="checkbox" aria-label="{{ 'Kid.Luck' | l }} 4"{% if data.luck >= 4 %} checked{% endif %}><input type="checkbox" aria-label="{{ 'Kid.Luck' | l }} 5"{% if data.luck >= 5 %} checked{% endif %}></span></span>
+        <span><b>{{ 'Kid.Xp' | l }}</b>{{ data.xp | default: 0 }} / 10</span>
+        <span><b>{{ 'Kid.Pride' | l }}</b><label class="tl-tog tl-pride"><input type="checkbox" data-bind="data.pride.used"{% if data.pride.used %} checked{% endif %}><span class="off">{{ 'Card.PrideReady' | l }}</span><span class="on">{{ 'Card.PrideSpent' | l }}</span></label></span>
+      </div>
+      <span class="tl-label tl-kl">{{ 'Kid.Conditions' | l }}</span>
+      <div class="tl-tags"><label class="tl-tog"><input type="checkbox" data-bind="data.conditions.upset"{% if data.conditions.upset %} checked{% endif %}><span>{{ 'State.Upset' | l }}</span></label><label class="tl-tog"><input type="checkbox" data-bind="data.conditions.scared"{% if data.conditions.scared %} checked{% endif %}><span>{{ 'State.Scared' | l }}</span></label><label class="tl-tog"><input type="checkbox" data-bind="data.conditions.exhausted"{% if data.conditions.exhausted %} checked{% endif %}><span>{{ 'State.Exhausted' | l }}</span></label><label class="tl-tog"><input type="checkbox" data-bind="data.conditions.injured"{% if data.conditions.injured %} checked{% endif %}><span>{{ 'State.Injured' | l }}</span></label><label class="tl-tog"><input type="checkbox" data-bind="data.conditions.broken"{% if data.conditions.broken %} checked{% endif %}><span>{{ 'State.Broken' | l }}</span></label></div>
+      {% if data.pride.text or data.problem or data.drive or data.fetishItem or data.anchor %}<span class="tl-label tl-kl">{{ 'Card.Character' | l }}</span>{% endif %}
+      {% if data.pride.text %}<div class="tl-tx"><small>{{ 'Kid.Pride' | l }}</small>{{ data.pride.text }}</div>{% endif %}{% if data.problem %}<div class="tl-tx"><small>{{ 'Kid.Problem' | l }}</small>{{ data.problem }}</div>{% endif %}{% if data.drive %}<div class="tl-tx"><small>{{ 'Kid.Drive' | l }}</small>{{ data.drive }}</div>{% endif %}{% if data.fetishItem %}<div class="tl-tx"><small>{{ 'Kid.FetishItem' | l }}</small>{{ data.fetishItem }}</div>{% endif %}{% if data.anchor %}<div class="tl-tx"><small>{{ 'Kid.Anchor' | l }}</small>{{ data.anchor }}</div>{% endif %}
+    </div>
+  </div>
+  {% else %}
+  <div class="tl-new">{% if env.sheetURL %}<a class="tl-big" href="{{ env.sheetURL }}">{{ 'Card.StartCreation' | l }}</a>{% else %}<a class="tl-big" href="/sheets/official/?id={{ id }}">{{ 'Card.StartCreation' | l }}</a>{% endif %}</div>
+  {% endif %}
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(() => {
+  // États, points de Chance et Fierté se cochent sur la carte comme sur la fiche (SDK : data-count / data-bind) ; les textes viennent du gabarit
+  EP.configure({ labels: false })
+  const kid = EP.entity
+  kid.addEventListener("error", (event) => {
+    console.warn("kid changes refused:", event.detail.errors.map((error) => error.message).join("; "))
+  })
+  // un changement fait ailleurs (fiche, assistant) que les éléments liés n'affichent pas redessine <main>
+  EP.bind(document, kid, { refresh: "main" })
+})()
+</script>
+{% endblock %}

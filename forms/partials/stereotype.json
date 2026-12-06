@@ -1,0 +1,46 @@
+{
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "placeholder": "Common.Name",
+          "attribute": "name"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Type.KeySkills",
+          "type": "form",
+          "attribute": "keySkills",
+          "text": "{% for s in data.stereotype.keySkills.skills %}{{ s | map: 'Skill' }}{% if forloop.last %}{% else %}, {% endif %}{% endfor %}",
+          "form": {
+            "title": "Type.KeySkills",
+            "sections": [
+              {
+                "type": "multiPicker",
+                "title": "Type.KeySkills",
+                "attribute": "skills",
+                "attributeType": "Skill"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Entity.Type",
+          "type": "reference",
+          "attribute": "reference",
+          "attributeType": "Type"
+        }
+      ]
+    }
+  ]
+}

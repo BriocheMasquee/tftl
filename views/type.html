@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+{# Vue du Stéréotype (générée par outils/generer-vue-type.py). Style : styles/default.css. Repli : views/type.json (supprimer le bloc `view` du Type dans config.json). #}
+<main class="tl-entity tl-type{% if attributes.ruleset == 'tftf' %} tl-tftf{% endif %}">
+  <div class="tl-rail"><span>{{ 'Entity.Type'|l }}</span><img class="tl-lr" src="{{ env.systemURL|default: '/' }}images/riksenergi.png" alt=""><img class="tl-lk" src="{{ env.systemURL|default: '/' }}images/krafta.png" alt=""></div>
+  <div class="tl-body">
+  {% if image %}<img class="tl-fig" src="{{ image|resolvePath }}" alt="">{% endif %}
+  <h1 class="tl-title">{{ name }}</h1>
+  {% if descr %}<p class="tl-intro">{{ descr }}</p>{% endif %}
+  {% if data.keySkills.skills %}<div class="tl-keys"><span class="tl-label">{{ 'Type.KeySkills'|l }}</span><div class="tl-tags">{% for s in data.keySkills.skills %}<a class="tl-tag" href="/skill/{% if attributes.ruleset == 'tftf' %}tftf-{% else %}tftl-{% endif %}{% if s == 'move' %}agilite{% elif s == 'force' %}force{% elif s == 'sneak' %}furtivite{% elif s == 'calculate' %}analyse{% elif s == 'tinker' %}bricolage{% elif s == 'program' %}programmation{% elif s == 'lead' %}charisme{% elif s == 'charm' %}charme{% elif s == 'contact' %}reseau{% elif s == 'comprehend' %}comprehension{% elif s == 'investigate' %}decouverte{% elif s == 'empathize' %}empathie{% endif %}/{% if attributes.ruleset == 'tftf' %}tftf{% else %}tftl{% endif %}">{{ s|map: 'Skill' }}</a>{% endfor %}</div></div>{% endif %}
+  {% if data.iconicItems %}
+  <section class="tl-sec"><h2>{{ 'Type.IconicItems'|l }}</h2><p class="tl-hint">{{ 'Type.PickOne'|l }}</p>
+    <div class="tl-list">{{ data.iconicItems }}</div>
+  </section>
+  {% endif %}
+  {% if data.problems %}
+  <section class="tl-sec"><h2>{{ 'Type.Problems'|l }}</h2><p class="tl-hint">{{ 'Type.PickOne'|l }}</p>
+    <div class="tl-list">{{ data.problems }}</div>
+  </section>
+  {% endif %}
+  {% if data.drives %}
+  <section class="tl-sec"><h2>{{ 'Type.Drives'|l }}</h2><p class="tl-hint">{{ 'Type.PickOneF'|l }}</p>
+    <div class="tl-list">{{ data.drives }}</div>
+  </section>
+  {% endif %}
+  {% if data.prides %}
+  <section class="tl-sec"><h2>{{ 'Type.Prides'|l }}</h2><p class="tl-hint">{{ 'Type.PickOneF'|l }}</p>
+    <div class="tl-list">{{ data.prides }}</div>
+  </section>
+  {% endif %}
+  {% if data.shames %}
+  <section class="tl-sec"><h2>{{ 'Type.Shames'|l }}</h2><p class="tl-hint">{{ 'Type.PickOneF'|l }}</p>
+    <div class="tl-list">{{ data.shames }}</div>
+  </section>
+  {% endif %}
+  {% if data.kidRelations %}
+  <section class="tl-sec"><h2>{{ 'Type.KidRelations'|l }}</h2><p class="tl-hint">{{ 'Type.PickPerKid'|l }}</p>
+    <div class="tl-list">{{ data.kidRelations }}</div>
+  </section>
+  {% endif %}
+  {% if data.npcRelations %}
+  <section class="tl-sec"><h2>{{ 'Type.NPCRelations'|l }}</h2><p class="tl-hint">{{ 'Type.PickTwo'|l }}</p>
+    <div class="tl-list">{{ data.npcRelations }}</div>
+  </section>
+  {% endif %}
+  {% if data.anchors %}
+  <section class="tl-sec"><h2>{{ 'Type.Anchors'|l }}</h2><p class="tl-hint">{{ 'Type.PickOne'|l }}</p>
+    <div class="tl-list">{{ data.anchors }}</div>
+  </section>
+  {% endif %}
+  {% if data.names %}
+  <section class="tl-sec"><h2>{{ 'Type.Names'|l }}</h2><p class="tl-hint">{{ 'Type.PickOne'|l }}</p>
+    <div class="tl-list">{{ data.names }}</div>
+  </section>
+  {% endif %}
+  {% if sourceFormatted %}<div class="tl-source">{% include "source.html" %}</div>{% endif %}
+  </div>
+</main>
+<script>
+  /* Chaque proposition est sur sa ligne : on découpe, on met une puce, et on met en italique les alternatives [entre crochets]. */
+  (function () {
+    document.querySelectorAll('.tl-list').forEach(function (box) {
+      var lines = box.textContent.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+      var ul = document.createElement('ul');
+      lines.forEach(function (line) {
+        var li = document.createElement('li');
+        line.split(/(\[[^\]]*\])/).forEach(function (part) {
+          if (!part) { return; }
+          if (part.charAt(0) === '[' && part.charAt(part.length - 1) === ']') {
+            var em = document.createElement('em'); em.className = 'tl-alt'; em.textContent = part; li.appendChild(em);
+          } else { li.appendChild(document.createTextNode(part)); }
+        });
+        ul.appendChild(li);
+      });
+      box.textContent = ''; box.appendChild(ul); box.classList.add('tl-done');
+    });
+  })();
+</script>
+{% endblock %}

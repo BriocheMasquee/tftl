@@ -1,0 +1,57 @@
+[
+  {
+    "name": "Kid",
+    "label": "kid",
+    "collection": {
+      "label": "kids"
+    },
+    "loadable": true,
+    "standalone": true
+  },
+  {
+    "name": "Teen",
+    "label": "teen",
+    "collection": {
+      "label": "teens"
+    },
+    "loadable": true,
+    "standalone": true
+  },
+  {
+    "name": "NPC",
+    "label": "npc",
+    "collection": {
+      "label": "npcs"
+    },
+    "loadable": true
+  },
+  {
+    "name": "Type",
+    "label": "type",
+    "collection": {
+      "label": "types"
+    }
+  },
+  {
+    "name": "Item",
+    "label": "item",
+    "collection": {
+      "label": "items"
+    }
+  },
+  {
+    "name": "Rule",
+    "label": "rule",
+    "collection": {
+      "label": "rules"
+    },
+    "dynamic": true
+  },
+  {
+    "name": "Table",
+    "label": "table",
+    "collection": {
+      "label": "tables"
+    }
+  }
+]

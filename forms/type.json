@@ -1,0 +1,127 @@
+{
+  "title": "Entity.Type",
+  "sections": [
+    {
+      "type": "group",
+      "title": "Type.KeySkills",
+      "fields": [
+        {
+          "title": "Type.KeySkills",
+          "type": "form",
+          "attribute": "data.keySkills",
+          "text": "{% for s in data.keySkills.skills %}{{ s | map: 'Skill' }}{% if forloop.last %}{% else %}, {% endif %}{% endfor %}",
+          "form": {
+            "title": "Type.KeySkills",
+            "sections": [
+              {
+                "type": "multiPicker",
+                "title": "Type.KeySkills",
+                "attribute": "skills",
+                "attributeType": "Skill"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Type.IconicItems",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "data.iconicItems",
+          "placeholder": "Type.OnePerLine"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Type.Problems",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "data.problems",
+          "placeholder": "Type.OnePerLine"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Type.Drives",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "data.drives",
+          "placeholder": "Type.OnePerLine"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Type.Prides",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "data.prides",
+          "placeholder": "Type.OnePerLine"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Type.Shames",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "data.shames",
+          "placeholder": "Type.OnePerLine"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Type.KidRelations",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "data.kidRelations",
+          "placeholder": "Type.OnePerLine"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Type.NPCRelations",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "data.npcRelations",
+          "placeholder": "Type.OnePerLine"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Type.Anchors",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "data.anchors",
+          "placeholder": "Type.OnePerLine"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Type.Names",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "data.names",
+          "placeholder": "Type.NamesHint"
+        }
+      ]
+    }
+  ]
+}

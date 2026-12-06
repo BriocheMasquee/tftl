@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+{# Vue du PNJ. Style : styles/default.css. Repli : views/npc.json (supprimer le bloc `view` du NPC dans config.json). #}
+<main class="tl-entity tl-npc{% if attributes.ruleset == 'tftf' %} tl-tftf{% endif %}">
+  <div class="tl-rail"><span>{{ 'NPC.Title'|l }}</span><img class="tl-lr" src="{{ env.systemURL|default: '/' }}images/riksenergi.png" alt=""><img class="tl-lk" src="{{ env.systemURL|default: '/' }}images/krafta.png" alt=""></div>
+  <div class="tl-body">
+  {% if image %}<img class="tl-fig" src="{{ image|resolvePath }}" alt="">{% endif %}
+  <h1 class="tl-title">{{ name }}</h1>
+  {% if data.type %}<div class="tl-keys"><div class="tl-tags"><span class="tl-tag">{{ data.type|map: 'NPCType' }}</span></div></div>{% endif %}
+  {% if data.quote %}<p class="tl-quote">« {{ data.quote }} »</p>{% endif %}
+  {% if descr %}<div class="tl-text">{% markdown %}{{ descr }}{% endmarkdown %}</div>{% endif %}
+  {% if data.specialAttributes %}
+  <section class="tl-sec"><h2>{{ 'NPC.SpecialAttributes'|l }}</h2>
+    {% for a in data.specialAttributes %}<div class="tl-special"><span class="nm">{{ a.name }}</span>{% if a.level %}<span class="lvl">{{ a.level }}</span>{% endif %}{% if a.note %}<span class="nt">{{ a.note }}</span>{% endif %}</div>{% endfor %}
+  </section>
+  {% endif %}
+  {% if sourceFormatted %}<div class="tl-source">{% include "source.html" %}</div>{% endif %}
+  </div>
+</main>
+{% endblock %}

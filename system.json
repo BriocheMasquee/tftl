@@ -1,0 +1,10 @@
+{
+  "id": "tftl",
+  "name": "Tales from the Loop",
+  "shortName": "TFTL",
+  "version": "0.1.0",
+  "author": "Brioche Masquée",
+  "descr": "Système pour **Tales from the Loop** (Enfants), avec **Things from the Flood** (Ados) comme réglage de jeu. Mécaniques seulement : Stéréotypes, Règles et objets sont du contenu, livrés en modules.",
+  "shortDescr": "Tales from the Loop et Things from the Flood",
+  "repository": "https://github.com/BriocheMasquee/tftl"
+}

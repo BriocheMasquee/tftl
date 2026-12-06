@@ -1,0 +1,1107 @@
+<!doctype html>
+<html lang="fr">
+<!--
+  Fiche d'Enfant « officielle » TFTL, d'après la fiche de PJ du livre de règles VF (PDF p. 192).
+  FICHIER GÉNÉRÉ par outils/generer-fiche-officielle.py : modifier le script, pas ce fichier.
+  Étape 5c-2 : nombres, cases et textes modifiables (Stéréotype et Objets : étape 5c-3) ; aucun jet.
+  Modèle de SotDL : les champs de texte sont créés UNE fois et liés par EP.field ; seules les parties calculées sont redessinées.
+  Adresse : /sheets/official/?id=<id>.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-t="Sheet.PageTitle"></title>
+<style>
+:root{--or:#F28801;--c1:#FDE5D2;--c2:#F9BD8D;--bloc:#FFFAF2;--fet:#FEDD9E;--bord:#1b1b1b}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:#2a2a2a}
+body{margin:0;padding:14px;font-family:"Archivo Narrow","Arial Narrow",Arial,sans-serif;color:#111}
+.page{max-width:940px;margin:0 auto;background:#fff;padding:16px 18px 20px}
+.title{font:900 50px/1 Impact,"Arial Black",sans-serif;color:var(--or);text-transform:uppercase;letter-spacing:1px;margin:2px 0 14px;text-align:center}
+.cols{display:grid;grid-template-columns:minmax(236px,31%) 1fr;gap:14px;align-items:stretch}
+.cols>div{display:flex;flex-direction:column;min-width:0}
+.cols>div>.sec:last-child{flex:1;margin-bottom:0;display:flex;flex-direction:column}
+.cols>div>.sec:last-child>textarea{flex:1;height:auto!important;min-height:132px}
+.cols>div>.sec:last-child>.xp{flex:1}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.title{font-size:34px}.logo2{padding-right:0;flex-wrap:wrap}.logo2 .wizmenu{position:static;width:100%;justify-content:flex-start}.portrait{width:64px;height:80px}.logo2 input{font-size:34px}}
+.sec{border:2px solid var(--bord);box-shadow:3px 3px 0 #777;margin-bottom:14px;background:var(--bloc)}
+.sec>h2{margin:0;background:#000;color:#fff;font:900 15px/1 Arial,sans-serif;text-transform:uppercase;padding:7px 10px;display:flex;justify-content:space-between;align-items:baseline}
+.sec>h2 small{font-size:9px;letter-spacing:.5px}
+.sec>h2 .pts{font:italic 700 12px Arial,sans-serif;text-transform:none;letter-spacing:0;color:var(--or)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:4px 8px;border-top:1px solid #999;min-height:32px}
+.row.r0{background:var(--c1)}.row.r1{background:var(--c2)}
+.lab{font:700 13px Arial,sans-serif;flex:1;min-width:0}
+.box{width:42px;height:24px;background:#fff;border:1px solid #777;box-shadow:2px 2px 0 #888;text-align:center;font:700 15px/22px Arial,sans-serif;flex:none}
+.box.zero{color:#bbb}.box.sm{width:44px;height:22px}
+.cbs{display:flex;gap:5px}
+.cb{width:22px;height:22px;background:#fff;border:1px solid #777;box-shadow:2px 2px 0 #888;text-align:center;font:700 14px/20px Arial,sans-serif;flex:none}
+.cb.off{background:#ddd;border-color:#bbb;box-shadow:none}
+.xp{background:var(--c2);padding:8px;border-top:1px solid #999}
+.id{display:grid;grid-template-columns:1fr 1fr}
+.cell{border-bottom:1px solid #999;padding:9px 10px;min-height:33px;background:var(--bloc);position:relative}
+.cell.lft{border-right:1px solid #999}
+.cell.full{grid-column:1/3;border-right:none}
+.cell.chance{background:var(--c2)}
+.cell.last{border-bottom:none}
+.cell b,.line b{display:inline-block;font:900 9px Arial,sans-serif;text-transform:uppercase;letter-spacing:.3px;margin-right:8px}
+.cell .v{font:14px Arial,sans-serif}
+.cell .cbs{position:absolute;right:6px;top:4px}
+.cell .one{position:absolute;right:6px;top:7px}
+.line{display:flex;align-items:center;gap:8px;border-top:1px solid #999;padding:5px 10px;min-height:33px;background:var(--bloc)}
+.line:first-of-type{border-top:none}
+#links .line:first-of-type{border-top:1px solid #999}
+.line b{margin:0;min-width:62px}
+.in{flex:0 0 130px;font:14px Arial,sans-serif;min-height:17px;border-bottom:1px dotted #bbb;overflow-wrap:anywhere}
+.in.wide{flex:1}
+.line.fet{background:var(--fet)}.line.fet b{flex:1;min-width:0}
+.fetv{font:900 14px Arial}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.bonus{font:900 9px Arial;letter-spacing:.5px;margin-left:auto;margin-right:2px}
+h2 .pen[data-pen=objects]{margin-left:6px;font:700 18px Arial,sans-serif}
+input.box{font:700 15px Arial,sans-serif;padding:0;outline:none;border-radius:0;-moz-appearance:textfield;color:#111}
+input.box::-webkit-inner-spin-button,input.box::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input.box:focus{border-color:var(--or);box-shadow:0 0 0 2px var(--or)}
+input.box.zero{color:#bbb}
+[data-box],[data-state],[data-flag]{cursor:pointer}
+[data-box]:hover,[data-state]:hover,[data-flag]:hover{border-color:var(--or)}
+input.agein{width:56px;font:14px Arial,sans-serif;border:none;border-bottom:1px dotted #888;background:transparent;outline:none;padding:0}
+input.agein:focus{border-bottom-color:var(--or)}
+textarea.tx,input.tx{field-sizing:content;font:14px/1.3 Arial,sans-serif;border:none;background:transparent;resize:none;outline:none;padding:0;overflow:hidden;min-height:18px;color:#111;flex:1;min-width:0}
+textarea.tx:focus,input.in:focus,textarea.area:focus{box-shadow:0 1px 0 var(--or)}
+.cell.txt{display:flex;align-items:flex-start;gap:8px}
+.cell.txt b{margin-top:3px;flex:none}
+.cell.full.txt{padding-right:42px}
+input.in{border:none;border-bottom:1px dotted #bbb;background:transparent;font:14px Arial,sans-serif;outline:none;padding:0;min-width:0;color:#111}
+textarea.area{display:block;width:100%;border:none;background:repeating-linear-gradient(to bottom,transparent 0,transparent 32px,#999 32px,#999 33px);font:14px/33px Arial,sans-serif;padding:0 10px;resize:none;outline:none;overflow:auto;color:#111}
+.pen{border:none;background:none;color:#9a9a9a;cursor:pointer;font:15px Arial,sans-serif;padding:0 3px;line-height:1;flex:none}.pen:hover{color:var(--or)}
+.del{border:none;background:none;color:#bbb;cursor:pointer;font:14px Arial,sans-serif;padding:0 3px;flex:none}.del:hover{color:#C00000}
+h2 .pen{margin-left:auto;color:#fff;opacity:.8}h2 .pen:hover{opacity:1;color:#fff}
+.cell .pen{position:absolute;right:6px;top:8px}
+#pk{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10;display:flex;align-items:flex-start;justify-content:center;padding-top:8vh}
+#pk .pkbox{background:var(--bloc);border:2px solid var(--bord);box-shadow:4px 4px 0 #777;width:min(94%,440px);font:15px Arial,sans-serif}
+#pk h3{margin:0;background:var(--or);color:#fff;font:900 13px Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px;padding:7px 12px}
+#pk .pkbody{padding:12px}
+#pk #pksearch{width:100%;box-sizing:border-box;border:1px solid #777;background:#fff;padding:6px 8px;font:14px Arial,sans-serif;outline:none}
+#pk #pksearch:focus{border-color:var(--or);box-shadow:0 0 0 2px var(--or)}
+#pk #pklist{margin-top:8px;max-height:44vh;overflow-y:auto;border:1px solid #bbb;background:#fff}
+#pk label.opt{display:flex;align-items:center;gap:10px;padding:6px 10px;border-bottom:1px solid #eee;cursor:pointer}
+#pk label.opt:nth-child(odd){background:var(--c1)}
+#pk label.opt input{accent-color:var(--or);width:16px;height:16px;flex:none}
+#pk label.opt small{display:block;color:#777;font-size:12px}
+#pk .empty{padding:10px;color:#777;margin:0}
+#pk .pkbt{display:flex;gap:10px;justify-content:flex-end;padding:0 12px 12px;flex-wrap:wrap}
+#pk .pkbt button{font:700 14px Arial,sans-serif;background:#fff;border:1px solid var(--bord);padding:4px 18px;cursor:pointer}
+#pk .pkbt button.on{background:var(--or);color:#fff}
+#rd{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10;display:flex;align-items:flex-start;justify-content:center;padding-top:6vh}
+#rd .rdbox{background:var(--bloc);border:2px solid var(--bord);box-shadow:4px 4px 0 #777;width:min(94%,520px);font:15px Arial,sans-serif;color:#111}
+#rd h3{margin:0;background:var(--or);color:#fff;font:900 13px Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px;padding:7px 12px;display:flex;gap:10px;align-items:baseline}#rd h3 small{font:12px Arial,sans-serif;text-transform:none}
+#rd .rdb{padding:12px 14px}#rd label{display:block;margin:12px 0 5px;font:700 12px Arial,sans-serif;text-transform:uppercase}
+#rd .rdpool{margin:0 0 4px}#rd .rdpool b{font:900 26px Impact,"Arial Black",sans-serif;color:var(--or)}#rd .rdpool small{font:13px Arial,sans-serif;color:#555}
+#rd .rdd{display:flex;flex-direction:column;gap:6px}#rd .rdd button{display:flex;align-items:baseline;gap:10px;text-align:left;border:2px solid #111;background:#fff;padding:7px 10px;font:700 14px Arial,sans-serif;cursor:pointer;color:#111}#rd .rdd button small{font:400 12px Arial,sans-serif;color:#555}
+#rd .rdd button.on{background:#fdebd0;border-color:var(--or)}#rd .rdr button.on{background:var(--or);color:#fff}
+#rd .rdr{display:flex;gap:8px;flex-wrap:wrap}#rd .rdr button{border:2px solid #111;background:#fff;padding:5px 10px;font:700 13px Arial,sans-serif;cursor:pointer;color:#111}
+#rd .rda button{font:900 18px Arial,sans-serif;width:44px;height:38px;padding:0}
+#rd .rdt{display:flex;gap:10px;justify-content:flex-end;padding:6px 14px 14px}#rd .rdt button{font:700 14px Arial,sans-serif;background:#fff;border:1px solid var(--bord);padding:5px 20px;cursor:pointer;color:#111}#rd .rdt button.on{background:var(--or);color:#fff}#rd .rdt button:disabled{opacity:.35;cursor:not-allowed}
+#fx{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10;display:flex;align-items:flex-start;justify-content:center;padding-top:6vh}
+#fx .fxbox{background:var(--bloc);border:2px solid var(--bord);box-shadow:4px 4px 0 #777;width:min(94%,560px);font:15px Arial,sans-serif;color:#111}
+#fx h3{margin:0;background:var(--or);color:#fff;font:900 13px Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px;padding:7px 12px;display:flex;gap:10px;align-items:baseline}
+#fx h3 small{font:12px Arial,sans-serif;text-transform:none}#fx h3 .grp{margin-left:auto;font:700 11px Arial,sans-serif;background:#000;color:#fff;padding:1px 7px}
+#fx .fxbody{padding:12px;max-height:64vh;overflow-y:auto}#fx .fxbody p{margin:0 0 8px;color:#444;font-size:13px}
+#fx .fxe{display:flex;align-items:center;gap:10px;border:2px solid #111;background:#fff;padding:6px 10px;margin-bottom:6px}#fx .fxe.on{background:#fdebd0;border-color:var(--or)}
+#fx .fxe>span:first-child{flex:1}#fx .fxe .q{display:flex;align-items:center;gap:6px}#fx .fxe .q b{min-width:18px;text-align:center;font:900 15px Arial,sans-serif}
+#fx .fxe button{width:26px;height:26px;border:2px solid #111;background:#fff;font:900 15px Arial,sans-serif;cursor:pointer;padding:0;color:#111}#fx .fxe button:disabled{opacity:.3;cursor:not-allowed}
+#fx .fxfree{display:flex;gap:6px;margin-top:8px}#fx .fxfree input{flex:1;box-sizing:border-box;border:2px solid #111;background:#fff;padding:6px 8px;font:14px Arial,sans-serif;outline:none;color:#111}
+#fx .fxfree input:focus{border-color:var(--or)}#fx .fxfree button{font:700 13px Arial,sans-serif;background:#fff;border:2px solid #111;padding:4px 12px;cursor:pointer;color:#111}#fx .fxfree button:disabled{opacity:.35;cursor:not-allowed}
+#fx .fxbt{display:flex;gap:10px;justify-content:flex-end;padding:0 12px 12px}#fx .fxbt button{font:700 14px Arial,sans-serif;background:#fff;border:1px solid var(--bord);padding:4px 18px;cursor:pointer;color:#111}#fx .fxbt button.on{background:var(--or);color:#fff}#fx .fxbt button:disabled{opacity:.35;cursor:not-allowed}
+.jet>h2 .ja button.fxb,.jet>h2 .ja button.fxb:hover:not(:disabled){background:var(--or);color:#fff;border-color:var(--or)}
+.diff{display:inline-flex;align-items:center;gap:4px;margin-left:10px;font:700 11px Arial,sans-serif}.diff button{width:22px;height:20px;border:1px solid var(--bord);background:#fff;color:#111;font:900 12px Arial,sans-serif;cursor:pointer;padding:0}.diff button.on{background:#000;color:#fff}
+.chosen{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.chosen span{background:#111;color:#fff;font:900 11px Arial,sans-serif;padding:3px 8px;text-transform:uppercase;letter-spacing:.04em}.chosen span::before{content:"★ ";color:#FBB91E}
+#lbx{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:30;cursor:zoom-out}#lbx img{display:block;max-width:min(92vw,900px);max-height:86vh;border:4px solid #1b1b1b;box-shadow:0 10px 40px #000c;background:#ddd}.portrait.zoom{cursor:zoom-in}
+#dlg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:20}
+#dlg .dlgbox{background:#fff;border:2px solid var(--bord);box-shadow:4px 4px 0 #777;max-width:360px;margin:16px;padding:16px 18px;font:15px Arial,sans-serif}
+#dlg p{margin:0 0 14px}
+#dlg button{font:700 14px Arial,sans-serif;background:var(--or);border:1px solid var(--bord);padding:4px 22px;cursor:pointer}
+.cell.chance{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cell.chance .cbs{position:static}
+
+.logo2{display:flex;align-items:center;justify-content:flex-start;gap:16px;margin:0 0 12px;padding-right:150px}
+.portrait{flex:none;width:84px;height:104px;border:3px solid #1b1b1b;box-shadow:3px 3px 0 #777;background:#ddd;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.portrait.none{border:2px dashed #999;box-shadow:none;background:repeating-linear-gradient(45deg,#eee 0 8px,#e4e4e4 8px 16px);color:#888;font:700 10px Arial,sans-serif;text-align:center;text-transform:uppercase;letter-spacing:.04em;padding:6px}
+.idh{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.idh .sub{font:900 13px Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#444;margin-top:6px;min-height:16px}
+.logo2 input{field-sizing:content;min-width:90px;border:none;background:transparent;text-align:left;font:900 44px/1 Impact,"Arial Black",sans-serif;color:var(--or);text-transform:uppercase;letter-spacing:1px;outline:none;padding:0;max-width:100%}
+.logo2 input::placeholder{color:#f5c07a}
+.logo2 input:focus{box-shadow:0 3px 0 var(--or)}
+.logo2 small{font:900 14px "Arial Black",sans-serif;color:var(--or);text-transform:uppercase}
+.ag{border-top:3px solid #000}.ag:first-child{border-top:none}
+.ag h3{margin:0;background:var(--or);color:#000;font:900 14px Arial,sans-serif;text-transform:uppercase;padding:6px 8px 6px 10px;display:flex;align-items:center;gap:8px;letter-spacing:.3px;cursor:pointer}
+.ag h3:hover{background:#ffa733}
+.ag h3 .lab{flex:1;font:inherit}
+.ag h3 .dc{font:700 10px Arial,sans-serif;text-transform:none;opacity:.75;white-space:nowrap}
+.ag h3 input.box{border-color:#000;box-shadow:none;height:22px;cursor:text}
+.chip{font:900 11px Arial,sans-serif;background:#000;color:#fff;border-radius:11px;padding:2px 7px;margin-right:6px;flex:none;text-transform:none}
+.chip.z{background:#bbb}
+[data-roll],[data-rolla]{cursor:pointer}[data-roll]:hover,[data-rolla]:hover{color:var(--or);text-decoration:underline}
+.jet{border:2px solid var(--bord);box-shadow:3px 3px 0 #777;background:var(--bloc);margin-bottom:14px}
+.jet>h2{margin:0;background:#000;color:#fff;font:900 15px/1 Arial,sans-serif;text-transform:uppercase;padding:7px 10px;display:flex;justify-content:space-between;align-items:baseline}
+.jet>h2 small{font:700 11px Arial,sans-serif;text-transform:none}
+.objs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px 10px;border-bottom:1px solid #999;background:var(--c1)}
+.objs b{font:900 9px Arial,sans-serif;text-transform:uppercase;margin-right:4px}
+.oc{font:700 12px Arial,sans-serif;border:1px solid #000;background:#fff;padding:3px 9px;border-radius:12px;cursor:pointer}
+.oc:hover{background:var(--fet)}.oc.on{background:var(--or)}.oc i{font-style:normal;opacity:.7}
+.objs .hint{width:100%;font:11px Arial,sans-serif;color:#777}
+.jbody{padding:10px;min-height:64px;font:14px Arial,sans-serif}
+.jbody .empty{color:#777;font-size:13px}
+.dice{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.d{position:relative;width:38px;height:38px;border-radius:7px;background:var(--or);color:#111;font:900 18px/38px Arial,sans-serif;text-align:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2),0 2px 0 #9a5200}
+.d::before{content:"";position:absolute;left:5px;top:5px;width:24px;height:24px;border:2px solid #111;border-radius:50%}
+.d.w{font-size:0}.d.w::after{content:"";position:absolute;left:2px;top:3px;right:2px;bottom:3px;background:var(--logo) center top/auto 125% no-repeat;filter:brightness(0)}.d.w::before{display:none}
+.d.old{opacity:.35}
+.res{font:900 15px Arial,sans-serif}.res.ok{color:#1f7a2e}.res.ko{color:#C00000}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.acts button{font:700 13px Arial,sans-serif;background:#fff;border:1px solid var(--bord);padding:4px 12px;cursor:pointer;box-shadow:2px 2px 0 #888}
+.acts button:hover:not(:disabled){background:var(--or)}.acts button:disabled{opacity:.4;cursor:not-allowed}
+.footimg{display:block;width:100%;height:auto;margin:6px 0 0}
+button{font-family:inherit;color:#111}
+.oc,.acts button,#pk .pkbt button{color:#111}
+/* Jet compact : titre et objets sur une ligne, résultat sur une ligne */
+.jet{margin-bottom:10px}
+.jet>h2{padding:4px 10px;font-size:13px;align-items:center;gap:12px;justify-content:flex-start}
+.jet>h2 .objs{display:flex;gap:5px;flex-wrap:wrap;align-items:center;padding:0;border:none;background:none;text-transform:none;font-weight:400}
+.jet>h2 .objs b{color:#fff;font:700 10px Arial,sans-serif;text-transform:uppercase;margin:0 2px 0 0}
+.jet>h2 .objs .hint{display:none}
+.jet .oc{padding:1px 8px;font-size:11px;background:#fff;border-color:#fff}
+.jet .oc.on{background:var(--or);border-color:var(--or)}
+.jbody{padding:5px 10px;min-height:42px;display:flex;align-items:center}
+.jbody>.jr,.jbody>.empty{flex:1}
+.jbody .empty{margin:0;font-size:12px}
+.jr{display:flex;flex-direction:column;gap:5px}
+.jt1{display:flex;align-items:center;gap:12px}.jt1 .res{margin-left:auto}
+.dtag{background:#000;color:#fff;font:900 11px Arial,sans-serif;padding:3px 8px;text-transform:uppercase;letter-spacing:.04em}
+.jg{display:grid;grid-template-columns:1fr auto;gap:0 14px;align-items:start}
+.jc1{display:flex;flex-direction:column;gap:5px;min-width:0}
+.jl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.jdet{font:12px Arial,sans-serif;color:#555}
+.jc1 .chosen{margin:0}
+.jr .d.dim{opacity:.38;filter:grayscale(.6)}
+.jnm{font:900 16px Arial,sans-serif}.jinfo{width:18px;height:18px;border:1px solid #999;border-radius:50%;background:#fff;text-align:center;font:700 11px/16px Arial,sans-serif;color:#666;cursor:pointer;flex:none;padding:0}.jinfo.on{background:#000;color:#fff;border-color:#000}
+.jres{display:flex;flex-direction:column;align-items:center;min-width:120px;text-align:center;line-height:1.1}.jres b{font:900 38px Impact,"Arial Black",sans-serif}.jres span{font:900 12px Arial,sans-serif}.jres small{font:700 11px Arial,sans-serif;margin-top:2px}
+.jres.ok{color:#1f7a2e}.jres.ko{color:#C00000}.jl .empty{margin:0}
+.jnotes{font:12px Arial,sans-serif;color:#555}
+.jet>h2 .objs .dtag{background:#fff;color:#000}
+.jr .dice{margin:0;gap:4px}
+.jr .d{width:28px;height:28px;border-radius:5px;font-size:13px;line-height:28px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.2),0 1px 0 #9a5200}.jr .d::before{left:3px;top:3px;width:18px;height:18px;border-width:1.5px}.jr .d.w::after{left:1px;top:2px;right:1px;bottom:2px}.jr .d.w{font-size:0}
+.jr .res{font-size:13px}
+.jr .acts{margin:0 0 0 auto;gap:6px}
+.jr .acts button{font-size:11px;padding:2px 8px}
+.jr .jn{font-size:13px}
+.jr .why{font-size:11px;color:#555}
+/* cadre Jet à hauteur fixe : jamais de déformation, tout est sur une ligne et tronqué si besoin */
+.jet{position:relative}
+.jbody{height:104px;min-height:104px;padding:6px 10px;display:block;overflow:hidden}
+.jbody>.empty{display:flex;align-items:center;height:100%;margin:0}
+.jr{display:block;height:100%}
+.jg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;height:100%;align-items:center}
+.jc1{display:grid;grid-template-rows:34px 18px 28px;gap:4px;min-width:0;align-self:start}
+.jr1{display:flex;align-items:center;gap:8px;min-width:0}
+.jr1 .dice{flex:1;min-width:0;container-type:inline-size;display:flex;flex-wrap:nowrap;gap:4px;margin:0}
+.jr .d{--s:min(30px,calc((100cqw - (var(--n) - 1) * 4px) / var(--n)));width:var(--s);height:var(--s);flex:none;font-size:calc(var(--s) * .46);line-height:var(--s);border-radius:calc(var(--s) * .18)}
+.jr .d::before{box-sizing:border-box;left:10%;top:10%;width:80%;height:80%;border-width:1.5px}
+.jr2{font:12px/18px Arial,sans-serif;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jr3{display:flex;align-items:center;gap:6px;overflow:hidden;min-width:0}
+.jr3.chosen{margin:0}.jr3.chosen span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+.jforce{font:700 12px Arial,sans-serif}.jforce button{font:700 12px Arial,sans-serif;background:#fff;border:1px solid var(--bord);padding:2px 9px;cursor:pointer;color:#111;box-shadow:2px 2px 0 #888}.jforce button:hover{background:var(--or);color:#fff}
+.jpop{position:absolute;left:10px;top:74px;z-index:3;background:#fff;border:2px solid #111;box-shadow:3px 3px 0 #555;padding:6px 10px;font:13px Arial,sans-serif;color:#111;max-width:80%}
+.jres{align-self:center}
+.jet>h2 .ja button.jclr{border-color:#555;color:#bbb}
+/* cases d'expérience : toujours dans le cadre */
+.lab .ks{color:#000;font-size:11px;margin-right:4px;cursor:help}
+.lab .ak{font:700 10px Arial,sans-serif;color:#555;white-space:nowrap}
+.row .lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xp .cbs{display:flex;gap:3px;width:100%}
+.xp .cb{flex:1 1 0;min-width:0;width:auto;max-width:24px;aspect-ratio:1/1;height:auto}
+/* utilisation d'un objet directement dans la liste */
+.use,.usep{width:15px;height:15px;flex:none;padding:0}
+.use{border:1.5px solid #aaa;border-radius:50%;background:#fff;cursor:pointer}
+.use:hover:not(:disabled){border-color:var(--or)}.use.on{background:var(--or);border-color:#000}.use:disabled{opacity:.35;cursor:default}
+/* boutons du Jet dans le bandeau, discrets */
+.jet>h2 .ja{margin-left:auto;display:flex;gap:6px;flex-wrap:nowrap}.jet>h2{flex-wrap:nowrap;white-space:nowrap}.jet>h2 .ja button{white-space:nowrap}
+.jet>h2 .ja button{font:700 10px Arial,sans-serif;text-transform:none;background:transparent;color:#ddd;border:1px solid #777;padding:1px 7px;cursor:pointer;box-shadow:none}
+.jet>h2 .ja button:hover:not(:disabled){background:var(--or);color:#fff;border-color:var(--or)}
+.jet>h2 .ja button:disabled{opacity:.3;cursor:default}
+.jet .oc.on{font-size:11px}
+.cell.stack{flex-direction:column;gap:3px;align-items:stretch}
+.cell.stack b{margin:0}
+.cell.stack textarea.tx{flex:none;width:100%;font-size:15px}
+.cell.full.stack{padding-right:10px}
+.line textarea.tx{border-bottom:1px dotted #bbb;font-size:14px}
+.line.fet{align-items:flex-end}
+.line.fet .use{margin-bottom:5px}
+.fcol{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+.line.fet .fcol b{flex:none;min-width:0;margin:0}
+.fcol input.in{flex:none;width:100%;font-size:15px}
+.wizbtn{position:absolute;right:0;top:2px;border:none;background:none;color:#9a9a9a;cursor:pointer;font:700 11px Arial,sans-serif;padding:2px 4px}.wizbtn:hover{color:var(--or)}
+.logo2{position:relative}
+#wz{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:11;display:flex;align-items:center;justify-content:center;padding:10px}
+#wz .wzbox{min-height:min(420px,92vh);background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.5);width:min(100%,720px);max-height:92vh;display:flex;font:15px Arial,sans-serif;color:#111}
+#wz .wzrail{width:54px;flex:none;background:linear-gradient(var(--or) 0,var(--or) 340px,#FBB91E 340px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:16px 0 0;color:#fff}
+#wz .wzrail b{flex:none;height:340px;box-sizing:border-box;white-space:nowrap;writing-mode:vertical-rl;font:900 20px Impact,"Arial Black",sans-serif;letter-spacing:5px;text-transform:uppercase;padding-bottom:16px}
+#wz .wzrail small{flex:none;margin-top:auto;width:100%;background:#FBB91E;text-align:center;padding:14px 0;font:900 14px Arial,sans-serif;letter-spacing:.04em}
+#wz .wzmain{flex:1;min-width:0;display:flex;flex-direction:column}
+#wz .wzsub{padding:6px 24px 0;font:900 12px Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--or)}
+#wz .wzp{height:5px;margin:18px 24px 0;background:#e5e5e5;-webkit-mask:repeating-linear-gradient(90deg,#000 0,#000 calc(100%/var(--n,1) - 4px),transparent calc(100%/var(--n,1) - 4px),transparent calc(100%/var(--n,1)));mask:repeating-linear-gradient(90deg,#000 0,#000 calc(100%/var(--n,1) - 4px),transparent calc(100%/var(--n,1) - 4px),transparent calc(100%/var(--n,1)))}#wz .wzp i{display:block;height:100%;background:#000}
+#wz .wzb{padding:10px 24px 16px;overflow-y:auto;flex:1}
+#wz .wzb h3{margin:0;font:900 38px/1 Impact,"Arial Black",sans-serif;text-transform:uppercase;letter-spacing:1px;color:#000}#wz .wzb h3::after{content:"";display:block;width:56px;height:5px;background:var(--or);margin:8px 0 10px}
+#wz .wzb p.hint{margin:0 0 12px;color:#555;font-style:italic}
+#wz .wzb .ok{color:#2a7a2a;font-weight:700}#wz .wzb .bad{color:#C00000;font-weight:700}
+#wz .wzf{display:flex;gap:10px;justify-content:flex-end;align-items:center;padding:12px 24px;border-top:1px solid #ccc;flex-wrap:wrap}
+#wz .wzf button{font:900 12px Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;background:#fff;color:#000;border:2px solid #000;padding:8px 16px;cursor:pointer}
+#wz .wzf button.on{background:var(--or);color:#fff;border-color:var(--or)}#wz .wzf button:disabled{opacity:.35;cursor:not-allowed}
+#wz .wzf button.sp{border-color:transparent;color:#777;padding-left:0}
+#wz .wzf .sp{margin-right:auto}
+#wz .chips{display:flex;gap:8px;flex-wrap:wrap}
+#wz .chip2{font:900 20px Arial,sans-serif;background:#fff;color:#111;border:2px solid #000;width:52px;height:46px;cursor:pointer}
+#wz .chip2.on{background:var(--or);color:#fff}
+#wz .wr{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #ccc}
+#wz .wr .lb{flex:1;font:900 13px Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em}#wz .wr .lb small{font:400 12px Arial,sans-serif;text-transform:none;letter-spacing:0;color:#777}
+#wz .wr .v{width:38px;text-align:center;font:900 28px Impact,"Arial Black",sans-serif;color:var(--or)}
+#wz .wr button{width:30px;height:30px;font:900 16px Arial,sans-serif;background:#000;color:#fff;border:0;cursor:pointer;padding:0}
+#wz .wr button:disabled{opacity:.3;cursor:not-allowed}
+#wz .sgrp{margin:12px 0 4px;font:900 12px Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em;background:#000;color:#fff;padding:3px 9px;display:inline-block}
+#wz .luckn{font:900 56px Impact,"Arial Black",sans-serif;color:var(--or);line-height:1}
+#wz .cbw{display:flex;gap:4px;margin-top:8px}#wz .cbw span{width:26px;height:26px;border:2px solid #000;background:#fff}
+#wz .sgs{display:flex;flex-direction:column;gap:4px;margin:0 0 10px}
+#wz button.sg{text-align:left;font:14px Arial,sans-serif;background:#fff;color:#111;border:1px solid #bbb;padding:5px 9px;cursor:pointer}
+#wz button.sg:hover{border-color:var(--or)}#wz button.sg.on{background:var(--or);border-color:#000;color:#fff}
+#wz ul.hl{margin:0 0 10px;padding-left:20px;color:#333}
+#wz .wi{display:block;width:100%;box-sizing:border-box;border:1px solid #777;background:#fff;color:#111;padding:6px 8px;font:15px Arial,sans-serif;outline:none;resize:vertical}
+#wz .wi:focus{border-color:var(--or);box-shadow:0 0 0 2px var(--or)}
+#wz label.fl{display:block;margin:8px 0 3px;font:700 12px Arial,sans-serif;text-transform:uppercase}
+#wz .lk{border-bottom:1px solid #e3d3c0;padding:6px 0}
+#wz .lk .two{display:flex;gap:6px;margin-top:3px}#wz .lk .two>*{flex:1;min-width:0}
+#wz select.wi{padding:5px}
+#wz .stk{margin:6px 0;color:#444}
+@media(max-width:560px){#wz .wzbox{flex-direction:column}#wz .wzrail{width:auto;flex-direction:row;align-items:center;padding:0 0 0 14px;background:var(--or)}#wz .wzrail small{margin-top:0}#wz .wzrail b{height:auto;flex:1;writing-mode:horizontal-tb;font-size:16px;padding:8px 0;white-space:normal}#wz .wzrail small{width:auto;align-self:stretch;display:flex;align-items:center;padding:0 14px}#wz .wzb{padding:10px 14px 14px}#wz .wzp,#wz .wzsub{margin-left:14px;margin-right:14px;padding-left:0;padding-right:0}#wz .wzf{padding:10px 14px}#wz .wzb h3{font-size:30px}}
+
+#wz .xpl{margin:0 0 6px;font:700 15px Arial,sans-serif}#wz .xpl b{font:900 28px Impact,"Arial Black",sans-serif;color:var(--or)}
+#wz ol.hl{margin:4px 0 8px;padding-left:22px;color:#333}
+.wizmenu{position:absolute;right:0;top:2px;display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}.wizmenu .wizbtn{position:static}
+
+#wz .stp{display:flex;margin:0 0 12px}#wz .stp button{flex:1;text-align:center;font:700 10px Arial,sans-serif;padding:6px 2px;border:2px solid #111;background:#fff;margin-left:-2px;text-transform:uppercase;letter-spacing:.03em;cursor:pointer;color:#111}#wz .stp button:first-child{margin-left:0}#wz .stp button.on{background:var(--or);color:#fff}#wz .stp button.ok{background:#e9f3ea}
+#wz .ck{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid #ccc;background:#fff;margin-bottom:4px;cursor:pointer}#wz .ck.dis{opacity:.45;cursor:default}#wz .ck i{width:16px;height:16px;border:2px solid #111;display:inline-block;background:#fff;text-align:center;font:900 12px/12px Arial,sans-serif;font-style:normal;flex:none}#wz .ck i.x{background:var(--or);color:#fff}
+#wz .ck small{color:#666}#wz .bigxp{font:900 30px Impact,"Arial Black",sans-serif;color:var(--or)}
+#wz .warn{background:#fdebd0;border:2px solid var(--or);padding:8px 10px;margin:8px 0}
+#wz .rdo{display:flex;gap:10px;align-items:flex-start;border:2px solid #111;background:#fff;padding:8px 10px;margin-bottom:6px;cursor:pointer;width:100%;text-align:left;color:#111;font:14px Arial,sans-serif}#wz .rdo.on{background:#fdebd0;border-color:var(--or)}#wz .rdo.dis{opacity:.45;cursor:default}
+#wz .rdo i{width:16px;height:16px;border:2px solid #111;border-radius:50%;flex:none;margin-top:2px}#wz .rdo.on i{background:var(--or)}#wz .rdo small{display:block;color:#555;font-weight:400}
+#wz .chp{display:inline-block;font:700 12px Arial,sans-serif;border:2px solid #111;background:#fff;padding:3px 9px;cursor:pointer;color:#111}#wz .chp.on{background:var(--or);color:#fff}
+#wz .sumrow{display:flex;gap:8px;padding:5px 8px;border:1px solid #ccc;background:#fff;margin-bottom:4px}
+#wz .chp:disabled{opacity:.4;cursor:not-allowed}#wz .chp.red{background:#C00000;color:#fff;border-color:#600}
+#wz .repl{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:16px;padding-top:10px;border-top:1px solid #ccb}#wz .repl small{color:#555;text-align:right}
+
+#loading{max-width:940px;margin:0 auto;padding:10px;color:#ddd;font:14px system-ui}
+</style>
+</head>
+<body>
+<p id="loading" data-t="Sheet.Loading"></p>
+<div id="lbx" hidden><img alt=""></div>
+<div id="dlg" hidden><div class="dlgbox"><p id="dlgmsg"></p><button type="button" id="dlgok" data-t="Sheet.Ok"></button></div></div>
+<div id="rd" hidden><div class="rdbox" role="dialog"><h3><span id="rdtt"></span><small id="rdsk"></small></h3><div class="rdb"><p id="rdpool" class="rdpool"></p><label id="rdl1"></label><div id="rddiff" class="rdd"></div><label id="rdl2"></label><div id="rdobj" class="rdr"></div><label id="rdl3"></label><div id="rdaid" class="rdr rda"></div></div><div class="rdt"><button type="button" id="rdcancel"></button><button type="button" id="rdgo" class="on"></button></div></div></div>
+<div id="fx" hidden><div class="fxbox" role="dialog"><h3><span id="fxtitle"></span><small id="fxsk"></small><span class="grp" id="fxleft"></span></h3><div class="fxbody"><p id="fxhint"></p><div id="fxlist"></div><div class="fxfree"><input type="text" id="fxfree" autocomplete="off"><button type="button" id="fxadd"></button></div></div><div class="fxbt"><button type="button" id="fxcancel"></button><button type="button" id="fxok" class="on"></button></div></div></div>
+<div id="pk" hidden><div class="pkbox" role="dialog"><h3 id="pktitle"></h3><div class="pkbody"><input type="text" id="pksearch" autocomplete="off"><div id="pklist"></div></div><div class="pkbt"><button type="button" id="pkcancel"></button><button type="button" id="pkclear" hidden></button><button type="button" id="pkok" class="on"></button></div></div></div>
+<div id="wz" hidden><div class="wzbox" role="dialog"><div class="wzrail"><b id="wztitle"></b><small id="wzfrac"></small></div><div class="wzmain"><div class="wzp"><i id="wzbar"></i></div><div class="wzsub" id="wzstep"></div><div class="wzb" id="wzbody"></div><div class="wzf"><button type="button" id="wzcancel" class="sp"></button><button type="button" id="wzprev"></button><button type="button" id="wznext" class="on"></button></div></div></div></div>
+<main class="page" id="sheet" hidden></main>
+<script src="/_app/js/ep.js"></script>
+<script src="/_app/js/ep-ui.js"></script>
+<script>
+(async () => {
+  const SKILLS = [["move", "body"], ["force", "body"], ["sneak", "body"], ["calculate", "tech"], ["tinker", "tech"], ["program", "tech"], ["lead", "heart"], ["charm", "heart"], ["contact", "heart"], ["comprehend", "mind"], ["investigate", "mind"], ["empathize", "mind"]]
+  const ATTRS = ["body", "tech", "heart", "mind"]
+  const STATES = ["upset", "scared", "exhausted", "injured", "broken"]
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1)
+  const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+  const $ = (id) => document.getElementById(id)
+  // le portrait est créé par render() : écouteur sur le document (il n'existe pas encore au démarrage)
+  document.addEventListener('click', (e) => { const p = e.target.closest && e.target.closest('#portrait'); if (!p) return; const src = p.dataset.src; if (!src || src === '-') return; const o = $('lbx'); o.firstChild.src = src; o.hidden = false })
+  $('lbx').addEventListener('click', () => { $('lbx').hidden = true })
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('lbx').hidden = true })
+  const hero = EP.entity
+  const apply = () => document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = EP.t(el.dataset.t) })
+  if (!hero) { apply(); $('loading').textContent = EP.t('Sheet.NoKid'); return }
+  try { await hero.connect() } catch (e) { apply(); $('loading').textContent = EP.t('Sheet.ConnectFail') + ' ' + (e.message || e); return }
+  apply()
+  const t = (k) => EP.t(k)
+  const g = (p) => hero.get(p)
+  const num = (v) => (v === undefined || v === null || v === '' || isNaN(Number(v)) ? null : Number(v))
+  const getActive = () => STATES.filter((s) => g('data.conditions.' + s) === true)
+  const writeActive = (d, act) => { if (d.conditions == null || typeof d.conditions !== 'object') d.conditions = {}; STATES.forEach((s) => { d.conditions[s] = act.includes(s) }) }
+  const asArray = (v) => (Array.isArray(v) ? v : v && typeof v === 'object' ? Object.values(v) : [])
+  const sheetEl = $('sheet')
+
+  // écriture atomique (crée les objets intermédiaires) ; un refus d'E+ n'affiche rien (choix de Pierre)
+  const setPath = (path, val) => hero.update((d) => {
+    const keys = path.replace(/^data\./, '').split('.'); let o = d
+    for (const k of keys.slice(0, -1)) { if (o[k] == null || typeof o[k] !== 'object') o[k] = {}; o = o[k] }
+    const last = keys[keys.length - 1]
+    if (val === undefined) delete o[last]; else o[last] = val
+  })
+  const attrTotal = (path, n) => ATTRS.reduce((sum, a) => sum + (('data.attributes.' + a) === path ? n : (num(g('data.attributes.' + a)) ?? 0)), 0)
+  const numInput = (path, label, v, min, max, empty) => `<input class="box${v ? '' : ' zero'}" type="number" step="1" inputmode="numeric" data-num="${path}" data-label="${esc(label)}"${min !== null ? ` data-min="${min}"` : ''}${max !== null ? ` data-max="${max}"` : ''}${empty ? ` data-empty="${empty}"` : ''} value="${v ?? 0}">`
+  const showAlert = (msg) => { $('dlgmsg').textContent = msg; $('dlg').hidden = false; $('dlgok').focus() }
+  $('dlgok').addEventListener('click', () => { $('dlg').hidden = true })
+  $('dlg').addEventListener('keydown', (e) => { if (e.key === 'Escape' || e.key === 'Enter') $('dlg').hidden = true })
+
+  // ---- fenêtre de choix dans la bibliothèque, aux couleurs de la fiche (comme SotDL) ----
+  const fail = (e) => { console.error('tftl:', e); const m = String((e && e.message) || e); showAlert(/not allowed/i.test(m) ? t('Sheet.ReadOnly') : m) }
+  function pickLib(entity, title, o) {
+    return new Promise((resolve) => {
+      const ov = $('pk'), list = $('pklist'), picked = new Map(); let timer = null, entries = []
+      $('pktitle').textContent = title
+      $('pksearch').placeholder = t('Sheet.Search'); $('pksearch').value = ''
+      $('pkcancel').textContent = t('Sheet.Cancel'); $('pkok').textContent = o.single ? t('Sheet.Choose') : t('Sheet.Add')
+      $('pkclear').textContent = t('Sheet.None'); $('pkclear').hidden = !o.clearable
+      const done = (r) => { ov.hidden = true; ov.onkeydown = null; resolve(r) }
+      const draw = () => {
+        list.innerHTML = entries.length ? entries.map((e) => `<label class="opt"><input type="${o.single ? 'radio' : 'checkbox'}" name="pk" data-id="${esc(e.id)}"${picked.has(e.id) ? ' checked' : ''}><span><b>${esc(e.name)}</b>${e.detail ? `<small>${esc(e.detail)}</small>` : ''}</span></label>`).join('') : `<p class="empty">${esc(t('Sheet.NoResults'))}</p>`
+        list.querySelectorAll('input').forEach((cb) => cb.addEventListener('change', () => { const e = entries.find((x) => x.id === cb.dataset.id); if (o.single) picked.clear(); if (cb.checked) picked.set(e.id, e); else picked.delete(e.id) }))
+      }
+      const search = async (q) => {
+        try { const r = await EP.query({ entity, search: q || undefined, sort: 'name', limit: 60, keys: entity === 'Type' ? ['data.ruleset'] : undefined }); entries = (r.entries || []).filter((x) => entity !== 'Type' || sameSet(x)); draw() }
+        catch (e) { list.innerHTML = `<p class="empty">${esc(t('Sheet.LibUnavailable'))}</p>` }
+      }
+      $('pkcancel').onclick = () => done(null)
+      $('pkclear').onclick = () => done({ clear: true })
+      $('pkok').onclick = () => done({ picked: [...picked.values()] })
+      $('pksearch').oninput = (e) => { clearTimeout(timer); timer = setTimeout(() => search(e.target.value.trim()), 250) }
+      ov.onkeydown = (e) => { if (e.key === 'Escape') done(null) }
+      ov.onclick = (e) => { if (e.target === ov) done(null) }
+      list.innerHTML = `<p class="empty">${esc(t('Sheet.Loading'))}</p>`
+      ov.hidden = false; $('pksearch').focus(); search('')
+    })
+  }
+  // le schéma de l'Enfant ne déclare que les compétences clés du Stéréotype ; les autres listes se liront dans la bibliothèque (création guidée)
+  const TYPE_KEYS = ['keySkills']
+  const RULESET = 'tftl'  // jeu de la fiche : les Stéréotypes et les Règles d'un autre jeu (data.ruleset) sont écartés ; sans valeur = tftl
+  const sameSet = (x) => ((x && x.data && x.data.ruleset) || 'tftl') === RULESET
+
+  // ---- squelette : construit UNE fois (les champs de texte ne sont jamais recréés) ----
+  const tx = (id, rows) => `<textarea class="tx" id="${id}" rows="${rows || 1}"></textarea>`
+  const lab = (k) => `<b>${esc(t(k))} :</b>`
+  sheetEl.innerHTML = `
+<div class="logo2"><span class="portrait" id="portrait"></span><div class="idh"><input id="f-name" type="text" size="10" placeholder="${esc(t('Common.Name'))}" aria-label="${esc(t('Common.Name'))}"><div class="sub" id="subline"></div></div><span class="wizmenu"><button type="button" class="wizbtn" data-wiz="create" id="wizcr">✎ ${esc(t('Wiz.MenuCreate'))}</button><button type="button" class="wizbtn" data-wiz="bilan" id="wizbl" hidden>↻ ${esc(t('Wiz.MenuBilan'))}</button></span></div>
+<div class="jet"><h2><span class="jt" title="${esc(t('Sheet.JetFormula'))}">${esc(t('Sheet.Jet'))}</span><span class="objs" id="objchips"></span><span class="ja" id="jacts"></span></h2><div class="jbody" id="jbody"></div></div>
+<div class="cols">
+ <div>
+  <div class="sec"><h2><span>${esc(t('Kid.Attributes'))}</span><span class="pts" id="pts"></span></h2><div id="attrs"></div></div>
+  <div class="sec"><h2>${esc(t('Kid.Conditions'))}</h2><div id="states"></div></div>
+  <div class="sec"><h2>${esc(t('Kid.Skills'))}</h2><div id="skills"></div></div>
+  <div class="sec"><h2>${esc(t('Kid.Luck'))}</h2><div class="xp"><div class="cbs" id="luckbox"></div></div></div>
+  <div class="sec"><h2>${esc(t('Kid.Xp'))}</h2><div class="xp"><div class="cbs" id="xpbox"></div></div></div>
+ </div>
+ <div>
+  <div class="sec"><div class="id">
+   <div class="cell lft">${lab('Kid.Age')}<input class="agein" id="f-age" type="number" step="1" inputmode="numeric" data-num="data.age" data-label="${esc(t('Kid.Age'))}" data-min="0" data-empty=""></div>
+   <div class="cell">${lab('Entity.Type')}<span class="v" id="stereo"></span><button type="button" class="pen" data-pen="type" title="${esc(t('Sheet.Edit'))}" aria-label="${esc(t('Sheet.Edit'))}">✎</button></div>
+   <div class="cell full txt stack">${lab('Kid.Drive')}${tx('f-drive')}</div>
+   <div class="cell full txt stack">${lab('Kid.Problem')}${tx('f-problem')}</div>
+   <div class="cell full txt">${lab('Kid.Pride')}${tx('f-pride')}<span class="cb one" id="pridebox" data-flag="data.pride.used"></span></div>
+   <div class="cell full txt stack">${lab('Common.Description')}${tx('f-appearance')}</div>
+   <div class="cell full txt last">${lab('Kid.FavoriteSong')}<input class="tx" id="f-song" type="text"></div>
+  </div></div>
+  <div class="sec"><h2>${esc(t('Sheet.Links'))}</h2><div class="line"><b>${esc(t('Kid.Anchor'))} :</b><textarea class="tx" id="f-anchor" rows="1"></textarea></div><div id="links"></div></div>
+  <div class="two">
+   <div class="sec"><h2>${esc(t('Kid.Objects'))} <button type="button" class="pen" data-pen="objects" title="${esc(t('Sheet.Edit'))}" aria-label="${esc(t('Sheet.Edit'))}">＋</button><small class="bonus">${esc(t('Sheet.Bonus'))}</small></h2>
+    <div class="line fet"><div class="fcol"><b>${esc(t('Kid.FetishItem'))}</b><input class="in" id="f-fetish" type="text"></div><span class="box sm">+2</span></div><div id="objs"></div></div>
+   <div class="sec"><h2>${esc(t('Kid.Haven'))}</h2><textarea class="area" id="f-haven" rows="6" style="height:198px"></textarea></div>
+  </div>
+  <div class="sec"><h2>${esc(t('Common.Notes'))}</h2><textarea class="area" id="f-notes" rows="4"></textarea></div>
+ </div>
+</div>
+<img class="footimg" id="footimg" alt="">`
+  $('footimg').src = ((hero.env && hero.env.systemURL) || '/systems/tftl/') + 'images/pied-de-page-livre.png'
+  document.documentElement.style.setProperty('--logo', 'url(' + ((hero.env && hero.env.systemURL) || '/systems/tftl/') + 'images/riksenergi.png)')
+
+  // ---- champs de texte : liés par le SDK, comme dans SotDL (EP.field écrit au changement, ne touche pas un champ en cours de saisie) ----
+  ;[['f-name', 'name'], ['f-drive', 'data.drive'], ['f-anchor', 'data.anchor'], ['f-problem', 'data.problem'], ['f-pride', 'data.pride.text'],
+    ['f-appearance', 'data.appearance'], ['f-song', 'data.favoriteSong'], ['f-fetish', 'data.fetishItem'], ['f-haven', 'data.haven'], ['f-notes', 'notes']]
+    .forEach(([id, path]) => EP.field($(id), { store: hero, path }))
+
+  // ---- parties calculées : redessinées seulement si elles ont changé et jamais sous un champ en cours de saisie ----
+  const editing = (el) => { const a = document.activeElement; return a && el.contains(a) && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA') }
+  const setHTML = (el, html) => { if (el._html === html) return; if (editing(el)) return; el.innerHTML = html; el._html = html }
+
+  function render() {
+    const active = getActive()
+    const luck = num(g('data.luck')) ?? 0
+    const luckMax = num(g('view.data.luckMax'))
+    const xp = num(g('data.xp')) ?? 0
+    $('wizbl').hidden = !g('data.stereotype.name') && num(g('data.age')) === null
+    {
+      const im = g('image'), pe = $('portrait')
+      if (im) { const u = hero.resolvePath(im); if (pe.dataset.src !== u) { pe.dataset.src = u; pe.className = 'portrait zoom'; pe.title = ''; pe.innerHTML = '<img alt="">'; pe.firstChild.src = u } }
+      else if (pe.dataset.src !== '-') { pe.dataset.src = '-'; pe.className = 'portrait none'; pe.title = t('Sheet.NoPortraitTip'); pe.textContent = t('Sheet.NoPortrait') }
+      const st = g('data.stereotype.name'), ag = num(g('data.age'))
+      $('subline').textContent = [st || '', ag === null ? '' : ag + ' ' + t('Kid.Years')].filter(Boolean).join(' · ')
+    }
+    $('wizcr').hidden = !!g('data.stereotype.name') || num(g('data.age')) !== null
+    const age = num(g('data.age'))
+
+    setHTML($('states'), STATES.map((s, i) => {
+      const label = s === 'broken' ? t('Sheet.BrokenLabel') : t('State.' + cap(s)) + ' (-1)'
+      return `<div class="row r${i % 2}"><span class="lab">${esc(label)}</span><span class="box" data-state="${s}">${active.includes(s) ? '✕' : ''}</span></div>` }).join(''))
+    setHTML($('attrs'), ATTRS.map((a, i) => { const v = num(g('data.attributes.' + a)), lbl = t('Attribute.' + cap(a))
+      return `<div class="row r${i % 2}"><span class="lab" data-rolla="${a}" title="${esc(t('Sheet.AttrRollTip'))}">${esc(lbl)}</span>${numInput('data.attributes.' + a, lbl, v, 1, 5, '')}</div>` }).join(''))
+    const keySk = asArray(g('data.stereotype.keySkills.skills'))
+    setHTML($('skills'), SKILLS.map(([sk, a], i) => { const sv = num(g('data.skills.' + sk)), isKey = keySk.includes(sk)
+      return `<div class="row r${i % 2}"><span class="lab" data-roll="${sk}" data-attr="${a}">${isKey ? `<span class="ks" title="${esc(t('Sheet.KeySkill'))}">★</span>` : ''}${esc(t('Skill.' + cap(sk)))} <small class="ak">(${esc(t('Attribute.' + cap(a)))})</small></span>${numInput('data.skills.' + sk, t('Skill.' + cap(sk)), sv, 0, 5, 'zero')}</div>` }).join(''))
+    setHTML($('xpbox'), Array.from({ length: 10 }, (_, i) => `<span class="cb" data-box="data.xp" data-i="${i}">${i < xp ? '✕' : ''}</span>`).join(''))
+    setHTML($('luckbox'), Array.from({ length: 5 }, (_, i) => { const off = luckMax !== null && i >= luckMax
+      return `<span class="cb${off ? ' off' : ''}"${off ? '' : ` data-box="data.luck" data-i="${i}"`}>${i < luck ? '✕' : ''}</span>` }).join(''))
+
+    const left = age === null ? null : age - attrTotal('', 0)
+    $('pts').textContent = left === null || left === 0 ? '' : left > 0 ? t('Sheet.PointsLeft').replace('{n}', left) : t('Sheet.PointsOver').replace('{n}', -left)
+    $('stereo').textContent = g('data.stereotype.name') ?? ''
+    const fa = $('f-age'); if (document.activeElement !== fa) fa.value = age ?? ''
+    $('pridebox').textContent = g('data.pride.used') ? '✕' : ''
+
+    const kids = asArray(g('data.kidRelations')), npcs = asArray(g('data.npcRelations'))
+    const linkRow = (label, list, i, r) => `<div class="line"><b>${esc(label)}</b><input class="in" type="text" data-rel="${list}" data-i="${i}" data-f="name" value="${esc(r && r.name)}"><input class="in wide" type="text" data-rel="${list}" data-i="${i}" data-f="text" value="${esc(r && r.text)}"></div>`
+    setHTML($('links'), [0, 1, 2, 3].map((i) => linkRow(t('Sheet.Child') + ' ' + (i + 1) + ' :', 'kidRelations', i, kids[i])).join('')
+      + [0, 1].map((i) => linkRow(t('Sheet.Npc') + ' ' + (i + 1) + ' :', 'npcRelations', i, npcs[i])).join(''))
+    const objs = asArray(g('data.objects'))
+    setHTML($('objs'), Array.from({ length: Math.max(5, objs.length) }, (_, i) => { const o = objs[i]
+      const usable = o && o.name && num(o.bonus)
+      return `<div class="line"><span class="in wide">${esc(o && (o.name ?? ''))}</span>${o ? `<button type="button" class="del" data-delobj="${i}" title="${esc(t('Sheet.Remove'))}" aria-label="${esc(t('Sheet.Remove'))}">✕</button>` : ''}<span class="box sm">${o && o.bonus ? '+' + esc(o.bonus) : ''}</span></div>` }).join(''))
+    document.title = g('name') || t('Sheet.PageTitle')
+    renderJet()
+  }
+
+  // ---- jets : réserve = attribut (+ compétence) (+ objet facultatif) − États ; la fiche pilote Forcer / Chance / Fierté (livre p. 66-70) ----
+  let J = null, selObj = null, forcing = false, jetSaved = '', jetRestored = false
+  const jetSer = () => JSON.stringify({ ...J, busy: undefined, info: undefined })
+  const penalty = () => num(g('view.data.conditionPenalty')) ?? 0
+  const isBroken = () => getActive().includes('broken')
+  const objList = () => {
+    const l = [], f = String(g('data.fetishItem') ?? '').trim()
+    if (f) l.push({ k: 'f', name: f, bonus: 2 })
+    asArray(g('data.objects')).forEach((o, i) => { if (o && o.name && num(o.bonus)) l.push({ k: String(i), name: o.name, bonus: num(o.bonus) }) })
+    return l
+  }
+  const chosenObj = () => objList().find((o) => o.k === selObj) || null
+  const breakdown = (attr, skill, ob, aid) => {
+    const av = num(g('view.data.attr.' + attr)) ?? 0, sv = skill ? (num(g('view.data.skl.' + skill)) ?? 0) : 0, pen = penalty()
+    const parts = [t('Attribute.' + cap(attr)) + ' ' + av]
+    if (skill && sv) parts.push(t('Skill.' + cap(skill)) + ' ' + sv)
+    if (ob) parts.push(ob.name + ' ' + ob.bonus)
+    if (aid) parts.push(t('Sheet.AidShort') + ' ' + aid)
+    return { n: Math.max(1, av + sv + (ob ? ob.bonus : 0) + (aid || 0) - pen), detail: parts.join(' + ') + (pen ? ' − ' + t('Sheet.StatesWord') + ' ' + pen : '') }
+  }
+  const diceWord = (n) => n === 1 ? t('Sheet.Dice1') : tf('Sheet.DiceN', { n })
+  const tf = (k, v) => Object.entries(v || {}).reduce((acc, [x, y]) => acc.replace('{' + x + '}', y), t(k))
+  const sixes = () => J.dice.filter((d) => d.v === 6).length
+  const rollDice = async (n, label) => {
+    const r = await EP.roll(n + 'd6cs6[' + t('Dice.Label') + ']', { label, type: 'check' })
+    return r ? ((r.dice[0] && r.dice[0].rolls) || []).map((x) => x.value) : null
+  }
+  async function startRoll(attr, skill, o) {
+    o = o || {}
+    const name = skill ? t('Skill.' + cap(skill)) : t('Attribute.' + cap(attr)) + ' (' + t('Sheet.AttrOnly') + ')'
+    const ob = o.obj || null, pen = penalty()
+    const { n, detail } = breakdown(attr, skill, ob, o.aid || 0)
+    selObj = null; forcing = false
+    J = { skill, pen0: pen, req: o.req || 1, fxdone: null, name, n, detail, obj: ob ? ob.name + ' +' + ob.bonus : '', dice: [], old: [], notes: [], auto: isBroken(), forced: false, chanced: false, pride: false, busy: false }
+    if (J.auto || n < 1) { renderJet(); render(); return }
+    J.busy = true; renderJet()
+    try {
+      const v = await rollDice(n, name)
+      if (!v) { J = null } else { J.dice = v.map((x) => ({ v: x })) }
+    } catch (e) { J = null; fail(e) }
+    if (J) J.busy = false
+    renderJet(); render()
+  }
+  async function rerollFailed(note, luckRe) {
+    const keep = J.dice.filter((d) => d.v === 6)
+    let fail6 = J.dice.filter((d) => d.v !== 6)
+    // Chance : les États pris depuis le jet (jet forcé) retirent un dé à la relance (malus des États)
+    if (luckRe) { const extra = Math.max(0, penalty() - (J.pen0 || 0)); fail6 = fail6.slice(0, Math.max(0, fail6.length - extra)) }
+    if (!fail6.length) return
+    J.busy = true; renderJet()
+    try {
+      const v = await rollDice(fail6.length, J.name + ' (' + note + ')')
+      if (v) { J.old = J.old.concat(fail6.map((d) => d.v)); J.dice = keep.concat(v.map((x) => ({ v: x }))); J.notes.push(note) }
+    } catch (e) { fail(e) }
+    J.busy = false; renderJet(); render()
+  }
+  // ---- fenêtre de préparation du jet : Difficulté, objet, aide d'un PNJ (livre p. 66-68) ----
+  function askRoll(attr, skill) {
+    if (isBroken()) { startRoll(attr, skill); return }
+    const ov = $('rd'), name = skill ? t('Skill.' + cap(skill)) : t('Attribute.' + cap(attr)) + ' (' + t('Sheet.AttrOnly') + ')'
+    const objs = objList(); let req = 1, ok = null, aid = 0
+    $('rdtt').textContent = t('Sheet.Jet'); $('rdsk').textContent = name; $('rdcancel').textContent = t('Sheet.Cancel')
+    $('rdl1').textContent = t('Sheet.RdDiff'); $('rdl2').textContent = t('Sheet.RdObj'); $('rdl3').textContent = t('Sheet.RdAid')
+    const draw = () => {
+      const ob = objs.find((x) => x.k === ok) || null, r = breakdown(attr, skill, ob, aid)
+      $('rdpool').innerHTML = `<b>${esc(diceWord(r.n))}</b> <small>(${esc(r.detail)})</small>`
+      $('rddiff').innerHTML = [1, 2, 3].map((k) => `<button type="button" data-rq="${k}" class="${req === k ? 'on' : ''}"><span>${esc(t('Sheet.Diff' + k))}</span><small>${esc(k === 1 ? t('Sheet.Req1') : tf('Sheet.ReqN', { n: k }))}</small></button>`).join('')
+      $('rdobj').innerHTML = [{ k: null, name: t('Sheet.None') }].concat(objs).map((x) => `<button type="button" data-ro="${x.k === null ? '' : esc(x.k)}" class="${ok === x.k ? 'on' : ''}">${esc(x.name)}${x.bonus ? ' +' + x.bonus : ''}</button>`).join('')
+      $('rdaid').innerHTML = [0, 1, 2, 3].map((k) => `<button type="button" data-ra="${k}" class="${aid === k ? 'on' : ''}">${k ? '+' + k : '0'}</button>`).join('')
+      $('rdgo').textContent = tf('Sheet.RdGo', { n: diceWord(r.n) }); $('rdgo').disabled = r.n < 1
+    }
+    const done = (go) => { ov.hidden = true; ov.onkeydown = null; if (go) startRoll(attr, skill, { req, obj: objs.find((x) => x.k === ok) || null, aid }) }
+    ov.onclick = (e) => {
+      if (e.target === ov) { done(false); return }
+      const b = e.target.closest('button'); if (!b) return
+      if (b.dataset.rq) req = Number(b.dataset.rq)
+      else if (b.dataset.ro !== undefined) ok = b.dataset.ro === '' ? null : b.dataset.ro
+      else if (b.dataset.ra) aid = Number(b.dataset.ra)
+      draw()
+    }
+    $('rdcancel').onclick = () => done(false)
+    $('rdgo').onclick = () => done(true)
+    ov.onkeydown = (e) => { if (e.key === 'Escape') done(false); else if (e.key === 'Enter' && !$('rdgo').disabled) { e.preventDefault(); done(true) } }
+    draw(); ov.hidden = false; $('rdgo').focus()
+  }
+  // ---- effets bonus : liste lue dans la Règle de la compétence (puces sous « Effets bonus »), saisie libre possible ----
+  async function skillEffects(skill) {
+    try {
+      // les effets sont dans data.effects de la Règle (une ligne par effet, posée par le module à partir du texte du livre) : EP.query renvoie data.… seulement
+      const r = await EP.query({ entity: 'Rule', search: t('Skill.' + cap(skill)), limit: 20, keys: ['data.ruleset', 'data.effects'] })
+      const ents = (r.entries || []).filter(sameSet)
+      const e = ents.find((x) => String(x.name).toLowerCase() === t('Skill.' + cap(skill)).toLowerCase() && (!x.type || x.type === 'skill')) || ents[0]
+      return e ? wzLines(e.data && e.data.effects) : []
+    } catch (err) { return [] }
+  }
+  function chooseEffects() {
+    const succ = sixes() + (J.pride ? 1 : 0), N = Math.max(0, succ - (J.req || 1))
+    if (!N || !J.skill) return
+    const ov = $('fx'), list = $('fxlist'), counts = new Map(), free = []
+    let effs = []
+    $('fxtitle').textContent = N === 1 ? t('Sheet.FxChoose1') : tf('Sheet.FxChooseN', { n: N })
+    $('fxsk').textContent = J.name; $('fxhint').textContent = t('Sheet.FxHint')
+    $('fxfree').placeholder = t('Sheet.FxFreePh'); $('fxadd').textContent = t('Sheet.Add')
+    $('fxcancel').textContent = t('Sheet.Cancel'); $('fxok').textContent = t('Sheet.Ok')
+    const used = () => [...counts.values()].reduce((a, b) => a + b, 0) + free.length
+    const draw = () => {
+      const u = used()
+      list.innerHTML = effs.map((x, i) => `<div class="fxe${counts.get(i) ? ' on' : ''}"><span>${esc(x)}</span><span class="q"><button type="button" data-m="${i}"${counts.get(i) ? '' : ' disabled'}>−</button><b>${counts.get(i) || 0}</b><button type="button" data-p="${i}"${u >= N ? ' disabled' : ''}>+</button></span></div>`).join('')
+        + free.map((x, i) => `<div class="fxe on"><span>${esc(x)}</span><span class="q"><button type="button" data-f="${i}">×</button></span></div>`).join('')
+      $('fxleft').textContent = tf('Sheet.FxLeft', { n: N - u, total: N })
+      $('fxok').disabled = u !== N; $('fxadd').disabled = u >= N || !$('fxfree').value.trim()
+    }
+    const done = (r) => { ov.hidden = true; ov.onkeydown = null; if (r) { J.fxdone = r; renderJet() } }
+    list.onclick = (e) => {
+      const b = e.target.closest('button'); if (!b) return
+      if (b.dataset.p !== undefined) counts.set(Number(b.dataset.p), (counts.get(Number(b.dataset.p)) || 0) + 1)
+      else if (b.dataset.m !== undefined) counts.set(Number(b.dataset.m), Math.max(0, (counts.get(Number(b.dataset.m)) || 0) - 1))
+      else if (b.dataset.f !== undefined) free.splice(Number(b.dataset.f), 1)
+      draw()
+    }
+    const addFree = () => { const v = $('fxfree').value.trim(); if (!v || used() >= N) return; free.push(v); $('fxfree').value = ''; draw() }
+    $('fxadd').onclick = addFree
+    $('fxfree').value = ''; $('fxfree').oninput = draw
+    $('fxfree').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); addFree() } }
+    $('fxcancel').onclick = () => done(null)
+    $('fxok').onclick = () => { const r = []; effs.forEach((x, i) => { for (let k = 0; k < (counts.get(i) || 0); k++) r.push(x) }); done(r.concat(free)) }
+    ov.onkeydown = (e) => { if (e.key === 'Escape') done(null) }
+    ov.onclick = (e) => { if (e.target === ov) done(null) }
+    list.innerHTML = `<p>${esc(t('Sheet.Loading'))}</p>`
+    ov.hidden = false; draw()
+    skillEffects(J.skill).then((l) => { effs = l; draw() })
+  }
+  function renderJet() {
+    if (!jetRestored && hero.hasState !== false) {
+      jetRestored = true
+      const raw = g('data.lastRoll')
+      if (raw && !J) { try { J = JSON.parse(raw); J.busy = false; jetSaved = jetSer() } catch (e) { J = null } }
+    }
+    const l = objList()
+    if (selObj !== null && !l.find((o) => o.k === selObj)) selObj = null
+    const actBtns = (cf, cl, cp, luck) => `<button type="button" data-act="force"${cf ? '' : ' disabled'}>${esc(t('Sheet.Force'))}</button><button type="button" data-act="luck"${cl ? '' : ' disabled'} title="${esc(tf('Sheet.LuckTip', { n: luck }))}">${esc(t('Sheet.UseLuck'))}</button><button type="button" data-act="pride"${cp ? '' : ' disabled'} title="${esc(t('Sheet.PrideTip'))}">${esc(t('Sheet.UsePride'))}</button>`
+    let tagHtml = ''
+    let h, acts = actBtns(false, false, false, num(g('data.luck')) ?? 0)
+    if (!J) h = `<p class="empty">${esc(t('Sheet.RollHint'))}</p>`
+    else {
+      tagHtml = `<span class="dtag">${esc(tf(J.req === 1 ? 'Sheet.TagReq1' : 'Sheet.TagReqN', { d: t('Sheet.Diff' + J.req), n: J.req }))}</span>`
+      const nm = `<b class="jnm">${esc(J.name)}</b><button type="button" class="jinfo${J.info ? ' on' : ''}" data-info="1" aria-label="${esc(J.detail)}">i</button>`
+      const pop = J.info ? `<div class="jpop">${esc(J.detail)}</div>` : ''
+      const noteTxt = J.notes.join(' · ')
+      const row2 = `<div class="jr2" title="${esc(noteTxt)}">${esc(noteTxt)}</div>`
+      const chosenRow = J.fxdone && J.fxdone.length ? `<div class="jr3 chosen">${J.fxdone.map((x) => `<span title="${esc(x)}">${esc(x)}</span>`).join('')}</div>` : '<div class="jr3"></div>'
+      const resBlock = (big, word, sub, ok) => `<span class="jres ${ok ? 'ok' : 'ko'}"><b>${esc(big)}</b><span>${esc(word)}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</span>`
+      const grid = (r1, r3, right) => `<div class="jg"><div class="jc1"><div class="jr1">${nm}${r1}</div>${row2}${r3}</div>${right}</div>${pop}`
+      if (J.auto) h = grid('', '<div class="jr3"></div>', resBlock('✕', t('Sheet.BrokenAuto'), '', false))
+      else if (J.n < 1) h = grid('', '<div class="jr3"></div>', resBlock('✕', t('Sheet.NoDice'), '', false))
+      else if (J.busy && !J.dice.length) h = grid(`<span class="empty">${esc(t('Sheet.Rolling'))}</span>`, '<div class="jr3"></div>', '')
+      else {
+        const succ = sixes() + (J.pride ? 1 : 0), req = J.req || 1, fx = succ > req ? succ - req : 0, brk = isBroken()
+        const lastFree = ['upset', 'scared', 'exhausted', 'injured'].filter((s) => !getActive().includes(s))
+        const all6 = J.dice.length > 0 && J.dice.every((d) => d.v === 6)
+        const luck = num(g('data.luck')) ?? 0
+        const canForce = !J.forced && !all6 && !J.busy
+        const canLuck = !J.chanced && !all6 && luck >= 1 && !J.busy && !brk
+        const canPride = !J.pride && !g('data.pride.used') && !J.busy && !brk
+        acts = actBtns(canForce && !forcing, canLuck && !forcing, canPride && !forcing, luck)
+        if (J.skill && fx > 0 && !J.busy && !forcing) acts = (J.fxdone ? `<button type="button" disabled>${esc(t('Sheet.FxDone'))}</button>` : `<button type="button" class="fxb" data-act="fx">${esc(fx === 1 ? t('Sheet.FxChoose1') : tf('Sheet.FxChooseN', { n: fx }))}</button>`) + acts
+        const ok = succ >= req
+        const word = succ === 0 ? t('Sheet.NoSuccess') : succ === 1 ? t('Sheet.WordSuccess1') : t('Sheet.WordSuccessN')
+        const sub = ok ? (fx ? (fx === 1 ? t('Sheet.BonusEffects1') : tf('Sheet.BonusEffects', { n: fx })) : '') : (succ > 0 ? t('Sheet.NoSuccess') : '')
+        const sorted = J.dice.slice().sort((a, b) => (b.v === 6) - (a.v === 6))
+        const dice = `<div class="dice" style="--n:${Math.max(1, sorted.length)}">${sorted.map((d) => `<span class="d${d.v === 6 ? ' w' : ' dim'}">${d.v === 6 ? '' : d.v}</span>`).join('')}</div>`
+        const r3 = forcing ? `<div class="jr3 jforce"><b>${esc(t('Sheet.ForceChoose'))}</b>${(lastFree.length ? lastFree : ['broken']).map((s) => `<button type="button" data-fs="${s}">${esc(t('State.' + cap(s)))}</button>`).join('')}<button type="button" data-act="cancelforce">${esc(t('Sheet.Cancel'))}</button></div>` : chosenRow
+        h = grid(dice, r3, resBlock(String(succ), word, sub, ok))
+      }
+    }
+    if (J) acts += `<button type="button" class="jclr" data-act="clearjet" title="${esc(t('Sheet.ClearJet'))}">✕ ${esc(t('Sheet.ClearJet'))}</button>`
+    setHTML($('objchips'), tagHtml)
+    if (J && !J.busy) { const ser = jetSer(); if (ser !== jetSaved) { jetSaved = ser; Promise.resolve(hero.set('data.lastRoll', ser)).catch(() => {}) } }
+    setHTML($('jbody'), J ? '<div class="jr">' + h + '</div>' : h)
+    setHTML($('jacts'), acts)
+  }
+  async function forceWith(state) {
+    forcing = false
+    const act = getActive().slice()
+    if (!act.includes(state)) act.push(state)
+    // Brisé = subir un nouvel État alors que les quatre modérés sont déjà cochés (livre p. 62) : proposé à la place des États modérés quand ils sont tous pris
+    J.forced = true
+    try { await hero.update((d) => { writeActive(d, act) }) } catch (e) { fail(e) }
+    await rerollFailed(tf('Sheet.NoteForced', { s: t('State.' + cap(state)) }))
+  }
+
+  // ---- saisie des nombres, des liens et des cases ----
+  sheetEl.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); e.target.blur() } })
+  sheetEl.addEventListener('change', (e) => {
+    const el = e.target
+    if (el.dataset && el.dataset.rel) {
+      const list = el.dataset.rel, i = Number(el.dataset.i), f = el.dataset.f, v = el.value
+      if (v === '' && !asArray(g('data.' + list))[i]) return
+      hero.update((d) => {
+        if (!Array.isArray(d[list])) d[list] = []
+        while (d[list].length <= i) d[list].push({})
+        if (v === '') delete d[list][i][f]; else d[list][i][f] = v
+      })
+      return
+    }
+    const path = el.dataset && el.dataset.num
+    if (!path) return
+    const raw = el.value.trim()
+    if (raw === '') { setPath(path, el.dataset.empty === 'zero' ? 0 : undefined); return }
+    const n = Number(raw)
+    const min = el.dataset.min !== undefined ? Number(el.dataset.min) : null
+    const max = el.dataset.max !== undefined ? Number(el.dataset.max) : null
+    const restore = () => { el.value = num(g(path)) ?? (el.classList.contains('agein') ? '' : 0) }
+    if (!Number.isInteger(n) || (min !== null && n < min) || (max !== null && n > max)) {
+      // valeur refusée : rien n'est écrit, l'ancienne valeur revient, un avertissement s'affiche
+      const range = max !== null ? t('Sheet.RangeBetween').replace('{min}', min).replace('{max}', max) : t('Sheet.RangeMin').replace('{min}', min)
+      restore()
+      showAlert(t('Sheet.InvalidValue').replace('{label}', el.dataset.label).replace('{range}', range))
+      return
+    }
+    // total des attributs : jamais au-dessus de l'âge (livre p. 58) ; on peut toujours en retirer
+    if (path.startsWith('data.attributes.')) {
+      const age = num(g('data.age'))
+      if (age !== null && n > (num(g(path)) ?? 0)) {
+        const total = attrTotal(path, n)
+        if (total > age) { restore(); showAlert(t('Sheet.TotalTooHigh').replace('{age}', age).replace('{total}', total)); return }
+      }
+    }
+    setPath(path, n)
+    // âge baissé sous le total des attributs : accepté, mais on avertit
+    if (path === 'data.age') {
+      const total = attrTotal('', 0)
+      if (total > n) showAlert(t('Sheet.AgeBelowTotal').replace('{age}', n).replace('{total}', total))
+    }
+  })
+  sheetEl.addEventListener('click', async (e) => {
+    const wb = e.target.closest('[data-wiz]'); if (wb) { openWizard(wb.dataset.wiz); return }
+    const pen = e.target.closest('[data-pen]'), del = e.target.closest('[data-delobj]')
+    const inf = e.target.closest('[data-info]')
+    if (inf && J) { J.info = !J.info; renderJet(); return }
+    const rl = e.target.closest('[data-roll]'), ra = e.target.closest('[data-rolla]'), ac = e.target.closest('[data-act]'), fs = e.target.closest('[data-fs]')
+    if (rl) { askRoll(rl.dataset.attr, rl.dataset.roll); return }
+    if (ra && e.target.tagName !== 'INPUT') { askRoll(ra.dataset.rolla, null); return }
+    if (fs && J) { forceWith(fs.dataset.fs); return }
+    if (ac && J) {
+      const a = ac.dataset.act
+      if (a === 'force') { forcing = true; renderJet() }
+      else if (a === 'cancelforce') { forcing = false; renderJet() }
+      else if (a === 'clearjet') { J = null; forcing = false; jetSaved = ''; Promise.resolve(hero.remove('data.lastRoll')).catch(() => {}); renderJet() }
+      else if (a === 'fx') { chooseEffects() }
+      else if (a === 'luck') { if (isBroken()) return; J.chanced = true; try { await hero.increment('data.luck', -1) } catch (err) { fail(err) } await rerollFailed(t('Sheet.NoteLuck'), true) }
+      else if (a === 'pride') { J.pride = true; J.notes.push(t('Sheet.NotePride')); try { await setPath('data.pride.used', true) } catch (err) { fail(err) } renderJet(); render() }
+      return
+    }
+    if (pen) {
+      try {
+        if (pen.dataset.pen === 'type') {
+          const r = await pickLib('Type', t('Sheet.ChooseType'), { single: true, clearable: !!g('data.stereotype.name') })
+          if (r && r.clear) await hero.remove('data.stereotype')
+          else if (r && r.picked && r.picked[0]) await hero.embed('data.stereotype', r.picked[0], TYPE_KEYS)
+        } else {
+          const r = await pickLib('Item', t('Sheet.ChooseObjects'), { single: false })
+          if (r && r.picked) for (const it of r.picked) await hero.embed('data.objects', it, ['bonus'])
+        }
+      } catch (err) { fail(err) }
+      return
+    }
+    if (del) { try { await hero.remove('data.objects[' + del.dataset.delobj + ']') } catch (err) { fail(err) } return }
+    const el = e.target.closest('[data-box],[data-state],[data-flag]')
+    if (!el) return
+    if (el.dataset.box) {
+      const cur = num(g(el.dataset.box)) ?? 0, n = Number(el.dataset.i) + 1
+      setPath(el.dataset.box, cur === n ? n - 1 : n)
+    } else if (el.dataset.state) {
+      const s = el.dataset.state, act = getActive().slice(), k = act.indexOf(s)
+      if (k >= 0) act.splice(k, 1); else act.push(s)
+      hero.update((d) => { writeActive(d, act) })
+    } else if (el.dataset.flag) {
+      setPath(el.dataset.flag, !g(el.dataset.flag))
+    }
+  })
+  // ce qui était sous un champ en cours de saisie se redessine dès qu'on le quitte
+  sheetEl.addEventListener('focusout', () => setTimeout(() => { try { render(); enforceLuck() } catch (e) { console.error('fiche TFTL :', e) } }, 0))
+  // la Chance ne dépasse jamais son maximum (15 − âge) : si l'âge change, les cases en trop se décochent
+  let luckFix = false
+  const enforceLuck = () => {
+    const lm = num(g('view.data.luckMax')), l = num(g('data.luck'))
+    if (lm !== null && l !== null && l > lm && !luckFix) { luckFix = true; Promise.resolve(setPath('data.luck', lm)).finally(() => { luckFix = false }) }
+  }
+  // pendant la frappe dans un champ, on ne redessine rien (le focusout s'en charge) ; une erreur ne doit jamais bloquer le SDK
+  const typing = () => { const a = document.activeElement; return !!a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA') && sheetEl.contains(a) }
+  // ---- assistant de création guidée : les 16 étapes du livre (VF p. 52-58, PDF 53-59) ; rien n'est écrit avant « Terminer » ----
+  // TEEN : variante Ado (Things from the Flood, VF p. 60-64 et 96) — même fenêtre, autres règles et autres champs
+  const TEEN = false
+  const TS = TEEN ? 'T' : '', WP = TEEN ? 'Wiz.T' : 'Wiz.S'
+  const AGE_MIN = TEEN ? 14 : 10, AGE_MAX = TEEN ? 19 : 15
+  const SHK = TEEN ? 'shame' : 'pride', RELK = TEEN ? 'teenRelations' : 'kidRelations', FRK = TEEN ? 'friction' : 'haven'
+  const KIDW = (i) => (TEEN ? t('Sheet.TeenWord') : t('Sheet.Child')) + ' ' + (i + 1)
+  const WZ_TYPE_KEYS = ['iconicItems', 'problems', 'drives', 'prides', 'shames', 'kidRelations', 'npcRelations', 'anchors', 'names']
+  const WZ_STEPS = TEEN ? [
+    { k: 'type' }, { k: 'age' }, { k: 'attrs' }, { k: 'skills' },
+    { k: 'text', f: 'fetish', sug: 'iconicItems', lab: 'Kid.FetishItem', line: true },
+    { k: 'text', f: 'problem', sug: 'problems', lab: 'Kid.Problem' },
+    { k: 'text', f: 'drive', sug: 'drives', lab: 'Kid.Drive' },
+    { k: 'text', f: 'pride', sug: 'shames', lab: 'Teen.Shame' },
+    { k: 'links' },
+    { k: 'text', f: 'anchor', sug: 'anchors', lab: 'Kid.Anchor' },
+    { k: 'text', f: 'haven', lab: 'Teen.Friction', rows: 4 },
+    { k: 'name' },
+    { k: 'text', f: 'appearance', lab: 'Common.Description', rows: 5 },
+    { k: 'text', f: 'song', lab: 'Kid.FavoriteSong', line: true }
+  ] : [
+    { k: 'type' }, { k: 'age' }, { k: 'attrs' }, { k: 'luck' }, { k: 'skills' },
+    { k: 'text', f: 'fetish', sug: 'iconicItems', lab: 'Kid.FetishItem', line: true },
+    { k: 'text', f: 'problem', sug: 'problems', lab: 'Kid.Problem' },
+    { k: 'text', f: 'drive', sug: 'drives', lab: 'Kid.Drive' },
+    { k: 'text', f: 'pride', sug: 'prides', lab: 'Kid.Pride' },
+    { k: 'links' },
+    { k: 'text', f: 'anchor', sug: 'anchors', lab: 'Kid.Anchor' },
+    { k: 'name' },
+    { k: 'text', f: 'appearance', lab: 'Common.Description', rows: 5 },
+    { k: 'text', f: 'song', lab: 'Kid.FavoriteSong', line: true }
+  ]
+  const wzLines = (v) => String(v || '').split(/\r?\n/).map((s) => s.replace(/^\s*[*•■\-–]+\s*/, '').trim()).filter(Boolean)
+  const wzSt = () => (W.mode === 'bilan' ? [{ k: 'b1' }, { k: 'b2' }, { k: 'b3' }, { k: 'b4' }, { k: 'b5' }] : W.mode === 'reset' ? [{ k: 'reset' }] : WZ_STEPS)
+  let W = null
+  const wzCap = (sk) => (W.keySk.includes(sk) ? 3 : 1)
+  const wzSum = (o, keys) => keys.reduce((s, k) => s + (o[k] || 0), 0)
+  const wzValid = (i) => {
+    const k = wzSt()[i].k
+    if (k === 'b3') return !W.bl.resolved || !!String(W.problem).trim()
+    if (k === 'b4') return TEEN || !W.bl.bday || W.age >= AGE_MAX || wzSum(W.attrs, ATTRS) === wzSum(W.at0, ATTRS) + 1
+    if (k === 'b5') return wzValid(2) && wzValid(3)
+    if (k === 'reset') return true
+    if (k === 'type') return !!W.typeName
+    if (k === 'age') return W.age >= AGE_MIN && W.age <= AGE_MAX
+    if (k === 'attrs') return W.age >= AGE_MIN && wzSum(W.attrs, ATTRS) === (TEEN ? 14 : W.age) && ATTRS.every((a) => W.attrs[a] >= 1 && W.attrs[a] <= 5)
+    if (k === 'skills') return wzSum(W.skills, SKILLS.map((s) => s[0])) === 10 && SKILLS.every(([s]) => W.skills[s] >= 0 && W.skills[s] <= wzCap(s))
+    return true
+  }
+  const WZ_KEYS = WZ_TYPE_KEYS.map((k) => 'data.' + k).concat(['data.keySkills.skills', 'data.ruleset'])
+  // une seule requête : tous les Stéréotypes avec leurs propositions (le choix se fait DANS la fenêtre, pas dans une seconde modale)
+  async function wzQueryTypes() {
+    try { const r = await EP.query({ entity: 'Type', sort: 'name', limit: 100, keys: WZ_KEYS }); return (r.entries || []).filter(sameSet) }
+    catch (err) { console.error('fiche TFTL : lecture des Stéréotypes', err); return [] }
+  }
+  function wzApplyType(e, chosen) {
+    const d = (e && e.data) || {}
+    W.sug = {}; WZ_TYPE_KEYS.forEach((k) => { W.sug[k] = wzLines(d[k]) })
+    W.keySk = asArray(d.keySkills && d.keySkills.skills)
+    W.typeName = e.name
+    if (chosen) W.typeEntry = e
+    SKILLS.forEach(([s]) => { if ((W.skills[s] || 0) > wzCap(s)) W.skills[s] = wzCap(s) })
+  }
+  async function openWizard(mode) {
+    mode = mode === 'reset' || mode === 'bilan' ? mode : 'create'
+    const rel = (l, n) => Array.from({ length: n }, (_, i) => { const r = asArray(g('data.' + l))[i] || {}; return { name: r.name || '', text: r.text || '' } })
+    const sk = {}; SKILLS.forEach(([s]) => { sk[s] = Math.max(0, Math.min(5, num(g('data.skills.' + s)) ?? 0)) })
+    const at = {}; ATTRS.forEach((a) => { at[a] = Math.max(1, Math.min(5, num(g('data.attributes.' + a)) ?? 1)) })
+    W = { mode, step: 0, types: [], q: '', typeEntry: null, typeName: g('data.stereotype.name') || '', keySk: asArray(g('data.stereotype.keySkills.skills')), sug: {}, age: num(g('data.age')),
+      attrs: at, skills: sk, fetish: g('data.fetishItem') || '', problem: g('data.problem') || '', drive: g('data.drive') || '', pride: g('data.' + SHK + '.text') || '', anchor: g('data.anchor') || '',
+      kids: rel(RELK, 4), npcs: rel('npcRelations', 2), name: g('name') || '', appearance: g('data.appearance') || '', song: g('data.favoriteSong') || '', haven: g('data.' + FRK) || '' }
+    W.sk0 = { ...sk }; W.at0 = { ...at }; W.xp0 = Math.max(0, num(g('data.xp')) ?? 0)
+    W.scars0 = TEEN ? asArray(g('data.scars')) : []
+    W.bl = { scarDel: [], luck: true, pride: true, states: true, q: [true, false, false, false, false], spend: false, bday: false, resolved: false, after: 'new' }
+    W.luck0 = Math.max(0, num(g('data.luck')) ?? 0); W.prideUsed = !!g('data.' + SHK + '.used'); W.states0 = getActive().slice(); W.rlevel = 'zero'; W.confirm = ''
+    W.t0txt = JSON.stringify([W.problem, W.pride, W.fetish]); W.t0rel = JSON.stringify([W.kids, W.npcs])
+    WZ_TYPE_KEYS.forEach((k) => { W.sug[k] = [] })
+    $('wztitle').textContent = t(mode === 'bilan' ? 'Wiz.TitleBilan' : mode === 'reset' ? 'Wiz.TitleReset' + TS : 'Wiz.Title' + TS); $('wzcancel').textContent = t('Sheet.Cancel'); $('wzprev').textContent = t('Wiz.Prev')
+    $('wz').hidden = false
+    wzDraw()
+    if (mode !== 'create') return
+    W.types = await wzQueryTypes()
+    if (!W) return
+    const cur = W.types.find((x) => x.name === W.typeName)
+    if (cur) wzApplyType(cur, false)
+    wzDraw()
+  }
+  const wzClose = () => { $('wz').hidden = true; W = null }
+  const wzTypeList = () => {
+    const q = W.q.trim().toLowerCase(), l = W.types.filter((x) => !q || x.name.toLowerCase().includes(q))
+    return l.length ? l.map((x) => `<button type="button" class="sg${x.name === W.typeName ? ' on' : ''}" data-wz-type="${esc(x.id)}">${esc(x.name)}</button>`).join('') : `<p class="stk">${esc(t('Sheet.NoResults'))}</p>`
+  }
+  const wzTypeInfo = () => W.typeName ? `<b>${esc(W.typeName)}</b>${W.keySk.length ? '<br>' + esc(t('Wiz.KeySkills')) + ' ' + W.keySk.map((s) => '★ ' + esc(t('Skill.' + cap(s)))).join(', ') : ''}` : `<span class="bad">${esc(t('Wiz.NoType'))}</span>`
+  function wzDraw() {
+    if (W.mode === 'bilan') { wzDrawBilan(); return }
+    const n = W.step, S = wzSt()[n], N = wzSt().length, cr = W.mode === 'create'
+    $('wzstep').textContent = cr ? t(WP + (n + 1)) : ''
+    $('wzfrac').textContent = cr ? (n + 1) + '/' + N : ''
+    $('wzbar').parentNode.style.setProperty('--n', cr ? N : 1)
+    $('wzbar').style.width = cr ? Math.round(((n + 1) / N) * 100) + '%' : '100%'
+    $('wzprev').hidden = !cr
+    $('wzprev').disabled = n === 0
+    const last = n === N - 1
+    $('wznext').textContent = last ? t(cr ? 'Wiz.Finish' : W.mode === 'reset' ? 'Wiz.MenuReset' : 'Wiz.Apply') : t('Wiz.Next')
+    $('wznext').disabled = !wzValid(n)
+    let h = `<h3>${esc(t(cr ? WP + (n + 1) : 'Wiz.TitleReset' + TS))}</h3>`
+    if (S.k === 'reset') {
+      h += `<div class="warn">${esc(t('Wiz.RLwarn' + TS))}</div>`
+    } else if (S.k === 'type') {
+      h += `<p class="hint">${esc(t('Wiz.H1' + TS))}</p><input class="wi" type="text" id="wzq" data-wz-q placeholder="${esc(t('Sheet.Search'))}" value="${esc(W.q)}" autocomplete="off"><div class="sgs" id="wztl" style="margin-top:8px">${wzTypeList()}</div>`
+      h += `<p class="stk" id="wzts">${wzTypeInfo()}</p>`
+    } else if (S.k === 'age') {
+      h += `<p class="hint">${esc(t('Wiz.H2' + TS))}</p><div class="chips">${Array.from({ length: AGE_MAX - AGE_MIN + 1 }, (_, i) => AGE_MIN + i).map((a) => `<button type="button" class="chip2${W.age === a ? ' on' : ''}" data-wz-age="${a}">${a}</button>`).join('')}</div>`
+    } else if (S.k === 'attrs') {
+      const left = (TEEN ? 14 : (W.age || 0)) - wzSum(W.attrs, ATTRS)
+      h += `<p class="hint">${esc(tf('Wiz.H3', { n: TEEN ? 14 : (W.age ?? '?') }))}</p>`
+      h += ATTRS.map((a) => `<div class="wr"><span class="lb">${esc(t('Attribute.' + cap(a)))}</span><button type="button" data-wz-adj="attrs:${a}:-1"${W.attrs[a] <= 1 ? ' disabled' : ''}>−</button><span class="v">${W.attrs[a]}</span><button type="button" data-wz-adj="attrs:${a}:1"${W.attrs[a] >= 5 || left <= 0 ? ' disabled' : ''}>+</button></div>`).join('')
+      h += `<p class="${left === 0 ? 'ok' : 'bad'}">${esc(left === 0 ? t('Wiz.Done') : left > 0 ? tf('Wiz.Left', { n: left }) : tf('Wiz.Over', { n: -left }))}</p>`
+    } else if (S.k === 'luck') {
+      const lk = Math.max(0, 15 - (W.age || 0))
+      h += `<p class="hint">${esc(t('Wiz.H4')).replace(/\n/g, '<br>')}</p><div class="luckn">${lk}</div>`
+    } else if (S.k === 'skills') {
+      const left = 10 - wzSum(W.skills, SKILLS.map((s) => s[0]))
+      h += `<p class="hint">${esc(t('Wiz.H5'))}</p>`
+      ATTRS.forEach((a) => {
+        h += `<div class="sgrp">${esc(t('Attribute.' + cap(a)))}</div>`
+        h += SKILLS.filter(([, at]) => at === a).map(([s]) => { const key = W.keySk.includes(s)
+          return `<div class="wr"><span class="lb">${key ? `<span title="${esc(t('Sheet.KeySkill'))}">★ </span>` : ''}${esc(t('Skill.' + cap(s)))} <small>(max ${wzCap(s)})</small></span><button type="button" data-wz-adj="skills:${s}:-1"${W.skills[s] <= 0 ? ' disabled' : ''}>−</button><span class="v">${W.skills[s]}</span><button type="button" data-wz-adj="skills:${s}:1"${W.skills[s] >= wzCap(s) || left <= 0 ? ' disabled' : ''}>+</button></div>` }).join('')
+      })
+      h += `<p class="${left === 0 ? 'ok' : 'bad'}">${esc(left === 0 ? t('Wiz.Done') : left > 0 ? tf('Wiz.Left', { n: left }) : tf('Wiz.Over', { n: -left }))}</p>`
+    } else if (S.k === 'text') {
+      const sug = S.sug ? W.sug[S.sug] : []
+      if (S.sug) h += `<p class="hint">${esc(t('Wiz.PickOrWrite'))}</p>` + (sug.length ? `<div class="sgs">${sug.map((x, i) => `<button type="button" class="sg${W[S.f] === x ? ' on' : ''}" data-wz-sg="${i}">${esc(x)}</button>`).join('')}</div>` : `<p class="stk">${esc(t('Wiz.NoSuggestions'))}</p>`)
+      h += `<label class="fl" for="wzf">${esc(t(S.lab))}</label>` + (S.line ? `<input class="wi" id="wzf" type="text" data-wz-f="${S.f}" value="${esc(W[S.f])}">` : `<textarea class="wi" id="wzf" rows="${S.rows || 3}" data-wz-f="${S.f}">${esc(W[S.f])}</textarea>`)
+      if (S.f === 'fetish') h += `<p class="stk">+2</p>`
+    } else if (S.k === 'links') {
+      h += `<p class="hint">${esc(t('Wiz.H10' + TS))}</p>`
+      const row = (list, arr, i, lbl) => `<div class="lk"><b>${esc(lbl)}</b><div class="two"><input class="wi" type="text" data-wz-rel="${list}:${i}:name" value="${esc(arr[i].name)}" placeholder="${esc(t('Common.Name'))}"><textarea class="wi" rows="2" data-wz-rel="${list}:${i}:text">${esc(arr[i].text)}</textarea></div></div>`
+      h += W.kids.map((_, i) => row('kids', W.kids, i, KIDW(i))).join('') + W.npcs.map((_, i) => row('npcs', W.npcs, i, t('Sheet.Npc') + ' ' + (i + 1))).join('')
+    } else if (S.k === 'name') {
+      h += `<p class="hint">${esc(t('Wiz.H12' + TS))}</p>`
+      if (W.sug.names.length) h += `<label class="fl">${esc(t('Wiz.Suggestions'))}</label><ul class="hl">${W.sug.names.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`
+      h += `<label class="fl" for="wzf">${esc(t('Common.Name'))}</label><input class="wi" id="wzf" type="text" data-wz-f="name" value="${esc(W.name)}">`
+    }
+    $('wzbody').innerHTML = h
+    const f = $('wzf'); if (f && (S.k === 'text' || S.k === 'name')) f.focus()
+  }
+  // ---- Bilan du Mystère : 5 étapes (Phase 6 – Évolution, livre p. 88) ; rien n'est écrit avant « Terminer » ----
+  const wzSpent = () => SKILLS.reduce((a, [s]) => a + (W.skills[s] - W.sk0[s]), 0) * 5
+  const wzGain = () => W.bl.q.filter(Boolean).length
+  const wzXpTotal = () => Math.min(10, W.xp0 + wzGain())
+  const wzRelsChanged = () => JSON.stringify([W.kids, W.npcs]) !== W.t0rel
+  function wzBilanSummary() {
+    const bl = W.bl, rows = [], ageUp = bl.bday && W.age != null && W.age < AGE_MAX
+    const newAge = ageUp ? W.age + 1 : W.age, maxL = W.age == null ? null : Math.max(0, 15 - newAge), parts = []
+    if (!TEEN && bl.luck && maxL !== null) parts.push(t('Kid.Luck') + ' ' + W.luck0 + ' → ' + maxL)
+    if (bl.pride) parts.push(t(TEEN ? 'Wiz.BlShame' : 'Wiz.BlPride'))
+    if (bl.states && W.states0.length) parts.push(t('Wiz.BlStates'))
+    if (parts.length) rows.push(parts.join(' · '))
+    if (TEEN && bl.scarDel.length) rows.push(tf('Wiz.BlSumScars', { n: bl.scarDel.length, s: bl.scarDel.map((i) => (W.scars0[i] && W.scars0[i].name) || '').join(', ') }))
+    const ch = SKILLS.filter(([s]) => W.skills[s] !== W.sk0[s]).map(([s]) => t('Skill.' + cap(s)) + ' ' + W.sk0[s] + ' → ' + W.skills[s])
+    rows.push(tf('Wiz.BlSumXp', { a: W.xp0, b: Math.max(0, wzXpTotal() - wzSpent()), s: ch.length ? ch.join(', ') : t('Wiz.BlSumNone') }))
+    const same = JSON.stringify([W.problem, W.pride, W.fetish]) === W.t0txt && !wzRelsChanged()
+    rows.push(tf('Wiz.BlSumText' + TS, { c: same ? t('Wiz.BlSumSame') : t('Wiz.BlSumChanged') }))
+    if (ageUp && TEEN) rows.push(tf('Wiz.BlSumBdayT', { a: W.age, b: newAge }))
+    else if (ageUp) { const a = ATTRS.find((x) => W.attrs[x] !== W.at0[x]); rows.push(tf('Wiz.BlSumBday', { a: W.age, b: newAge, at: a ? t('Attribute.' + cap(a)) : '?', m: maxL })) }
+    else if (bl.bday && W.age >= AGE_MAX && bl.after === 'new') rows.push(t('Wiz.BlSumNew'))
+    return rows
+  }
+  function wzDrawBilan() {
+    const n = W.step, S = wzSt()[n], N = 5, bl = W.bl
+    $('wzstep').textContent = W.name || ''
+    $('wzfrac').textContent = (n + 1) + '/' + N
+    $('wzbar').parentNode.style.setProperty('--n', N)
+    $('wzbar').style.width = Math.round(((n + 1) / N) * 100) + '%'
+    $('wzprev').hidden = false; $('wzprev').disabled = n === 0
+    $('wznext').textContent = n === N - 1 ? t('Wiz.Finish') : t('Wiz.Next'); $('wznext').disabled = !wzValid(n)
+    const ck = (key, on, html, dis) => `<div class="ck${dis ? ' dis' : ''}"${dis ? '' : ` data-wz-bl="${key}"`}><i class="${on ? 'x' : ''}">${on ? '✕' : ''}</i><span>${html}</span></div>`
+    let h = '<div class="stp">' + [0, 1, 2, 3, 4].map((i) => `<button type="button" data-wz-go="${i}" class="${i === n ? 'on' : i < n ? 'ok' : ''}">${i + 1}. ${esc(t('Wiz.BlS' + (i + 1)))}</button>`).join('') + '</div>'
+    if (S.k === 'b1') {
+      const maxL = W.age == null ? null : Math.max(0, 15 - (bl.bday && W.age < 15 ? W.age + 1 : W.age))
+      h += `<p class="hint">${esc(t('Wiz.BlH1' + TS))}</p>`
+      if (!TEEN) h += ck('luck', bl.luck, esc(maxL === null ? t('Wiz.BlLuckNoAge') : tf('Wiz.BlLuck', { a: W.luck0, b: maxL })))
+      h += ck('pride', bl.pride, esc(t(TEEN ? 'Wiz.BlShame' : 'Wiz.BlPride')) + ' <small>' + esc(W.prideUsed ? t('Wiz.BlPrideUsed') : t('Wiz.BlPrideFree')) + '</small>')
+      const acc = TEEN ? W.scars0.map((x, i) => [x, i]).filter(([x]) => x && x.name && x.accepted) : []
+      h += W.states0.length ? ck('states', bl.states, esc(t('Wiz.BlStates')) + ' <small>(' + W.states0.map((s) => esc(t('State.' + cap(s)))).join(', ') + ')</small>') : ck('states', false, esc(t('Wiz.BlNoStates')), true)
+      if (TEEN) h += `<p class="hint" style="margin-top:10px">${esc(t('Wiz.BlScarsHint'))}</p>` + (acc.length ? acc.map(([x, i]) => ck('scar' + i, bl.scarDel.includes(i), esc(x.name))).join('') : `<p class="stk">${esc(t('Wiz.BlNoScars'))}</p>`)
+    } else if (S.k === 'b2') {
+      const gain = wzGain(), total = wzXpTotal(), left = total - wzSpent()
+      h += `<p class="hint">${esc(t('Wiz.XpQTitle'))}</p>` + [1, 2, 3, 4, 5].map((i) => ck('q' + (i - 1), bl.q[i - 1], esc(t('Wiz.XpQ' + i + TS)))).join('')
+      h += `<p style="margin:8px 0"><span class="bigxp">${esc(tf('Wiz.BlGain', { n: gain }))}</span> <small>${esc(tf('Wiz.BlTotal', { a: total }))}</small></p>`
+      h += `<p><button type="button" class="chp${bl.spend ? ' on' : ''}" data-wz-bl="spend"${total < 5 ? ' disabled' : ''}>${esc(t('Wiz.BlSpend'))}</button> <small>${esc(t('Wiz.BlSpendHint'))}</small></p>`
+      if (bl.spend) {
+        h += `<p class="xpl"><b>${left}</b> / ${total} XP</p>`
+        ATTRS.forEach((a) => {
+          h += `<div class="sgrp">${esc(t('Attribute.' + cap(a)))}</div>`
+          h += SKILLS.filter(([, at]) => at === a).map(([s]) => `<div class="wr"><span class="lb">${W.keySk.includes(s) ? '★ ' : ''}${esc(t('Skill.' + cap(s)))}</span><button type="button" data-wz-adj="skills:${s}:-1"${W.skills[s] <= W.sk0[s] ? ' disabled' : ''}>−</button><span class="v">${W.skills[s]}</span><button type="button" data-wz-adj="skills:${s}:1"${W.skills[s] >= 5 || left < 5 ? ' disabled' : ''}>+</button></div>`).join('')
+        })
+      }
+    } else if (S.k === 'b3') {
+      h += `<p class="hint">${esc(t('Wiz.BlH3'))}</p>`
+      h += `<label class="fl" for="wzf">${esc(t('Kid.Problem'))}</label><textarea class="wi" id="wzf" rows="2" data-wz-f="problem">${esc(W.problem)}</textarea>`
+      h += `<p style="margin:6px 0"><button type="button" class="chp${bl.resolved ? ' on' : ''}" data-wz-bl="resolved">${bl.resolved ? '☑' : '☐'} ${esc(t('Wiz.BlResolved'))}</button>${bl.resolved && !String(W.problem).trim() ? ` <span class="bad">${esc(t('Wiz.BlResolvedNeed'))}</span>` : ''}</p>`
+      h += `<label class="fl">${esc(t(TEEN ? 'Teen.Shame' : 'Kid.Pride'))}</label><input class="wi" type="text" data-wz-f="pride" value="${esc(W.pride)}">`
+      h += `<label class="fl">${esc(t('Kid.FetishItem'))}</label><input class="wi" type="text" data-wz-f="fetish" value="${esc(W.fetish)}">`
+      const row = (list, arr, i, lbl) => `<div class="lk"><b>${esc(lbl)}</b><div class="two"><input class="wi" type="text" data-wz-rel="${list}:${i}:name" value="${esc(arr[i].name)}" placeholder="${esc(t('Common.Name'))}"><textarea class="wi" rows="1" data-wz-rel="${list}:${i}:text">${esc(arr[i].text)}</textarea></div></div>`
+      h += `<label class="fl">${esc(t('Wiz.S10'))}</label>` + W.kids.map((_, i) => row('kids', W.kids, i, KIDW(i))).join('') + W.npcs.map((_, i) => row('npcs', W.npcs, i, t('Sheet.Npc') + ' ' + (i + 1))).join('')
+    } else if (S.k === 'b4') {
+      h += W.age == null ? '' : ck('bday', bl.bday, esc(tf('Wiz.BlBday', { n: W.name || t('Common.Name'), a: W.age, b: W.age + 1 })))
+      if (bl.bday && W.age >= AGE_MAX) {
+        h += `<div class="warn"><b>${esc(t(TEEN ? 'Wiz.Age20' : 'Wiz.Age16'))}</b><br>${esc(t('Wiz.BlAfter'))}</div>`
+        h += [['new', 'BlAfterNew'], ['tftf', 'BlAfterTftf'], ['keep', 'BlAfterKeep']].filter(([k]) => !(TEEN && k === 'tftf')).map(([k, l]) => `<button type="button" class="rdo${bl.after === k ? ' on' : ''}${k === 'tftf' ? ' dis' : ''}"${k === 'tftf' ? ' disabled' : ` data-wz-after="${k}"`}><i></i><span><b>${esc(t('Wiz.' + l))}</b><small>${esc(t('Wiz.' + l + 'H' + TS))}</small></span></button>`).join('')
+      } else if (bl.bday && TEEN) {
+        h += `<p class="hint">${esc(t('Wiz.BlBdayT'))}</p>`
+      } else if (bl.bday) {
+        const added = wzSum(W.attrs, ATTRS) - wzSum(W.at0, ATTRS)
+        h += `<p class="hint">${esc(t('Wiz.BlBdayPick'))}</p>`
+        h += ATTRS.map((a) => `<div class="wr"><span class="lb">${esc(t('Attribute.' + cap(a)))}</span><button type="button" data-wz-adj="attrs:${a}:-1"${W.attrs[a] <= W.at0[a] ? ' disabled' : ''}>−</button><span class="v">${W.attrs[a]}</span><button type="button" data-wz-adj="attrs:${a}:1"${W.attrs[a] >= 5 || added >= 1 ? ' disabled' : ''}>+</button></div>`).join('')
+        h += `<p class="${added === 1 ? 'ok' : 'bad'}">${esc(added === 1 ? t('Wiz.Done') : tf('Wiz.Left', { n: 1 }))}</p><p class="stk">${esc(tf('Wiz.BdayLuck', { n: Math.max(0, 15 - (W.age + 1)) }))}</p>`
+      }
+    } else if (S.k === 'b5') {
+      h += `<label class="fl">${esc(t('Wiz.BlSum'))}</label>` + wzBilanSummary().map((r) => `<div class="sumrow">${esc(r)}</div>`).join('')
+    }
+    if (S.k === 'b4') h += `<div class="repl"><small>${esc(t('Wiz.BlReplaceHint' + TS))}</small><button type="button" class="chp red" data-wz-replace="1">${esc(t('Wiz.BlReplace'))}</button></div>`
+    $('wzbody').innerHTML = h
+  }
+  async function wzReset(level) {
+    if (level !== 'create') await hero.remove('data.stereotype')
+    await hero.update((d) => {
+      const keys = TEEN ? ['xp', 'fetishItem', 'problem', 'drive', 'anchor', 'appearance', 'favoriteSong', 'friction', 'shame', 'teenRelations', 'npcRelations', 'objects', 'scars', 'hooks'] : ['xp', 'luck', 'fetishItem', 'problem', 'drive', 'anchor', 'appearance', 'favoriteSong', 'haven', 'pride', 'kidRelations', 'npcRelations', 'objects']
+      if (level !== 'create') keys.push('age')
+      keys.forEach((k) => { delete d[k] })
+      d.attributes = {}; d.skills = {}
+      writeActive(d, [])
+    })
+  }
+  async function wzFinish() {
+    const btn = $('wznext'); btn.disabled = true; btn.textContent = t('Wiz.Saving')
+    try {
+      if (W.mode === 'reset') {
+        const lv = W.rlevel
+        await wzReset(lv)
+        wzClose(); setTimeout(openWizard, 0); return
+      }
+      if (W.mode === 'bilan') {
+        const bl = W.bl, ageUp = bl.bday && W.age != null && W.age < AGE_MAX, spent = wzSpent(), total = wzXpTotal()
+        const str = (v) => String(v || '').trim(), rels = (arr) => arr.map((r) => { const o = {}; if (r.name.trim()) o.name = r.name.trim(); if (r.text.trim()) o.text = r.text.trim(); return o })
+        await hero.update((d) => {
+          const newAge = ageUp ? W.age + 1 : (num(d.age) ?? W.age)
+          if (ageUp) { d.age = newAge; if (!TEEN) { if (d.attributes == null || typeof d.attributes !== 'object') d.attributes = {}; ATTRS.forEach((a) => { d.attributes[a] = W.attrs[a] }) } }
+          if (spent > 0) { if (d.skills == null || typeof d.skills !== 'object') d.skills = {}; SKILLS.forEach(([s]) => { d.skills[s] = W.skills[s] }) }
+          d.xp = Math.max(0, total - spent)
+          if (!TEEN && newAge != null) { const lm = Math.max(0, 15 - newAge); d.luck = bl.luck ? lm : Math.min(Math.max(0, num(d.luck) ?? 0), lm) }
+          if (d[SHK] == null || typeof d[SHK] !== 'object') d[SHK] = {}
+          if (bl.pride) d[SHK].used = false
+          if (TEEN && bl.scarDel.length) d.scars = asArray(d.scars).filter((_, i) => !bl.scarDel.includes(i))
+          if (bl.states) writeActive(d, [])
+          if (str(W.problem)) d.problem = str(W.problem); else delete d.problem
+          if (str(W.fetish)) d.fetishItem = str(W.fetish); else delete d.fetishItem
+          if (str(W.pride)) d[SHK].text = str(W.pride); else delete d[SHK].text
+          if (wzRelsChanged()) { d[RELK] = rels(W.kids); d.npcRelations = rels(W.npcs) }
+        })
+        const again = bl.bday && W.age >= AGE_MAX && bl.after === 'new'
+        if (again) await wzReset('zero')
+        wzClose(); if (again) setTimeout(openWizard, 0)
+        return
+      }
+      // la création écrit bien tout, mais E+ peut ne jamais répondre à une écriture (rechargement de la fiche) : on n'attend chaque réponse que 2,5 s, puis la fenêtre se ferme
+      const soft = (p) => Promise.race([p, new Promise((r) => setTimeout(() => { console.warn('tftl: écriture sans réponse, fenêtre fermée quand même'); r() }, 2500))])
+      if (W.typeEntry) await soft(hero.embed('data.stereotype', W.typeEntry, TYPE_KEYS))
+      const rels = (arr) => arr.map((r) => { const o = {}; if (r.name.trim()) o.name = r.name.trim(); if (r.text.trim()) o.text = r.text.trim(); return o })
+      const str = (v) => String(v || '').trim()
+      await soft(hero.update((d) => {
+        d.age = W.age
+        if (d.attributes == null || typeof d.attributes !== 'object') d.attributes = {}
+        ATTRS.forEach((a) => { d.attributes[a] = W.attrs[a] })
+        if (d.skills == null || typeof d.skills !== 'object') d.skills = {}
+        SKILLS.forEach(([s]) => { d.skills[s] = W.skills[s] })
+        if (!TEEN) d.luck = Math.max(0, 15 - W.age)
+        const put = (k, v) => { if (str(v)) d[k] = str(v); else delete d[k] }
+        put('fetishItem', W.fetish); put('problem', W.problem); put('drive', W.drive); put('anchor', W.anchor)
+        put('appearance', W.appearance); put('favoriteSong', W.song); put(FRK, W.haven)
+        if (d[SHK] == null || typeof d[SHK] !== 'object') d[SHK] = {}
+        if (str(W.pride)) d[SHK].text = str(W.pride); else delete d[SHK].text
+        d[RELK] = rels(W.kids); d.npcRelations = rels(W.npcs)
+      }))
+      // le nom peut ne jamais répondre (l'application recharge la fiche) : on ne bloque pas la fermeture dessus
+      if (str(W.name) !== str(g('name'))) await soft(hero.set('name', str(W.name)))
+      wzClose()
+    } catch (e) { btn.disabled = false; btn.textContent = t(W && W.mode === 'reset' ? 'Wiz.MenuReset' : 'Wiz.Finish'); fail(e) }
+  }
+  $('wzcancel').onclick = wzClose
+  $('wzprev').onclick = () => { if (W && W.step > 0) { W.step--; wzDraw() } }
+  $('wznext').onclick = () => { if (!W || !wzValid(W.step)) return; if (W.step === wzSt().length - 1) wzFinish(); else { W.step++; wzDraw() } }
+  $('wz').addEventListener('keydown', (e) => { if (e.key === 'Escape' && W) wzClose() })
+  $('wz').addEventListener('click', async (e) => {
+    if (!W) return
+    const cb = e.target.closest('[data-wz-bl]'), go = e.target.closest('[data-wz-go]'), af = e.target.closest('[data-wz-after]'), rp = e.target.closest('[data-wz-replace]'), rlv = e.target.closest('[data-wz-rl]')
+    if (go) { W.step = Number(go.dataset.wzGo); wzDraw(); return }
+    if (af) { W.bl.after = af.dataset.wzAfter; wzDraw(); return }
+    if (rp) { wzClose(); setTimeout(() => openWizard('reset'), 0); return }
+    if (cb) {
+      const k = cb.dataset.wzBl, bl = W.bl
+      if (/^q\d$/.test(k)) { bl.q[Number(k[1])] = !bl.q[Number(k[1])]; if (wzSpent() > wzXpTotal()) W.skills = { ...W.sk0 } }
+      else if (/^scar\d+$/.test(k)) { const i = Number(k.slice(4)), j = bl.scarDel.indexOf(i); if (j < 0) bl.scarDel.push(i); else bl.scarDel.splice(j, 1) }
+      else if (k === 'resolved') { bl.resolved = !bl.resolved; if (bl.resolved) W.problem = '' }
+      else if (k === 'bday') { bl.bday = !bl.bday; if (!bl.bday) W.attrs = { ...W.at0 } }
+      else bl[k] = !bl[k]
+      wzDraw(); return
+    }
+    const pt = e.target.closest('[data-wz-type]'), ag = e.target.closest('[data-wz-age]'), adj = e.target.closest('[data-wz-adj]'), sg = e.target.closest('[data-wz-sg]')
+    if (pt) {
+      const e2 = W.types.find((x) => x.id === pt.dataset.wzType)
+      if (e2) { wzApplyType(e2, true); wzDraw() }
+    } else if (ag) { W.age = Number(ag.dataset.wzAge); wzDraw() }
+    else if (adj) { const [grp, key, dl] = adj.dataset.wzAdj.split(':'); const o = grp === 'attrs' ? W.attrs : W.skills; o[key] = (o[key] || 0) + Number(dl); wzDraw() }
+    else if (sg) { const S = wzSt()[W.step]; W[S.f] = W.sug[S.sug][Number(sg.dataset.wzSg)]; wzDraw() }
+  })
+  $('wz').addEventListener('input', (e) => {
+    if (!W) return
+    const el = e.target
+    if (el.dataset.wzQ !== undefined) { W.q = el.value; $('wztl').innerHTML = wzTypeList() }
+    else if (el.dataset.wzConfirm !== undefined) { W.confirm = el.value; $('wznext').disabled = !wzValid(W.step) }
+    else if (el.dataset.wzF) { W[el.dataset.wzF] = el.value; if (W.mode === 'bilan') $('wznext').disabled = !wzValid(W.step) }
+    else if (el.dataset.wzRel) { const [l, i, f] = el.dataset.wzRel.split(':'); W[l][Number(i)][f] = el.value }
+  })
+  // Enfant neuf (ni Stéréotype ni âge) : la fenêtre de création s'ouvre toute seule, comme dans SotDL
+  if (!g('data.stereotype.name') && num(g('data.age')) === null) setTimeout(openWizard, 0)
+  hero.subscribe(() => {
+    try { if (!typing()) { render(); enforceLuck() } } catch (e) { console.error('fiche TFTL :', e) }
+    $('loading').hidden = true; sheetEl.hidden = false
+  })
+})()
+</script>
+</body>
+</html>

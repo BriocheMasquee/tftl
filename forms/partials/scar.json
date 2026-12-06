@@ -1,0 +1,19 @@
+{
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "placeholder": "Teen.Scar",
+          "attribute": "name"
+        },
+        {
+          "title": "Teen.ScarAccepted",
+          "type": "toggle",
+          "attribute": "accepted"
+        }
+      ]
+    }
+  ]
+}

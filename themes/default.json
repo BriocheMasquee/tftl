@@ -1,0 +1,94 @@
+{
+  "tintColor": "#F28801",
+  "primaryColor": "#F28801",
+  "textColor": "#231F20",
+  "dividerColor": "#F28801",
+  "bgColor": "#ffffff",
+  "textStyles": {
+    "body": {
+      "font": "Helvetica",
+      "size": 15
+    },
+    "label": {
+      "font": "Helvetica",
+      "color": "#F28801",
+      "size": 15
+    },
+    "title": {
+      "font": "Impact",
+      "color": "#231F20",
+      "case": "uppercase",
+      "size": 28
+    },
+    "subtitle": {
+      "font": "Helvetica-Bold",
+      "color": "#F28801",
+      "case": "uppercase",
+      "size": 12
+    },
+    "heading": {
+      "font": "Helvetica-Bold",
+      "color": "#F28801",
+      "case": "uppercase"
+    },
+    "heading1": {
+      "font": "Helvetica-Bold",
+      "color": "#F28801",
+      "caps": true,
+      "size": 28
+    },
+    "heading2": {
+      "font": "Helvetica-Bold",
+      "color": "#F28801",
+      "caps": true,
+      "size": 25,
+      "divider": true
+    },
+    "heading3": {
+      "font": "Helvetica-Bold",
+      "color": "#F28801",
+      "caps": true,
+      "size": 22
+    },
+    "heading4": {
+      "font": "Helvetica-Bold",
+      "color": "#F28801",
+      "caps": true,
+      "size": 20
+    },
+    "heading5": {
+      "font": "Helvetica-Bold",
+      "color": "#F28801",
+      "size": 18
+    },
+    "ruleTitle": {
+      "font": "Impact",
+      "color": "#000000",
+      "caps": true,
+      "size": 38
+    },
+    "ruleTag": {
+      "font": "Helvetica-Bold",
+      "color": "#FFFFFF",
+      "bgColor": "#000000",
+      "caps": true,
+      "size": 11,
+      "padding": [3, 8]
+    },
+    "source": {
+      "font": "Helvetica-Oblique",
+      "color": "#777777",
+      "size": 13
+    },
+    "warning": {
+      "font": "Helvetica",
+      "size": 14,
+      "color": "#C00000"
+    },
+    "heading6": {
+      "font": "Helvetica-Bold",
+      "color": "#F28801",
+      "size": 16
+    }
+  }
+}

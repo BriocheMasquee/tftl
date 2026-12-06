@@ -1,0 +1,18 @@
+{
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "placeholder": "Common.Name",
+          "attribute": "name"
+        },
+        {
+          "title": "Item.Bonus",
+          "type": "number",
+          "attribute": "bonus"
+        }
+      ]
+    }
+  ]
+}

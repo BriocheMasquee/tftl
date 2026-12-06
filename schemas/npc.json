@@ -1,0 +1,17 @@
+{
+  "defs": {
+    "SpecialAttribute": {
+      "name": "string",
+      "level": "integer",
+      "note": "text"
+    }
+  },
+  "data": {
+    "type": "NPCType",
+    "quote": "text",
+    "specialAttributes": [
+      "SpecialAttribute"
+    ],
+    "ruleset": "Ruleset"
+  }
+}

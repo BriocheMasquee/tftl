@@ -1,0 +1,347 @@
+// Fichier GÉNÉRÉ par tftl-system/outils/generer-ado.py à partir des fichiers de l'Enfant : ne pas modifier à la main.
+{
+  "title": "Entity.Teen",
+  "sections": [
+    {
+      "type": "group",
+      "title": "Entity.Type",
+      "fields": [
+        {
+          "type": "form",
+          "title": "{{data.stereotype.name}}",
+          "attribute": "data.stereotype",
+          "attributeType": "Type",
+          "custom": {
+            "map": {
+              "keySkills": "data.keySkills"
+            }
+          },
+          "form": {
+            "title": "Entity.Type",
+            "partial": "stereotype"
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Kid.Age",
+          "type": "number",
+          "attribute": "data.age"
+        },
+        {
+          "title": "Kid.Xp",
+          "type": "number",
+          "attribute": "data.xp"
+        },
+        {
+          "title": "Kid.FavoriteSong",
+          "attribute": "data.favoriteSong"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Kid.Attributes",
+      "fields": [
+        {
+          "title": "Kid.Attributes",
+          "type": "form",
+          "attribute": "data.attributes",
+          "text": "{{ 'Attribute.Body' | l }} {{ data.attributes.body | default: 0 }} · {{ 'Attribute.Tech' | l }} {{ data.attributes.tech | default: 0 }} · {{ 'Attribute.Heart' | l }} {{ data.attributes.heart | default: 0 }} · {{ 'Attribute.Mind' | l }} {{ data.attributes.mind | default: 0 }}",
+          "form": {
+            "title": "Kid.Attributes",
+            "sections": [
+              {
+                "type": "group",
+                "fields": [
+                  {
+                    "title": "Attribute.Body",
+                    "type": "number",
+                    "attribute": "body"
+                  },
+                  {
+                    "title": "Attribute.Tech",
+                    "type": "number",
+                    "attribute": "tech"
+                  },
+                  {
+                    "title": "Attribute.Heart",
+                    "type": "number",
+                    "attribute": "heart"
+                  },
+                  {
+                    "title": "Attribute.Mind",
+                    "type": "number",
+                    "attribute": "mind"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Kid.Skills",
+      "fields": [
+        {
+          "title": "Kid.Skills",
+          "type": "form",
+          "attribute": "data.skills",
+          "form": {
+            "title": "Kid.Skills",
+            "sections": [
+              {
+                "type": "group",
+                "fields": [
+                  {
+                    "title": "Skill.Sneak",
+                    "type": "number",
+                    "attribute": "sneak"
+                  },
+                  {
+                    "title": "Skill.Force",
+                    "type": "number",
+                    "attribute": "force"
+                  },
+                  {
+                    "title": "Skill.Move",
+                    "type": "number",
+                    "attribute": "move"
+                  },
+                  {
+                    "title": "Skill.Tinker",
+                    "type": "number",
+                    "attribute": "tinker"
+                  },
+                  {
+                    "title": "Skill.Program",
+                    "type": "number",
+                    "attribute": "program"
+                  },
+                  {
+                    "title": "Skill.Calculate",
+                    "type": "number",
+                    "attribute": "calculate"
+                  },
+                  {
+                    "title": "Skill.Contact",
+                    "type": "number",
+                    "attribute": "contact"
+                  },
+                  {
+                    "title": "Skill.Charm",
+                    "type": "number",
+                    "attribute": "charm"
+                  },
+                  {
+                    "title": "Skill.Lead",
+                    "type": "number",
+                    "attribute": "lead"
+                  },
+                  {
+                    "title": "Skill.Investigate",
+                    "type": "number",
+                    "attribute": "investigate"
+                  },
+                  {
+                    "title": "Skill.Comprehend",
+                    "type": "number",
+                    "attribute": "comprehend"
+                  },
+                  {
+                    "title": "Skill.Empathize",
+                    "type": "number",
+                    "attribute": "empathize"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Kid.Conditions",
+      "fields": [
+        {
+          "title": "State.Upset",
+          "type": "toggle",
+          "attribute": "data.conditions.upset"
+        },
+        {
+          "title": "State.Scared",
+          "type": "toggle",
+          "attribute": "data.conditions.scared"
+        },
+        {
+          "title": "State.Exhausted",
+          "type": "toggle",
+          "attribute": "data.conditions.exhausted"
+        },
+        {
+          "title": "State.Injured",
+          "type": "toggle",
+          "attribute": "data.conditions.injured"
+        },
+        {
+          "title": "State.Broken",
+          "type": "toggle",
+          "attribute": "data.conditions.broken"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Teen.Shame",
+      "fields": [
+        {
+          "title": "Teen.ShameUsed",
+          "type": "toggle",
+          "attribute": "data.shame.used"
+        },
+        {
+          "type": "textArea",
+          "attribute": "data.shame.text",
+          "placeholder": "Teen.Shame"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Kid.FetishItem",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "data.fetishItem",
+          "placeholder": "Kid.FetishItem"
+        }
+      ]
+    },
+    {
+      "title": "Kid.Objects",
+      "type": "list",
+      "attribute": "data.objects",
+      "attributeType": "Item",
+      "custom": {
+        "map": {
+          "name": "name",
+          "bonus": "data.bonus"
+        },
+        "itemDetail": "{{definition.detail}}"
+      },
+      "form": {
+        "title": "Entity.Item",
+        "partial": "kid-object"
+      }
+    },
+    {
+      "type": "group",
+      "title": "Kid.Appearance",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "data.appearance",
+          "placeholder": "Kid.Appearance"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Kid.Problem",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "data.problem",
+          "placeholder": "Kid.Problem"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Kid.Drive",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "data.drive",
+          "placeholder": "Kid.Drive"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Kid.Anchor",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "data.anchor",
+          "placeholder": "Kid.Anchor"
+        }
+      ]
+    },
+    {
+      "title": "Teen.Scars",
+      "type": "list",
+      "attribute": "data.scars",
+      "custom": {
+        "itemDetail": "{% if accepted %}{{ 'Teen.ScarAccepted' | l }}{% endif %}"
+      },
+      "form": {
+        "title": "Teen.Scar",
+        "partial": "scar"
+      }
+    },
+    {
+      "title": "Teen.Hooks",
+      "type": "list",
+      "attribute": "data.hooks",
+      "custom": {
+        "itemDetail": "{{ text }}"
+      },
+      "form": {
+        "title": "Teen.Hook",
+        "partial": "hook"
+      }
+    },
+    {
+      "type": "group",
+      "title": "Teen.Friction",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "data.friction",
+          "placeholder": "Teen.Friction"
+        }
+      ]
+    },
+    {
+      "title": "Teen.TeenRelations",
+      "type": "list",
+      "attribute": "data.teenRelations",
+      "custom": {
+        "itemDetail": "{{ text }}"
+      },
+      "form": {
+        "title": "Kid.Relationship",
+        "partial": "relationship"
+      }
+    },
+    {
+      "title": "Kid.NPCRelations",
+      "type": "list",
+      "attribute": "data.npcRelations",
+      "custom": {
+        "itemDetail": "{{ text }}"
+      },
+      "form": {
+        "title": "Kid.Relationship",
+        "partial": "relationship"
+      }
+    }
+  ]
+}

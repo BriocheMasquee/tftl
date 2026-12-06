@@ -1,0 +1,23 @@
+{
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "placeholder": "Common.Name",
+          "attribute": "name"
+        },
+        {
+          "title": "NPC.Difficulty",
+          "type": "number",
+          "attribute": "level"
+        },
+        {
+          "placeholder": "NPC.Note",
+          "type": "textArea",
+          "attribute": "note"
+        }
+      ]
+    }
+  ]
+}

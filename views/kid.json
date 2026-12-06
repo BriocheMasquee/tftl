@@ -1,0 +1,200 @@
+{
+  "spacing": 8,
+  "padding": [
+    16
+  ],
+  "views": [
+    {
+      "style": "title",
+      "value": "{{name}}"
+    },
+    {
+      "style": "subtitle",
+      "value": "{{data.stereotype.name}}{% if data.age %} · {{ 'Kid.Age' | l }} {{ data.age }}{% endif %}"
+    },
+    {
+      "type": "text",
+      "value": "{{descr}}"
+    },
+    {
+      "type": "vStack",
+      "spacing": 2,
+      "views": [
+        {
+          "style": "warning",
+          "value": "{% if data.attributes.body != nil %}{% if data.attributes.body > 5 %}{{ 'Attribute.Body' | l }} : {{ data.attributes.body }} — {{ 'Kid.OutOfRange' | l }} 5{% elif data.attributes.body < 1 %}{{ 'Attribute.Body' | l }} : {{ data.attributes.body }} — {{ 'Kid.OutOfRange' | l }} 1{% endif %}{% endif %}"
+        },
+        {
+          "style": "warning",
+          "value": "{% if data.attributes.tech != nil %}{% if data.attributes.tech > 5 %}{{ 'Attribute.Tech' | l }} : {{ data.attributes.tech }} — {{ 'Kid.OutOfRange' | l }} 5{% elif data.attributes.tech < 1 %}{{ 'Attribute.Tech' | l }} : {{ data.attributes.tech }} — {{ 'Kid.OutOfRange' | l }} 1{% endif %}{% endif %}"
+        },
+        {
+          "style": "warning",
+          "value": "{% if data.attributes.heart != nil %}{% if data.attributes.heart > 5 %}{{ 'Attribute.Heart' | l }} : {{ data.attributes.heart }} — {{ 'Kid.OutOfRange' | l }} 5{% elif data.attributes.heart < 1 %}{{ 'Attribute.Heart' | l }} : {{ data.attributes.heart }} — {{ 'Kid.OutOfRange' | l }} 1{% endif %}{% endif %}"
+        },
+        {
+          "style": "warning",
+          "value": "{% if data.attributes.mind != nil %}{% if data.attributes.mind > 5 %}{{ 'Attribute.Mind' | l }} : {{ data.attributes.mind }} — {{ 'Kid.OutOfRange' | l }} 5{% elif data.attributes.mind < 1 %}{{ 'Attribute.Mind' | l }} : {{ data.attributes.mind }} — {{ 'Kid.OutOfRange' | l }} 1{% endif %}{% endif %}"
+        },
+        {
+          "style": "warning",
+          "value": "{% if data.skills.sneak != nil %}{% if data.skills.sneak > 5 %}{{ 'Skill.Sneak' | l }} : {{ data.skills.sneak }} — {{ 'Kid.OutOfRange' | l }} 5{% elif data.skills.sneak < 0 %}{{ 'Skill.Sneak' | l }} : {{ data.skills.sneak }} — {{ 'Kid.OutOfRange' | l }} 0{% endif %}{% endif %}"
+        },
+        {
+          "style": "warning",
+          "value": "{% if data.skills.force != nil %}{% if data.skills.force > 5 %}{{ 'Skill.Force' | l }} : {{ data.skills.force }} — {{ 'Kid.OutOfRange' | l }} 5{% elif data.skills.force < 0 %}{{ 'Skill.Force' | l }} : {{ data.skills.force }} — {{ 'Kid.OutOfRange' | l }} 0{% endif %}{% endif %}"
+        },
+        {
+          "style": "warning",
+          "value": "{% if data.skills.move != nil %}{% if data.skills.move > 5 %}{{ 'Skill.Move' | l }} : {{ data.skills.move }} — {{ 'Kid.OutOfRange' | l }} 5{% elif data.skills.move < 0 %}{{ 'Skill.Move' | l }} : {{ data.skills.move }} — {{ 'Kid.OutOfRange' | l }} 0{% endif %}{% endif %}"
+        },
+        {
+          "style": "warning",
+          "value": "{% if data.skills.tinker != nil %}{% if data.skills.tinker > 5 %}{{ 'Skill.Tinker' | l }} : {{ data.skills.tinker }} — {{ 'Kid.OutOfRange' | l }} 5{% elif data.skills.tinker < 0 %}{{ 'Skill.Tinker' | l }} : {{ data.skills.tinker }} — {{ 'Kid.OutOfRange' | l }} 0{% endif %}{% endif %}"
+        },
+        {
+          "style": "warning",
+          "value": "{% if data.skills.program != nil %}{% if data.skills.program > 5 %}{{ 'Skill.Program' | l }} : {{ data.skills.program }} — {{ 'Kid.OutOfRange' | l }} 5{% elif data.skills.program < 0 %}{{ 'Skill.Program' | l }} : {{ data.skills.program }} — {{ 'Kid.OutOfRange' | l }} 0{% endif %}{% endif %}"
+        },
+        {
+          "style": "warning",
+          "value": "{% if data.skills.calculate != nil %}{% if data.skills.calculate > 5 %}{{ 'Skill.Calculate' | l }} : {{ data.skills.calculate }} — {{ 'Kid.OutOfRange' | l }} 5{% elif data.skills.calculate < 0 %}{{ 'Skill.Calculate' | l }} : {{ data.skills.calculate }} — {{ 'Kid.OutOfRange' | l }} 0{% endif %}{% endif %}"
+        },
+        {
+          "style": "warning",
+          "value": "{% if data.skills.contact != nil %}{% if data.skills.contact > 5 %}{{ 'Skill.Contact' | l }} : {{ data.skills.contact }} — {{ 'Kid.OutOfRange' | l }} 5{% elif data.skills.contact < 0 %}{{ 'Skill.Contact' | l }} : {{ data.skills.contact }} — {{ 'Kid.OutOfRange' | l }} 0{% endif %}{% endif %}"
+        },
+        {
+          "style": "warning",
+          "value": "{% if data.skills.charm != nil %}{% if data.skills.charm > 5 %}{{ 'Skill.Charm' | l }} : {{ data.skills.charm }} — {{ 'Kid.OutOfRange' | l }} 5{% elif data.skills.charm < 0 %}{{ 'Skill.Charm' | l }} : {{ data.skills.charm }} — {{ 'Kid.OutOfRange' | l }} 0{% endif %}{% endif %}"
+        },
+        {
+          "style": "warning",
+          "value": "{% if data.skills.lead != nil %}{% if data.skills.lead > 5 %}{{ 'Skill.Lead' | l }} : {{ data.skills.lead }} — {{ 'Kid.OutOfRange' | l }} 5{% elif data.skills.lead < 0 %}{{ 'Skill.Lead' | l }} : {{ data.skills.lead }} — {{ 'Kid.OutOfRange' | l }} 0{% endif %}{% endif %}"
+        },
+        {
+          "style": "warning",
+          "value": "{% if data.skills.investigate != nil %}{% if data.skills.investigate > 5 %}{{ 'Skill.Investigate' | l }} : {{ data.skills.investigate }} — {{ 'Kid.OutOfRange' | l }} 5{% elif data.skills.investigate < 0 %}{{ 'Skill.Investigate' | l }} : {{ data.skills.investigate }} — {{ 'Kid.OutOfRange' | l }} 0{% endif %}{% endif %}"
+        },
+        {
+          "style": "warning",
+          "value": "{% if data.skills.comprehend != nil %}{% if data.skills.comprehend > 5 %}{{ 'Skill.Comprehend' | l }} : {{ data.skills.comprehend }} — {{ 'Kid.OutOfRange' | l }} 5{% elif data.skills.comprehend < 0 %}{{ 'Skill.Comprehend' | l }} : {{ data.skills.comprehend }} — {{ 'Kid.OutOfRange' | l }} 0{% endif %}{% endif %}"
+        },
+        {
+          "style": "warning",
+          "value": "{% if data.skills.empathize != nil %}{% if data.skills.empathize > 5 %}{{ 'Skill.Empathize' | l }} : {{ data.skills.empathize }} — {{ 'Kid.OutOfRange' | l }} 5{% elif data.skills.empathize < 0 %}{{ 'Skill.Empathize' | l }} : {{ data.skills.empathize }} — {{ 'Kid.OutOfRange' | l }} 0{% endif %}{% endif %}"
+        }
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "text",
+      "value": "**{{'Kid.Attributes'|l}}** : {{ 'Attribute.Body' | l }} {{ data.attributes.body | default: 0 }} · {{ 'Attribute.Tech' | l }} {{ data.attributes.tech | default: 0 }} · {{ 'Attribute.Heart' | l }} {{ data.attributes.heart | default: 0 }} · {{ 'Attribute.Mind' | l }} {{ data.attributes.mind | default: 0 }}"
+    },
+    {
+      "type": "text",
+      "value": "{% if data.attributePointsLeft != nil %}**{{'Kid.AttributePointsLeft'|l}}** : {{data.attributePointsLeft}}{% endif %}"
+    },
+    {
+      "type": "vStack",
+      "spacing": 2,
+      "views": [
+        {
+          "style": "heading5",
+          "value": "{{'Kid.Skills'|l}}"
+        },
+        {
+          "type": "list",
+          "attribute": "data.skills",
+          "attributeType": "Skill",
+          "views": [
+            {
+              "type": "text",
+              "value": "{% if value %}• {{ key | map: 'Skill' }} {{ value }}{% endif %}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "value": "**{{'Kid.SkillPointsLeft'|l}}** : {{data.skillPointsLeft}}"
+    },
+    {
+      "type": "text",
+      "value": "{% if data.conditionPenalty > 0 or data.broken %}**{{'Kid.Conditions'|l}}** : {% if data.conditions.upset %}■ {{ 'State.Upset' | l }}  {% endif %}{% if data.conditions.scared %}■ {{ 'State.Scared' | l }}  {% endif %}{% if data.conditions.exhausted %}■ {{ 'State.Exhausted' | l }}  {% endif %}{% if data.conditions.injured %}■ {{ 'State.Injured' | l }}  {% endif %}{% if data.conditions.broken %}■ {{ 'State.Broken' | l }}  {% endif %}{% endif %}"
+    },
+    {
+      "type": "text",
+      "value": "**{{'Kid.ConditionPenalty'|l}}** : {{data.conditionPenalty}}{% if data.broken %} · {{'Kid.BrokenAutoFail'|l}}{% endif %}"
+    },
+    {
+      "type": "text",
+      "value": "{% if data.luck != nil %}**{{'Kid.Luck'|l}}** : {{data.luck}}{% if data.luckMax != nil %} / {{data.luckMax}}{% endif %}{% endif %}"
+    },
+    {
+      "type": "text",
+      "value": "{% if data.xp != nil %}**{{'Kid.Xp'|l}}** : {{data.xp}}{% endif %}"
+    },
+    {
+      "type": "vStack",
+      "spacing": 2,
+      "views": [
+        {
+          "style": "heading5",
+          "value": "{{'Kid.Pools'|l}}"
+        },
+        {
+          "type": "text",
+          "value": "{% if data.dice.sneak %}**{{ 'Skill.Sneak' | l }}** {% if data.pool.sneak < 1 %}1{% else %}{{ data.pool.sneak }}{% endif %} : {{ data.dice.sneak | roll: 'Skill.Sneak', 'check' }}{% endif %}"
+        },
+        {
+          "type": "text",
+          "value": "{% if data.dice.force %}**{{ 'Skill.Force' | l }}** {% if data.pool.force < 1 %}1{% else %}{{ data.pool.force }}{% endif %} : {{ data.dice.force | roll: 'Skill.Force', 'check' }}{% endif %}"
+        },
+        {
+          "type": "text",
+          "value": "{% if data.dice.move %}**{{ 'Skill.Move' | l }}** {% if data.pool.move < 1 %}1{% else %}{{ data.pool.move }}{% endif %} : {{ data.dice.move | roll: 'Skill.Move', 'check' }}{% endif %}"
+        },
+        {
+          "type": "text",
+          "value": "{% if data.dice.tinker %}**{{ 'Skill.Tinker' | l }}** {% if data.pool.tinker < 1 %}1{% else %}{{ data.pool.tinker }}{% endif %} : {{ data.dice.tinker | roll: 'Skill.Tinker', 'check' }}{% endif %}"
+        },
+        {
+          "type": "text",
+          "value": "{% if data.dice.program %}**{{ 'Skill.Program' | l }}** {% if data.pool.program < 1 %}1{% else %}{{ data.pool.program }}{% endif %} : {{ data.dice.program | roll: 'Skill.Program', 'check' }}{% endif %}"
+        },
+        {
+          "type": "text",
+          "value": "{% if data.dice.calculate %}**{{ 'Skill.Calculate' | l }}** {% if data.pool.calculate < 1 %}1{% else %}{{ data.pool.calculate }}{% endif %} : {{ data.dice.calculate | roll: 'Skill.Calculate', 'check' }}{% endif %}"
+        },
+        {
+          "type": "text",
+          "value": "{% if data.dice.contact %}**{{ 'Skill.Contact' | l }}** {% if data.pool.contact < 1 %}1{% else %}{{ data.pool.contact }}{% endif %} : {{ data.dice.contact | roll: 'Skill.Contact', 'check' }}{% endif %}"
+        },
+        {
+          "type": "text",
+          "value": "{% if data.dice.charm %}**{{ 'Skill.Charm' | l }}** {% if data.pool.charm < 1 %}1{% else %}{{ data.pool.charm }}{% endif %} : {{ data.dice.charm | roll: 'Skill.Charm', 'check' }}{% endif %}"
+        },
+        {
+          "type": "text",
+          "value": "{% if data.dice.lead %}**{{ 'Skill.Lead' | l }}** {% if data.pool.lead < 1 %}1{% else %}{{ data.pool.lead }}{% endif %} : {{ data.dice.lead | roll: 'Skill.Lead', 'check' }}{% endif %}"
+        },
+        {
+          "type": "text",
+          "value": "{% if data.dice.investigate %}**{{ 'Skill.Investigate' | l }}** {% if data.pool.investigate < 1 %}1{% else %}{{ data.pool.investigate }}{% endif %} : {{ data.dice.investigate | roll: 'Skill.Investigate', 'check' }}{% endif %}"
+        },
+        {
+          "type": "text",
+          "value": "{% if data.dice.comprehend %}**{{ 'Skill.Comprehend' | l }}** {% if data.pool.comprehend < 1 %}1{% else %}{{ data.pool.comprehend }}{% endif %} : {{ data.dice.comprehend | roll: 'Skill.Comprehend', 'check' }}{% endif %}"
+        },
+        {
+          "type": "text",
+          "value": "{% if data.dice.empathize %}**{{ 'Skill.Empathize' | l }}** {% if data.pool.empathize < 1 %}1{% else %}{{ data.pool.empathize }}{% endif %} : {{ data.dice.empathize | roll: 'Skill.Empathize', 'check' }}{% endif %}"
+        }
+      ]
+    }
+  ]
+}

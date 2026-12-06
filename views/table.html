@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+{# Vue de la Table. Style : styles/default.css. Retour à la vue native : supprimer le bloc `view` de la Table dans config.json. #}
+<main class="tl-entity tl-table tl-neutral">
+  <div class="tl-rail"><span>{{ 'Table.Title'|l }}</span></div>
+  <div class="tl-body">
+  <div class="tl-title-row">
+    <h1 class="tl-title">{{ name }}</h1>
+    {% if rollURL %}<a class="tl-roll" href="{{ rollURL }}">{{ 'Table.Roll'|l }}{% if formula %} {{ formula }}{% endif %}</a>{% endif %}
+  </div>
+  {% if descr %}<div class="tl-text">{{ descr|md }}</div>{% endif %}
+  <section class="tl-tables">{{ content }}</section>
+  {% if notes %}<div class="tl-text">{{ notes|md }}</div>{% endif %}
+  {% if sourceFormatted %}<div class="tl-source">{% include "source.html" %}</div>
+  {% elif footer %}<div class="tl-source">{{ footer|md }}</div>{% endif %}
+  </div>
+</main>
+{{ runtime }}
+{% endblock %}

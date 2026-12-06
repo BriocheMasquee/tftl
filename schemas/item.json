@@ -1,0 +1,10 @@
+{
+  "data": {
+    "bonus": {
+      "type": "integer",
+      "min": 1,
+      "max": 3
+    },
+    "ruleset": "Ruleset"
+  }
+}

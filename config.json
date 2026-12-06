@@ -1,0 +1,192 @@
+{
+  "entities": {
+    "Kid": {
+      "role": "friendly",
+      // Pas de points de vie dans Tales from the Loop : ni barre, ni état « vaincu » à 0 dans le suivi de combat.
+      "combatant": {
+        "bars": [],
+        "states": { "defeated": "#1 < 0" }
+      },
+      // L'Enfant s'ouvre sur la carte views/kid.html, dont le bouton « Ouvrir la fiche » mène à sheets/official/ (comme sotdl, daggerheart, dragonbane).
+      // Retour à la vue native (views/kid.json) : supprimer ce bloc `view` et recharger le système.
+      "view": {
+        "renderer": "html",
+        "template": "kid",
+        "sheet": "official"
+      },
+      // États liés au suivi de combat (modèle sotdl : un drapeau par État dans le schéma, nom = nom de la Règle de type condition, lien explicite `reference` vers cette Règle). Pas d'icône (choix de Pierre).
+      "statusEffects": [
+        { "attribute": "data.conditions.upset", "reference": "/condition/tftl-contrarie", "name": "State.Upset" },
+        { "attribute": "data.conditions.scared", "reference": "/condition/tftl-effraye", "name": "State.Scared" },
+        { "attribute": "data.conditions.exhausted", "reference": "/condition/tftl-epuise", "name": "State.Exhausted" },
+        { "attribute": "data.conditions.injured", "reference": "/condition/tftl-blesse", "name": "State.Injured" },
+        { "attribute": "data.conditions.broken", "reference": "/condition/tftl-brise", "name": "State.Broken" }
+      ],
+      "collection": {
+        "detail": "{% if data.stereotype.name %}{{ data.stereotype.name }}{% endif %}{% if data.age %}{% if data.stereotype.name %} · {% endif %}{{ data.age }} {{ 'Kid.Years'|l }}{% endif %}"
+      }
+    },
+    "Teen": {
+      "role": "friendly",
+      // Pas de points de vie dans Tales from the Loop : ni barre, ni état « vaincu » à 0 dans le suivi de combat.
+      "combatant": {
+        "bars": [],
+        "states": { "defeated": "#1 < 0" }
+      },
+      // L'Ado s'ouvre sur la carte views/teen.html (générée par outils/generer-ado.py). Bouton « Ouvrir la fiche » : sheets/teen (générée par outils/generer-fiche-officielle.py).
+      "view": {
+        "renderer": "html",
+        "template": "teen",
+        "sheet": "teen"
+      },
+      // États liés au suivi de combat (modèle sotdl : un drapeau par État dans le schéma, nom = nom de la Règle de type condition, lien explicite `reference` vers cette Règle). Pas d'icône (choix de Pierre).
+      "statusEffects": [
+        { "attribute": "data.conditions.upset", "reference": "/condition/tftf-contrarie", "name": "State.Upset" },
+        { "attribute": "data.conditions.scared", "reference": "/condition/tftf-effraye", "name": "State.Scared" },
+        { "attribute": "data.conditions.exhausted", "reference": "/condition/tftf-epuise", "name": "State.Exhausted" },
+        { "attribute": "data.conditions.injured", "reference": "/condition/tftf-blesse", "name": "State.Injured" },
+        { "attribute": "data.conditions.broken", "reference": "/condition/tftf-brise", "name": "State.Broken" }
+      ],
+      "collection": {
+        "detail": "{% if data.stereotype.name %}{{ data.stereotype.name }}{% endif %}{% if data.age %}{% if data.stereotype.name %} · {% endif %}{{ data.age }} {{ 'Kid.Years'|l }}{% endif %}"
+      }
+    },
+    "Type": {
+      "collection": {
+        "detail": "{% for s in data.keySkills.skills %}{{ s | map: 'Skill' }}{% if forloop.last %}{% else %} · {% endif %}{% endfor %}"
+      },
+      // Le Stéréotype s'ouvre sur la vue HTML views/type.html (style : styles/default.css).
+      // Retour à la vue native (views/type.json) : supprimer ce bloc `view` et recharger le système.
+      "view": {
+        "renderer": "html",
+        "template": "type",
+        "updateMode": "load"
+      }
+    },
+    "Item": {
+      // L'Objet s'ouvre sur la vue HTML views/item.html (style : styles/default.css).
+      // Retour à la vue native (views/item.json) : supprimer ce bloc `view` et recharger le système.
+      "view": {
+        "renderer": "html",
+        "template": "item",
+        "updateMode": "load"
+      },
+      "collection": {
+        "detail": "{% if data.bonus %}{{ 'Item.Bonus'|l }} +{{ data.bonus }}{% endif %}"
+      }
+    },
+    "NPC": {
+      // Pas de points de vie dans Tales from the Loop : ni barre, ni état « vaincu » à 0 dans le suivi de combat.
+      "combatant": {
+        "bars": [],
+        "states": { "defeated": "#1 < 0" }
+      },
+      // Le PNJ s'ouvre sur la vue HTML views/npc.html (style : styles/default.css).
+      // Retour à la vue native (views/npc.json) : supprimer ce bloc `view` et recharger le système.
+      "view": {
+        "renderer": "html",
+        "template": "npc",
+        "updateMode": "load"
+      },
+      "collection": {
+        "detail": "{{ data.type | map: 'NPCType' }}"
+      }
+    },
+    "Table": {
+      // La Table s'ouvre sur la vue HTML views/table.html (style : styles/default.css).
+      // Retour à la vue native d'E+ : supprimer ce bloc `view` et recharger le système.
+      "collection": {
+        "detail": ""
+      },
+      "view": {
+        "renderer": "html",
+        "template": "table",
+        "updateMode": "load"
+      }
+    },
+    "Rule": {
+      // La Règle s'ouvre sur la vue HTML views/rule.html (style : styles/default.css).
+      // Retour à la vue native (views/rule.json) : supprimer ce bloc `view` et recharger le système.
+      "view": {
+        "renderer": "html",
+        "template": "rule",
+        "updateMode": "load"
+      },
+      "collection": {
+        "detail": "{% if type %}{{ type | map: 'RuleType' | l }}{% endif %}"
+      }
+    }
+  },
+  "statusEffects": {
+    "menuProvider": [
+      "Rule:condition"
+    ]
+  },
+  // Initiative : Tales from the Loop n'a ni tours ni initiative (livre p. 68 ; Things from the Flood : « No turns or initiative scores »).
+  // Mode `fixed` (comme sotdl et daggerheart) : aucun jet, « - » dans le suivi de combat, ordre posé à la main par le MJ.
+  "combat": {
+    "initiative": {
+      "mode": "fixed"
+    }
+  },
+  "dice": {
+    "labels": {
+      "Dé": {
+        "color": "#F28801",
+        "textColor": "#111111"
+      },
+      "Die": {
+        "color": "#F28801",
+        "textColor": "#111111"
+      },
+      // Things from the Flood : dés violets (#960948), chiffres blancs ; étiquette propre à la fiche de l'Ado (Dice.LabelTeen)
+      "Dé Ado": {
+        "color": "#960948",
+        "textColor": "#FFFFFF"
+      },
+      "Teen Die": {
+        "color": "#960948",
+        "textColor": "#FFFFFF"
+      }
+    }
+  },
+  "measurement": {
+    "metric": {
+      "default": true,
+      "title": "MeasurementSystem.Metric",
+      "units": [
+        "m",
+        "km"
+      ],
+      "format": "@value @unit",
+      "conversion": {
+        "imperial": {
+          "m": {
+            "ft": "@value * 3.28"
+          },
+          "km": {
+            "mi": "@value * 0.62"
+          }
+        }
+      }
+    },
+    "imperial": {
+      "title": "MeasurementSystem.Imperial",
+      "units": [
+        "ft",
+        "mi"
+      ],
+      "format": "@value @unit",
+      "conversion": {
+        "metric": {
+          "ft": {
+            "m": "@value * 0.3"
+          },
+          "mi": {
+            "km": "@value * 1.61"
+          }
+        }
+      }
+    }
+  }
+}

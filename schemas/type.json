@@ -1,0 +1,21 @@
+{
+  "data": {
+    "keySkills": {
+      "properties": {
+        "skills": [
+          "Skill"
+        ]
+      }
+    },
+    "iconicItems": "text",
+    "problems": "text",
+    "drives": "text",
+    "prides": "text",
+    "kidRelations": "text",
+    "npcRelations": "text",
+    "anchors": "text",
+    "names": "text",
+    "ruleset": "Ruleset",
+    "shames": "text"
+  }
+}

@@ -1,0 +1,58 @@
+// Fichier GÉNÉRÉ par tftl-system/outils/generer-ado.py à partir des fichiers de l'Enfant : ne pas modifier à la main.
+{
+  "attributes": [
+    {
+      "data.attr.body": "{% if data.attributes.body != nil %}#{% if data.attributes.body > 5 %}5{% elif data.attributes.body < 1 %}1{% else %}{{data.attributes.body}}{% endif %}{% endif %}",
+      "data.attr.tech": "{% if data.attributes.tech != nil %}#{% if data.attributes.tech > 5 %}5{% elif data.attributes.tech < 1 %}1{% else %}{{data.attributes.tech}}{% endif %}{% endif %}",
+      "data.attr.heart": "{% if data.attributes.heart != nil %}#{% if data.attributes.heart > 5 %}5{% elif data.attributes.heart < 1 %}1{% else %}{{data.attributes.heart}}{% endif %}{% endif %}",
+      "data.attr.mind": "{% if data.attributes.mind != nil %}#{% if data.attributes.mind > 5 %}5{% elif data.attributes.mind < 1 %}1{% else %}{{data.attributes.mind}}{% endif %}{% endif %}",
+      "data.skl.sneak": "{% if data.skills.sneak != nil %}#{% if data.skills.sneak > 5 %}5{% elif data.skills.sneak < 0 %}0{% else %}{{data.skills.sneak}}{% endif %}{% endif %}",
+      "data.skl.force": "{% if data.skills.force != nil %}#{% if data.skills.force > 5 %}5{% elif data.skills.force < 0 %}0{% else %}{{data.skills.force}}{% endif %}{% endif %}",
+      "data.skl.move": "{% if data.skills.move != nil %}#{% if data.skills.move > 5 %}5{% elif data.skills.move < 0 %}0{% else %}{{data.skills.move}}{% endif %}{% endif %}",
+      "data.skl.tinker": "{% if data.skills.tinker != nil %}#{% if data.skills.tinker > 5 %}5{% elif data.skills.tinker < 0 %}0{% else %}{{data.skills.tinker}}{% endif %}{% endif %}",
+      "data.skl.program": "{% if data.skills.program != nil %}#{% if data.skills.program > 5 %}5{% elif data.skills.program < 0 %}0{% else %}{{data.skills.program}}{% endif %}{% endif %}",
+      "data.skl.calculate": "{% if data.skills.calculate != nil %}#{% if data.skills.calculate > 5 %}5{% elif data.skills.calculate < 0 %}0{% else %}{{data.skills.calculate}}{% endif %}{% endif %}",
+      "data.skl.contact": "{% if data.skills.contact != nil %}#{% if data.skills.contact > 5 %}5{% elif data.skills.contact < 0 %}0{% else %}{{data.skills.contact}}{% endif %}{% endif %}",
+      "data.skl.charm": "{% if data.skills.charm != nil %}#{% if data.skills.charm > 5 %}5{% elif data.skills.charm < 0 %}0{% else %}{{data.skills.charm}}{% endif %}{% endif %}",
+      "data.skl.lead": "{% if data.skills.lead != nil %}#{% if data.skills.lead > 5 %}5{% elif data.skills.lead < 0 %}0{% else %}{{data.skills.lead}}{% endif %}{% endif %}",
+      "data.skl.investigate": "{% if data.skills.investigate != nil %}#{% if data.skills.investigate > 5 %}5{% elif data.skills.investigate < 0 %}0{% else %}{{data.skills.investigate}}{% endif %}{% endif %}",
+      "data.skl.comprehend": "{% if data.skills.comprehend != nil %}#{% if data.skills.comprehend > 5 %}5{% elif data.skills.comprehend < 0 %}0{% else %}{{data.skills.comprehend}}{% endif %}{% endif %}",
+      "data.skl.empathize": "{% if data.skills.empathize != nil %}#{% if data.skills.empathize > 5 %}5{% elif data.skills.empathize < 0 %}0{% else %}{{data.skills.empathize}}{% endif %}{% endif %}"
+    },
+    {
+      "data.conditionPenalty": "#0{% if data.conditions.upset %} + 1{% endif %}{% if data.conditions.scared %} + 1{% endif %}{% if data.conditions.exhausted %} + 1{% endif %}{% if data.conditions.injured %} + 1{% endif %}",
+      "data.broken": "{% if data.conditions.broken %}true{% endif %}",
+      "data.attributePointsLeft": "#14 - ({{data.attributes.body | default: 0}} + {{data.attributes.tech | default: 0}} + {{data.attributes.heart | default: 0}} + {{data.attributes.mind | default: 0}})",
+      "data.skillPointsLeft": "#10 - ({{data.skills.sneak | default: 0}} + {{data.skills.force | default: 0}} + {{data.skills.move | default: 0}} + {{data.skills.tinker | default: 0}} + {{data.skills.program | default: 0}} + {{data.skills.calculate | default: 0}} + {{data.skills.contact | default: 0}} + {{data.skills.charm | default: 0}} + {{data.skills.lead | default: 0}} + {{data.skills.investigate | default: 0}} + {{data.skills.comprehend | default: 0}} + {{data.skills.empathize | default: 0}})",
+      "data.scarCount": "#0{% for s in data.scars %} + 1{% endfor %}"
+    },
+    {
+      "data.pool.sneak": "#{{data.attr.body | default: 0}} + {{data.skl.sneak | default: 0}} - {{data.conditionPenalty | default: 0}}",
+      "data.pool.force": "#{{data.attr.body | default: 0}} + {{data.skl.force | default: 0}} - {{data.conditionPenalty | default: 0}}",
+      "data.pool.move": "#{{data.attr.body | default: 0}} + {{data.skl.move | default: 0}} - {{data.conditionPenalty | default: 0}}",
+      "data.pool.tinker": "#{{data.attr.tech | default: 0}} + {{data.skl.tinker | default: 0}} - {{data.conditionPenalty | default: 0}}",
+      "data.pool.program": "#{{data.attr.tech | default: 0}} + {{data.skl.program | default: 0}} - {{data.conditionPenalty | default: 0}}",
+      "data.pool.calculate": "#{{data.attr.tech | default: 0}} + {{data.skl.calculate | default: 0}} - {{data.conditionPenalty | default: 0}}",
+      "data.pool.contact": "#{{data.attr.heart | default: 0}} + {{data.skl.contact | default: 0}} - {{data.conditionPenalty | default: 0}}",
+      "data.pool.charm": "#{{data.attr.heart | default: 0}} + {{data.skl.charm | default: 0}} - {{data.conditionPenalty | default: 0}}",
+      "data.pool.lead": "#{{data.attr.heart | default: 0}} + {{data.skl.lead | default: 0}} - {{data.conditionPenalty | default: 0}}",
+      "data.pool.investigate": "#{{data.attr.mind | default: 0}} + {{data.skl.investigate | default: 0}} - {{data.conditionPenalty | default: 0}}",
+      "data.pool.comprehend": "#{{data.attr.mind | default: 0}} + {{data.skl.comprehend | default: 0}} - {{data.conditionPenalty | default: 0}}",
+      "data.pool.empathize": "#{{data.attr.mind | default: 0}} + {{data.skl.empathize | default: 0}} - {{data.conditionPenalty | default: 0}}"
+    },
+    {
+      "data.dice.sneak": "{% if data.broken %}{% elif data.pool.sneak > 0 %}{{data.pool.sneak | integer}}d6cs6{% else %}1d6cs6{% endif %}",
+      "data.dice.force": "{% if data.broken %}{% elif data.pool.force > 0 %}{{data.pool.force | integer}}d6cs6{% else %}1d6cs6{% endif %}",
+      "data.dice.move": "{% if data.broken %}{% elif data.pool.move > 0 %}{{data.pool.move | integer}}d6cs6{% else %}1d6cs6{% endif %}",
+      "data.dice.tinker": "{% if data.broken %}{% elif data.pool.tinker > 0 %}{{data.pool.tinker | integer}}d6cs6{% else %}1d6cs6{% endif %}",
+      "data.dice.program": "{% if data.broken %}{% elif data.pool.program > 0 %}{{data.pool.program | integer}}d6cs6{% else %}1d6cs6{% endif %}",
+      "data.dice.calculate": "{% if data.broken %}{% elif data.pool.calculate > 0 %}{{data.pool.calculate | integer}}d6cs6{% else %}1d6cs6{% endif %}",
+      "data.dice.contact": "{% if data.broken %}{% elif data.pool.contact > 0 %}{{data.pool.contact | integer}}d6cs6{% else %}1d6cs6{% endif %}",
+      "data.dice.charm": "{% if data.broken %}{% elif data.pool.charm > 0 %}{{data.pool.charm | integer}}d6cs6{% else %}1d6cs6{% endif %}",
+      "data.dice.lead": "{% if data.broken %}{% elif data.pool.lead > 0 %}{{data.pool.lead | integer}}d6cs6{% else %}1d6cs6{% endif %}",
+      "data.dice.investigate": "{% if data.broken %}{% elif data.pool.investigate > 0 %}{{data.pool.investigate | integer}}d6cs6{% else %}1d6cs6{% endif %}",
+      "data.dice.comprehend": "{% if data.broken %}{% elif data.pool.comprehend > 0 %}{{data.pool.comprehend | integer}}d6cs6{% else %}1d6cs6{% endif %}",
+      "data.dice.empathize": "{% if data.broken %}{% elif data.pool.empathize > 0 %}{{data.pool.empathize | integer}}d6cs6{% else %}1d6cs6{% endif %}"
+    }
+  ]
+}

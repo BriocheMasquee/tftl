@@ -1,0 +1,23 @@
+{
+  "spacing": 8,
+  "padding": [
+    16
+  ],
+  "views": [
+    {
+      "style": "title",
+      "value": "{{name}}"
+    },
+    {
+      "type": "text",
+      "value": "{% if data.bonus %}**{{ 'Item.Bonus' | l }}** : +{{ data.bonus }}{% endif %}"
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "text",
+      "value": "{{descr}}"
+    }
+  ]
+}

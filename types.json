@@ -1,0 +1,46 @@
+{
+  "Ruleset": {
+    "tftl": "Ruleset.TFTL",
+    "tftf": "Ruleset.TFTF"
+  },
+  "NPCType": {
+    "human": "NPCType.Human",
+    "creature": "NPCType.Creature",
+    "machine": "NPCType.Machine"
+  },
+  "Attribute": {
+    "body": "Attribute.Body",
+    "tech": "Attribute.Tech",
+    "heart": "Attribute.Heart",
+    "mind": "Attribute.Mind"
+  },
+  "Skill": {
+    "sneak": "Skill.Sneak",
+    "force": "Skill.Force",
+    "move": "Skill.Move",
+    "tinker": "Skill.Tinker",
+    "program": "Skill.Program",
+    "calculate": "Skill.Calculate",
+    "contact": "Skill.Contact",
+    "charm": "Skill.Charm",
+    "lead": "Skill.Lead",
+    "investigate": "Skill.Investigate",
+    "comprehend": "Skill.Comprehend",
+    "empathize": "Skill.Empathize"
+  },
+  "RuleType": {
+    "skill": "RuleType.Skill",
+    "attribute": "RuleType.Attribute",
+    "condition": "RuleType.Condition",
+    "mechanic": "RuleType.Mechanic",
+    "other": "RuleType.Other",
+    "source": "RuleType.Source"
+  },
+  "State": {
+    "upset": "State.Upset",
+    "scared": "State.Scared",
+    "exhausted": "State.Exhausted",
+    "injured": "State.Injured",
+    "broken": "State.Broken"
+  }
+}
