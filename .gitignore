@@ -25,6 +25,19 @@ Icon
 Network Trash Folder
 Temporary Items
 .apdisk
-# Encounter+ (généré par l'app)
-cache/
-backup/
+# Encounter+ app-managed and private data
+/cache/
+/backup/
+/kids/
+/teens/
+/__MACOSX/
+/icons/heroes.png
+/icons/monsters.png
+/icons/spells.png
+/kids.json
+/teens.json
+/npcs.json
+/stereotypes.json
+/items.json
+/rules.json
+/tables.json
