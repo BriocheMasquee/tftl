@@ -1,6 +1,5 @@
 {% extends "base.html" %}
 {% block content %}
-{# Vue du Stéréotype (générée par outils/generer-vue-type.py). Style : styles/default.css. Repli : views/type.json (supprimer le bloc `view` du Type dans config.json). #}
 <main class="tl-entity tl-type{% if attributes.ruleset == 'tftf' %} tl-tftf{% endif %}">
   <div class="tl-rail"><span>{{ 'Entity.Type'|l }}</span><img class="tl-lr" src="{{ env.systemURL|default: '/' }}images/riksenergi.png" alt=""><img class="tl-lk" src="{{ env.systemURL|default: '/' }}images/krafta.png" alt=""></div>
   <div class="tl-body">
@@ -57,7 +56,6 @@
   </div>
 </main>
 <script>
-  /* Chaque proposition est sur sa ligne : on découpe, on met une puce, et on met en italique les alternatives [entre crochets]. */
   (function () {
     document.querySelectorAll('.tl-list').forEach(function (box) {
       var lines = box.textContent.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);

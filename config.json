@@ -2,19 +2,15 @@
   "entities": {
     "Kid": {
       "role": "friendly",
-      // Pas de points de vie dans Tales from the Loop : ni barre, ni état « vaincu » à 0 dans le suivi de combat.
       "combatant": {
         "bars": [],
         "states": { "defeated": "#1 < 0" }
       },
-      // L'Enfant s'ouvre sur la carte views/kid.html, dont le bouton « Ouvrir la fiche » mène à sheets/kid/ (comme sotdl, daggerheart, dragonbane).
-      // Retour à la vue native (views/kid.json) : supprimer ce bloc `view` et recharger le système.
       "view": {
         "renderer": "html",
         "template": "kid",
         "sheet": "kid"
       },
-      // États liés au suivi de combat (modèle sotdl : un drapeau par État dans le schéma, nom = nom de la Règle de type condition, lien explicite `reference` vers cette Règle). Pas d'icône (choix de Pierre).
       "statusEffects": [
         { "attribute": "data.conditions.upset", "reference": "/condition/tftl-contrarie", "name": "State.Upset" },
         { "attribute": "data.conditions.scared", "reference": "/condition/tftl-effraye", "name": "State.Scared" },
@@ -28,18 +24,15 @@
     },
     "Teen": {
       "role": "friendly",
-      // Pas de points de vie dans Tales from the Loop : ni barre, ni état « vaincu » à 0 dans le suivi de combat.
       "combatant": {
         "bars": [],
         "states": { "defeated": "#1 < 0" }
       },
-      // L'Ado s'ouvre sur la carte views/teen.html (générée par outils/generer-ado.py). Bouton « Ouvrir la fiche » : sheets/teen (générée par outils/generer-fiche-officielle.py).
       "view": {
         "renderer": "html",
         "template": "teen",
         "sheet": "teen"
       },
-      // États liés au suivi de combat (modèle sotdl : un drapeau par État dans le schéma, nom = nom de la Règle de type condition, lien explicite `reference` vers cette Règle). Pas d'icône (choix de Pierre).
       "statusEffects": [
         { "attribute": "data.conditions.upset", "reference": "/condition/tftf-contrarie", "name": "State.Upset" },
         { "attribute": "data.conditions.scared", "reference": "/condition/tftf-effraye", "name": "State.Scared" },
@@ -55,8 +48,6 @@
       "collection": {
         "detail": "{% for s in data.keySkills.skills %}{{ s | map: 'Skill' }}{% if forloop.last %}{% else %} · {% endif %}{% endfor %}"
       },
-      // Le Stéréotype s'ouvre sur la vue HTML views/type.html (style : styles/default.css).
-      // Retour à la vue native (views/type.json) : supprimer ce bloc `view` et recharger le système.
       "view": {
         "renderer": "html",
         "template": "type",
@@ -64,8 +55,6 @@
       }
     },
     "Item": {
-      // L'Objet s'ouvre sur la vue HTML views/item.html (style : styles/default.css).
-      // Retour à la vue native (views/item.json) : supprimer ce bloc `view` et recharger le système.
       "view": {
         "renderer": "html",
         "template": "item",
@@ -76,13 +65,10 @@
       }
     },
     "NPC": {
-      // Pas de points de vie dans Tales from the Loop : ni barre, ni état « vaincu » à 0 dans le suivi de combat.
       "combatant": {
         "bars": [],
         "states": { "defeated": "#1 < 0" }
       },
-      // Le PNJ s'ouvre sur la vue HTML views/npc.html (style : styles/default.css).
-      // Retour à la vue native (views/npc.json) : supprimer ce bloc `view` et recharger le système.
       "view": {
         "renderer": "html",
         "template": "npc",
@@ -93,8 +79,6 @@
       }
     },
     "Table": {
-      // La Table s'ouvre sur la vue HTML views/table.html (style : styles/default.css).
-      // Retour à la vue native d'E+ : supprimer ce bloc `view` et recharger le système.
       "collection": {
         "detail": ""
       },
@@ -105,8 +89,6 @@
       }
     },
     "Rule": {
-      // La Règle s'ouvre sur la vue HTML views/rule.html (style : styles/default.css).
-      // Retour à la vue native (views/rule.json) : supprimer ce bloc `view` et recharger le système.
       "view": {
         "renderer": "html",
         "template": "rule",
@@ -122,8 +104,6 @@
       "Rule:condition"
     ]
   },
-  // Initiative : Tales from the Loop n'a ni tours ni initiative (livre p. 68 ; Things from the Flood : « No turns or initiative scores »).
-  // Mode `fixed` (comme sotdl et daggerheart) : aucun jet, « - » dans le suivi de combat, ordre posé à la main par le MJ.
   "combat": {
     "initiative": {
       "mode": "fixed"
@@ -139,7 +119,6 @@
         "color": "#F28801",
         "textColor": "#111111"
       },
-      // Things from the Flood : dés violets (#960948), chiffres blancs ; étiquette propre à la fiche de l'Ado (Dice.LabelTeen)
       "Dé Ado": {
         "color": "#960948",
         "textColor": "#FFFFFF"
