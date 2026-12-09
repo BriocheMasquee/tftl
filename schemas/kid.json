@@ -21,7 +21,6 @@
       "map": "integer",
       "keys": "Skill"
     },
-    // États : un drapeau par État (comme les Afflictions de sotdl), lu par la fiche et lié au suivi de combat (config.json > Kid > statusEffects)
     "conditions": {
       "properties": {
         "upset": {

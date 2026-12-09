@@ -1,6 +1,5 @@
 {% extends "base.html" %}
 {% block content %}
-{# Vue du PNJ. Style : styles/default.css. Repli : views/npc.json (supprimer le bloc `view` du NPC dans config.json). #}
 <main class="tl-entity tl-npc{% if attributes.ruleset == 'tftf' %} tl-tftf{% endif %}">
   <div class="tl-rail"><span>{{ 'NPC.Title'|l }}</span><img class="tl-lr" src="{{ env.systemURL|default: '/' }}images/riksenergi.png" alt=""><img class="tl-lk" src="{{ env.systemURL|default: '/' }}images/krafta.png" alt=""></div>
   <div class="tl-body">

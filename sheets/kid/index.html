@@ -1,12 +1,5 @@
 <!doctype html>
 <html lang="fr">
-<!--
-  Fiche d'Enfant « officielle » TFTL, d'après la fiche de PJ du livre de règles VF (PDF p. 192).
-  FICHIER GÉNÉRÉ par outils/generer-fiche-officielle.py : modifier le script, pas ce fichier.
-  Étape 5c-2 : nombres, cases et textes modifiables (Stéréotype et Objets : étape 5c-3) ; aucun jet.
-  Modèle de SotDL : les champs de texte sont créés UNE fois et liés par EP.field ; seules les parties calculées sont redessinées.
-  Adresse : /sheets/kid/?id=<id>.
--->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -167,7 +160,6 @@ h2 .pen{margin-left:auto;color:#fff;opacity:.8}h2 .pen:hover{opacity:1;color:#ff
 .footimg{display:block;width:100%;height:auto;margin:6px 0 0}
 button{font-family:inherit;color:#111}
 .oc,.acts button,#pk .pkbt button{color:#111}
-/* Jet compact : titre et objets sur une ligne, résultat sur une ligne */
 .jet{margin-bottom:10px}
 .jet>h2{padding:4px 10px;font-size:13px;align-items:center;gap:12px;justify-content:flex-start}
 .jet>h2 .objs{display:flex;gap:5px;flex-wrap:wrap;align-items:center;padding:0;border:none;background:none;text-transform:none;font-weight:400}
@@ -199,7 +191,6 @@ button{font-family:inherit;color:#111}
 .jr .acts button{font-size:11px;padding:2px 8px}
 .jr .jn{font-size:13px}
 .jr .why{font-size:11px;color:#555}
-/* cadre Jet à hauteur fixe : jamais de déformation, tout est sur une ligne et tronqué si besoin */
 .jet{position:relative}
 .jbody{height:104px;min-height:104px;padding:6px 10px;display:block;overflow:hidden}
 .jbody>.empty{display:flex;align-items:center;height:100%;margin:0}
@@ -217,17 +208,14 @@ button{font-family:inherit;color:#111}
 .jpop{position:absolute;left:10px;top:74px;z-index:3;background:#fff;border:2px solid #111;box-shadow:3px 3px 0 #555;padding:6px 10px;font:13px Arial,sans-serif;color:#111;max-width:80%}
 .jres{align-self:center}
 .jet>h2 .ja button.jclr{border-color:#555;color:#bbb}
-/* cases d'expérience : toujours dans le cadre */
 .lab .ks{color:#000;font-size:11px;margin-right:4px;cursor:help}
 .lab .ak{font:700 10px Arial,sans-serif;color:#555;white-space:nowrap}
 .row .lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .xp .cbs{display:flex;gap:3px;width:100%}
 .xp .cb{flex:1 1 0;min-width:0;width:auto;max-width:24px;aspect-ratio:1/1;height:auto}
-/* utilisation d'un objet directement dans la liste */
 .use,.usep{width:15px;height:15px;flex:none;padding:0}
 .use{border:1.5px solid #aaa;border-radius:50%;background:#fff;cursor:pointer}
 .use:hover:not(:disabled){border-color:var(--or)}.use.on{background:var(--or);border-color:#000}.use:disabled{opacity:.35;cursor:default}
-/* boutons du Jet dans le bandeau, discrets */
 .jet>h2 .ja{margin-left:auto;display:flex;gap:6px;flex-wrap:nowrap}.jet>h2{flex-wrap:nowrap;white-space:nowrap}.jet>h2 .ja button{white-space:nowrap}
 .jet>h2 .ja button{font:700 10px Arial,sans-serif;text-transform:none;background:transparent;color:#ddd;border:1px solid #777;padding:1px 7px;cursor:pointer;box-shadow:none}
 .jet>h2 .ja button:hover:not(:disabled){background:var(--or);color:#fff;border-color:var(--or)}
@@ -323,7 +311,6 @@ button{font-family:inherit;color:#111}
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1)
   const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
   const $ = (id) => document.getElementById(id)
-  // le portrait est créé par render() : écouteur sur le document (il n'existe pas encore au démarrage)
   document.addEventListener('click', (e) => { const p = e.target.closest && e.target.closest('#portrait'); if (!p) return; const src = p.dataset.src; if (!src || src === '-') return; const o = $('lbx'); o.firstChild.src = src; o.hidden = false })
   $('lbx').addEventListener('click', () => { $('lbx').hidden = true })
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('lbx').hidden = true })
@@ -340,7 +327,6 @@ button{font-family:inherit;color:#111}
   const asArray = (v) => (Array.isArray(v) ? v : v && typeof v === 'object' ? Object.values(v) : [])
   const sheetEl = $('sheet')
 
-  // écriture atomique (crée les objets intermédiaires) ; un refus d'E+ n'affiche rien (choix de Pierre)
   const setPath = (path, val) => hero.update((d) => {
     const keys = path.replace(/^data\./, '').split('.'); let o = d
     for (const k of keys.slice(0, -1)) { if (o[k] == null || typeof o[k] !== 'object') o[k] = {}; o = o[k] }
@@ -353,7 +339,6 @@ button{font-family:inherit;color:#111}
   $('dlgok').addEventListener('click', () => { $('dlg').hidden = true })
   $('dlg').addEventListener('keydown', (e) => { if (e.key === 'Escape' || e.key === 'Enter') $('dlg').hidden = true })
 
-  // ---- fenêtre de choix dans la bibliothèque, aux couleurs de la fiche (comme SotDL) ----
   const fail = (e) => { console.error('tftl:', e); const m = String((e && e.message) || e); showAlert(/not allowed/i.test(m) ? t('Sheet.ReadOnly') : m) }
   function pickLib(entity, title, o) {
     return new Promise((resolve) => {
@@ -381,12 +366,10 @@ button{font-family:inherit;color:#111}
       ov.hidden = false; $('pksearch').focus(); search('')
     })
   }
-  // le schéma de l'Enfant ne déclare que les compétences clés du Stéréotype ; les autres listes se liront dans la bibliothèque (création guidée)
   const TYPE_KEYS = ['keySkills']
-  const RULESET = 'tftl'  // jeu de la fiche : les Stéréotypes et les Règles d'un autre jeu (data.ruleset) sont écartés ; sans valeur = tftl
+  const RULESET = 'tftl'
   const sameSet = (x) => ((x && x.data && x.data.ruleset) || 'tftl') === RULESET
 
-  // ---- squelette : construit UNE fois (les champs de texte ne sont jamais recréés) ----
   const tx = (id, rows) => `<textarea class="tx" id="${id}" rows="${rows || 1}"></textarea>`
   const lab = (k) => `<b>${esc(t(k))} :</b>`
   sheetEl.innerHTML = `
@@ -423,12 +406,10 @@ button{font-family:inherit;color:#111}
   $('footimg').src = ((hero.env && hero.env.systemURL) || '/systems/tftl/') + 'images/pied-de-page-livre.png'
   document.documentElement.style.setProperty('--logo', 'url(' + ((hero.env && hero.env.systemURL) || '/systems/tftl/') + 'images/riksenergi.png)')
 
-  // ---- champs de texte : liés par le SDK, comme dans SotDL (EP.field écrit au changement, ne touche pas un champ en cours de saisie) ----
   ;[['f-name', 'name'], ['f-drive', 'data.drive'], ['f-anchor', 'data.anchor'], ['f-problem', 'data.problem'], ['f-pride', 'data.pride.text'],
     ['f-appearance', 'data.appearance'], ['f-song', 'data.favoriteSong'], ['f-fetish', 'data.fetishItem'], ['f-haven', 'data.haven'], ['f-notes', 'notes']]
     .forEach(([id, path]) => EP.field($(id), { store: hero, path }))
 
-  // ---- parties calculées : redessinées seulement si elles ont changé et jamais sous un champ en cours de saisie ----
   const editing = (el) => { const a = document.activeElement; return a && el.contains(a) && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA') }
   const setHTML = (el, html) => { if (el._html === html) return; if (editing(el)) return; el.innerHTML = html; el._html = html }
 
@@ -478,7 +459,6 @@ button{font-family:inherit;color:#111}
     renderJet()
   }
 
-  // ---- jets : réserve = attribut (+ compétence) (+ objet facultatif) − États ; la fiche pilote Forcer / Chance / Fierté (livre p. 66-70) ----
   let J = null, selObj = null, forcing = false, jetSaved = '', jetRestored = false
   const jetSer = () => JSON.stringify({ ...J, busy: undefined, info: undefined })
   const penalty = () => num(g('view.data.conditionPenalty')) ?? 0
@@ -524,7 +504,6 @@ button{font-family:inherit;color:#111}
   async function rerollFailed(note, luckRe) {
     const keep = J.dice.filter((d) => d.v === 6)
     let fail6 = J.dice.filter((d) => d.v !== 6)
-    // Chance : les États pris depuis le jet (jet forcé) retirent un dé à la relance (malus des États)
     if (luckRe) { const extra = Math.max(0, penalty() - (J.pen0 || 0)); fail6 = fail6.slice(0, Math.max(0, fail6.length - extra)) }
     if (!fail6.length) return
     J.busy = true; renderJet()
@@ -534,7 +513,6 @@ button{font-family:inherit;color:#111}
     } catch (e) { fail(e) }
     J.busy = false; renderJet(); render()
   }
-  // ---- fenêtre de préparation du jet : Difficulté, objet, aide d'un PNJ (livre p. 66-68) ----
   function askRoll(attr, skill) {
     if (isBroken()) { startRoll(attr, skill); return }
     const ov = $('rd'), name = skill ? t('Skill.' + cap(skill)) : t('Attribute.' + cap(attr)) + ' (' + t('Sheet.AttrOnly') + ')'
@@ -563,10 +541,8 @@ button{font-family:inherit;color:#111}
     ov.onkeydown = (e) => { if (e.key === 'Escape') done(false); else if (e.key === 'Enter' && !$('rdgo').disabled) { e.preventDefault(); done(true) } }
     draw(); ov.hidden = false; $('rdgo').focus()
   }
-  // ---- effets bonus : liste lue dans la Règle de la compétence (puces sous « Effets bonus »), saisie libre possible ----
   async function skillEffects(skill) {
     try {
-      // les effets sont dans data.effects de la Règle (une ligne par effet, posée par le module à partir du texte du livre) : EP.query renvoie data.… seulement
       const r = await EP.query({ entity: 'Rule', search: t('Skill.' + cap(skill)), limit: 20, keys: ['data.ruleset', 'data.effects'] })
       const ents = (r.entries || []).filter(sameSet)
       const e = ents.find((x) => String(x.name).toLowerCase() === t('Skill.' + cap(skill)).toLowerCase() && (!x.type || x.type === 'skill')) || ents[0]
@@ -663,13 +639,11 @@ button{font-family:inherit;color:#111}
     forcing = false
     const act = getActive().slice()
     if (!act.includes(state)) act.push(state)
-    // Brisé = subir un nouvel État alors que les quatre modérés sont déjà cochés (livre p. 62) : proposé à la place des États modérés quand ils sont tous pris
     J.forced = true
     try { await hero.update((d) => { writeActive(d, act) }) } catch (e) { fail(e) }
     await rerollFailed(tf('Sheet.NoteForced', { s: t('State.' + cap(state)) }))
   }
 
-  // ---- saisie des nombres, des liens et des cases ----
   sheetEl.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); e.target.blur() } })
   sheetEl.addEventListener('change', (e) => {
     const el = e.target
@@ -692,13 +666,11 @@ button{font-family:inherit;color:#111}
     const max = el.dataset.max !== undefined ? Number(el.dataset.max) : null
     const restore = () => { el.value = num(g(path)) ?? (el.classList.contains('agein') ? '' : 0) }
     if (!Number.isInteger(n) || (min !== null && n < min) || (max !== null && n > max)) {
-      // valeur refusée : rien n'est écrit, l'ancienne valeur revient, un avertissement s'affiche
       const range = max !== null ? t('Sheet.RangeBetween').replace('{min}', min).replace('{max}', max) : t('Sheet.RangeMin').replace('{min}', min)
       restore()
       showAlert(t('Sheet.InvalidValue').replace('{label}', el.dataset.label).replace('{range}', range))
       return
     }
-    // total des attributs : jamais au-dessus de l'âge (livre p. 58) ; on peut toujours en retirer
     if (path.startsWith('data.attributes.')) {
       const age = num(g('data.age'))
       if (age !== null && n > (num(g(path)) ?? 0)) {
@@ -707,7 +679,6 @@ button{font-family:inherit;color:#111}
       }
     }
     setPath(path, n)
-    // âge baissé sous le total des attributs : accepté, mais on avertit
     if (path === 'data.age') {
       const total = attrTotal('', 0)
       if (total > n) showAlert(t('Sheet.AgeBelowTotal').replace('{age}', n).replace('{total}', total))
@@ -759,18 +730,13 @@ button{font-family:inherit;color:#111}
       setPath(el.dataset.flag, !g(el.dataset.flag))
     }
   })
-  // ce qui était sous un champ en cours de saisie se redessine dès qu'on le quitte
-  sheetEl.addEventListener('focusout', () => setTimeout(() => { try { render(); enforceLuck() } catch (e) { console.error('fiche TFTL :', e) } }, 0))
-  // la Chance ne dépasse jamais son maximum (15 − âge) : si l'âge change, les cases en trop se décochent
+  sheetEl.addEventListener('focusout', () => setTimeout(() => { try { render(); enforceLuck() } catch (e) { console.error('TFTL sheet:', e) } }, 0))
   let luckFix = false
   const enforceLuck = () => {
     const lm = num(g('view.data.luckMax')), l = num(g('data.luck'))
     if (lm !== null && l !== null && l > lm && !luckFix) { luckFix = true; Promise.resolve(setPath('data.luck', lm)).finally(() => { luckFix = false }) }
   }
-  // pendant la frappe dans un champ, on ne redessine rien (le focusout s'en charge) ; une erreur ne doit jamais bloquer le SDK
   const typing = () => { const a = document.activeElement; return !!a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA') && sheetEl.contains(a) }
-  // ---- assistant de création guidée : les 16 étapes du livre (VF p. 52-58, PDF 53-59) ; rien n'est écrit avant « Terminer » ----
-  // TEEN : variante Ado (Things from the Flood, VF p. 60-64 et 96) — même fenêtre, autres règles et autres champs
   const TEEN = false
   const TS = TEEN ? 'T' : '', WP = TEEN ? 'Wiz.T' : 'Wiz.S'
   const AGE_MIN = TEEN ? 14 : 10, AGE_MAX = TEEN ? 19 : 15
@@ -819,10 +785,9 @@ button{font-family:inherit;color:#111}
     return true
   }
   const WZ_KEYS = WZ_TYPE_KEYS.map((k) => 'data.' + k).concat(['data.keySkills.skills', 'data.ruleset'])
-  // une seule requête : tous les Stéréotypes avec leurs propositions (le choix se fait DANS la fenêtre, pas dans une seconde modale)
   async function wzQueryTypes() {
     try { const r = await EP.query({ entity: 'Type', sort: 'name', limit: 100, keys: WZ_KEYS }); return (r.entries || []).filter(sameSet) }
-    catch (err) { console.error('fiche TFTL : lecture des Stéréotypes', err); return [] }
+    catch (err) { console.error('TFTL sheet: cannot read Types', err); return [] }
   }
   function wzApplyType(e, chosen) {
     const d = (e && e.data) || {}
@@ -916,7 +881,6 @@ button{font-family:inherit;color:#111}
     $('wzbody').innerHTML = h
     const f = $('wzf'); if (f && (S.k === 'text' || S.k === 'name')) f.focus()
   }
-  // ---- Bilan du Mystère : 5 étapes (Phase 6 – Évolution, livre p. 88) ; rien n'est écrit avant « Terminer » ----
   const wzSpent = () => SKILLS.reduce((a, [s]) => a + (W.skills[s] - W.sk0[s]), 0) * 5
   const wzGain = () => W.bl.q.filter(Boolean).length
   const wzXpTotal = () => Math.min(10, W.xp0 + wzGain())
@@ -1036,8 +1000,7 @@ button{font-family:inherit;color:#111}
         wzClose(); if (again) setTimeout(openWizard, 0)
         return
       }
-      // la création écrit bien tout, mais E+ peut ne jamais répondre à une écriture (rechargement de la fiche) : on n'attend chaque réponse que 2,5 s, puis la fenêtre se ferme
-      const soft = (p) => Promise.race([p, new Promise((r) => setTimeout(() => { console.warn('tftl: écriture sans réponse, fenêtre fermée quand même'); r() }, 2500))])
+      const soft = (p) => Promise.race([p, new Promise((r) => setTimeout(() => { console.warn('TFTL sheet: write without answer, window closed anyway'); r() }, 2500))])
       if (W.typeEntry) await soft(hero.embed('data.stereotype', W.typeEntry, TYPE_KEYS))
       const rels = (arr) => arr.map((r) => { const o = {}; if (r.name.trim()) o.name = r.name.trim(); if (r.text.trim()) o.text = r.text.trim(); return o })
       const str = (v) => String(v || '').trim()
@@ -1055,7 +1018,6 @@ button{font-family:inherit;color:#111}
         if (str(W.pride)) d[SHK].text = str(W.pride); else delete d[SHK].text
         d[RELK] = rels(W.kids); d.npcRelations = rels(W.npcs)
       }))
-      // le nom peut ne jamais répondre (l'application recharge la fiche) : on ne bloque pas la fermeture dessus
       if (str(W.name) !== str(g('name'))) await soft(hero.set('name', str(W.name)))
       wzClose()
     } catch (e) { btn.disabled = false; btn.textContent = t(W && W.mode === 'reset' ? 'Wiz.MenuReset' : 'Wiz.Finish'); fail(e) }
@@ -1095,10 +1057,9 @@ button{font-family:inherit;color:#111}
     else if (el.dataset.wzF) { W[el.dataset.wzF] = el.value; if (W.mode === 'bilan') $('wznext').disabled = !wzValid(W.step) }
     else if (el.dataset.wzRel) { const [l, i, f] = el.dataset.wzRel.split(':'); W[l][Number(i)][f] = el.value }
   })
-  // Enfant neuf (ni Stéréotype ni âge) : la fenêtre de création s'ouvre toute seule, comme dans SotDL
   if (!g('data.stereotype.name') && num(g('data.age')) === null) setTimeout(openWizard, 0)
   hero.subscribe(() => {
-    try { if (!typing()) { render(); enforceLuck() } } catch (e) { console.error('fiche TFTL :', e) }
+    try { if (!typing()) { render(); enforceLuck() } } catch (e) { console.error('TFTL sheet:', e) }
     $('loading').hidden = true; sheetEl.hidden = false
   })
 })()
