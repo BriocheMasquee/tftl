@@ -289,6 +289,7 @@ button{font-family:inherit;color:#111}
 #wz .sumrow{display:flex;gap:8px;padding:5px 8px;border:1px solid #ccc;background:#fff;margin-bottom:4px}
 #wz .chp:disabled{opacity:.4;cursor:not-allowed}#wz .chp.red{background:#C00000;color:#fff;border-color:#600}
 #wz .repl{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:16px;padding-top:10px;border-top:1px solid #ccb}#wz .repl small{color:#555;text-align:right}
+#wz button.sg .wlk{display:inline-block;background:#000;color:#fff;font:900 .78em Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px 1px 5px;border-left:5px solid #d0342c;line-height:1.3}#wz button.sg em{color:#555}#wz button.sg.on em{color:#fff}#wz button.sg.on .wlk{border-left-color:#fff}
 
 #loading{max-width:940px;margin:0 auto;padding:10px;color:#ddd;font:14px system-ui}
 :root{--or:#960948;--c1:#e7becd;--c2:#c56c8f;--bloc:#dee4ed;--fet:#b1c0d4;--bord:#231f20}
@@ -804,6 +805,11 @@ button{font-family:inherit;color:#111}
     { k: 'text', f: 'song', lab: 'Kid.FavoriteSong', line: true }
   ]
   const wzLines = (v) => String(v || '').split(/\r?\n/).map((s) => s.replace(/^\s*[*•■\-–]+\s*/, '').replace(/\[([^\]]*)\]\([^)\s]*\)/g, '$1').trim()).filter(Boolean)
+  const WZ_LINK = /\[([^\]]*)\]\(([^)\s]*)\)/g
+  const wzRaw = (v) => String(v || '').split(/\r?\n/).map((s) => s.replace(/^\s*[*•■\-–]+\s*/, '').trim()).filter(Boolean)
+  const relPlain = (l) => l.replace(WZ_LINK, '$1')
+  const relName = (l) => { const m = l.match(/\[([^\]]*)\]\([^)\s]*\)/); return m ? m[1] : '' }
+  const relHtml = (l) => l.split(/(\[[^\]]*\]\([^)\s]*\)|\[[^\]]*\])/).filter(Boolean).map((p) => { const m = p.match(/^\[([^\]]*)\]\(([^)\s]*)\)$/); return m ? `<span class="wlk">${esc(m[1])}</span>` : p.charAt(0) === '[' && p.charAt(p.length - 1) === ']' ? `<em>${esc(p)}</em>` : esc(p) }).join('')
   const wzSt = () => (W.mode === 'bilan' ? [{ k: 'b1' }, { k: 'b2' }, { k: 'b3' }, { k: 'b4' }, { k: 'b5' }] : W.mode === 'reset' ? [{ k: 'reset' }] : WZ_STEPS)
   let W = null
   const wzCap = (sk) => (W.keySk.includes(sk) ? 3 : 1)
@@ -828,6 +834,7 @@ button{font-family:inherit;color:#111}
   function wzApplyType(e, chosen) {
     const d = (e && e.data) || {}
     W.sug = {}; WZ_TYPE_KEYS.forEach((k) => { W.sug[k] = wzLines(d[k]) })
+    W.rawRel = { kids: wzRaw(d.kidRelations), npcs: wzRaw(d.npcRelations) }
     W.keySk = asArray(d.keySkills && d.keySkills.skills)
     W.typeName = e.name
     if (chosen) W.typeEntry = e
@@ -847,6 +854,7 @@ button{font-family:inherit;color:#111}
     W.luck0 = Math.max(0, num(g('data.luck')) ?? 0); W.prideUsed = !!g('data.' + SHK + '.used'); W.states0 = getActive().slice(); W.rlevel = 'zero'; W.confirm = ''
     W.t0txt = JSON.stringify([W.problem, W.pride, W.fetish]); W.t0rel = JSON.stringify([W.kids, W.npcs])
     WZ_TYPE_KEYS.forEach((k) => { W.sug[k] = [] })
+    W.rawRel = { kids: [], npcs: [] }
     $('wztitle').textContent = t(mode === 'bilan' ? 'Wiz.TitleBilan' : mode === 'reset' ? 'Wiz.TitleReset' + TS : 'Wiz.Title' + TS); $('wzcancel').textContent = t('Sheet.Cancel'); $('wzprev').textContent = t('Wiz.Prev')
     $('wz').hidden = false
     wzDraw()
@@ -908,7 +916,8 @@ button{font-family:inherit;color:#111}
     } else if (S.k === 'links') {
       h += `<p class="hint">${esc(t('Wiz.H10' + TS))}</p>`
       const row = (list, arr, i, lbl) => `<div class="lk"><b>${esc(lbl)}</b><div class="two"><input class="wi" type="text" data-wz-rel="${list}:${i}:name" value="${esc(arr[i].name)}" placeholder="${esc(t('Common.Name'))}"><textarea class="wi" rows="2" data-wz-rel="${list}:${i}:text">${esc(arr[i].text)}</textarea></div></div>`
-      h += W.kids.map((_, i) => row('kids', W.kids, i, KIDW(i))).join('') + W.npcs.map((_, i) => row('npcs', W.npcs, i, t('Sheet.Npc') + ' ' + (i + 1))).join('')
+      const sugs = (l, lab) => W.rawRel[l].length ? `<label class="fl">${esc(t(lab))}</label><p class="hint">${esc(t('Wiz.RelSugHint'))}</p><div class="sgs">${W.rawRel[l].map((x, i) => `<button type="button" class="sg${W[l].some((r) => r.text === relPlain(x)) ? ' on' : ''}" data-wz-rs="${l}:${i}">${relHtml(x)}</button>`).join('')}</div>` : ''
+      h += sugs('kids', 'Wiz.RelSugKids' + TS) + W.kids.map((_, i) => row('kids', W.kids, i, KIDW(i))).join('') + sugs('npcs', 'Wiz.RelSugNpcs') + W.npcs.map((_, i) => row('npcs', W.npcs, i, t('Sheet.Npc') + ' ' + (i + 1))).join('')
     } else if (S.k === 'name') {
       h += `<p class="hint">${esc(t('Wiz.H12' + TS))}</p>`
       if (W.sug.names.length) h += `<label class="fl">${esc(t('Wiz.Suggestions'))}</label><ul class="hl">${W.sug.names.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`
@@ -1077,13 +1086,20 @@ button{font-family:inherit;color:#111}
       else bl[k] = !bl[k]
       wzDraw(); return
     }
-    const pt = e.target.closest('[data-wz-type]'), ag = e.target.closest('[data-wz-age]'), adj = e.target.closest('[data-wz-adj]'), sg = e.target.closest('[data-wz-sg]')
+    const pt = e.target.closest('[data-wz-type]'), ag = e.target.closest('[data-wz-age]'), adj = e.target.closest('[data-wz-adj]'), sg = e.target.closest('[data-wz-sg]'), rs = e.target.closest('[data-wz-rs]')
     if (pt) {
       const e2 = W.types.find((x) => x.id === pt.dataset.wzType)
       if (e2) { wzApplyType(e2, true); wzDraw() }
     } else if (ag) { W.age = Number(ag.dataset.wzAge); wzDraw() }
     else if (adj) { const [grp, key, dl] = adj.dataset.wzAdj.split(':'); const o = grp === 'attrs' ? W.attrs : W.skills; o[key] = (o[key] || 0) + Number(dl); wzDraw() }
     else if (sg) { const S = wzSt()[W.step]; W[S.f] = W.sug[S.sug][Number(sg.dataset.wzSg)]; wzDraw() }
+    else if (rs) {
+      const [l, i] = rs.dataset.wzRs.split(':'), line = W.rawRel[l][Number(i)], plain = relPlain(line), rows = W[l]
+      const hit = rows.find((r) => r.text === plain)
+      if (hit) { hit.text = ''; if (l === 'npcs' && hit.name === relName(line)) hit.name = '' }
+      else { const r = rows.find((x) => !x.text.trim()) || rows[rows.length - 1]; r.text = plain; if (l === 'npcs' && !r.name.trim()) r.name = relName(line) }
+      wzDraw()
+    }
   })
   $('wz').addEventListener('input', (e) => {
     if (!W) return
