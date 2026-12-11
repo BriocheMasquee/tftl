@@ -481,13 +481,12 @@ button{font-family:inherit;color:#111}
     $('scarinfo').textContent = nScar >= 6 ? t('Sheet.ScarDead') : nScar >= 2 ? tf('Sheet.SurviveHint', { n: nScar }) : ''
     const objs = asArray(g('data.objects'))
     setHTML($('objs'), Array.from({ length: Math.max(3, objs.length) }, (_, i) => { const o = objs[i]
-      const usable = o && o.name && num(o.bonus)
       return `<div class="line"><span class="in wide">${esc(o && (o.name ?? ''))}</span>${o ? `<button type="button" class="del" data-delobj="${i}" title="${esc(t('Sheet.Remove'))}" aria-label="${esc(t('Sheet.Remove'))}">✕</button>` : ''}<span class="box sm">${o && o.bonus ? '+' + esc(o.bonus) : ''}</span></div>` }).join(''))
     document.title = g('name') || t('Sheet.PageTitleTeen')
     renderJet()
   }
 
-  let J = null, selObj = null, forcing = false, jetSaved = '', jetRestored = false
+  let J = null, forcing = false, jetSaved = '', jetRestored = false
   const jetSer = () => JSON.stringify({ ...J, busy: undefined, info: undefined })
   const penalty = () => num(g('view.data.conditionPenalty')) ?? 0
   const isBroken = () => getActive().includes('broken')
@@ -497,7 +496,6 @@ button{font-family:inherit;color:#111}
     asArray(g('data.objects')).forEach((o, i) => { if (o && o.name && num(o.bonus)) l.push({ k: String(i), name: o.name, bonus: num(o.bonus) }) })
     return l
   }
-  const chosenObj = () => objList().find((o) => o.k === selObj) || null
   const breakdown = (attr, skill, ob, aid) => {
     const av = num(g('view.data.attr.' + attr)) ?? 0, sv = skill ? (num(g('view.data.skl.' + skill)) ?? 0) : 0, pen = penalty()
     const parts = [t('Attribute.' + cap(attr)) + ' ' + av]
@@ -518,9 +516,9 @@ button{font-family:inherit;color:#111}
     const name = (skill ? t('Skill.' + cap(skill)) : t('Attribute.' + cap(attr)) + ' (' + t('Sheet.AttrOnly') + ')') + (o.use ? ' · ' + o.use : '')
     const ob = o.obj || null, pen = penalty()
     const { n, detail } = breakdown(attr, skill, ob, o.aid || 0)
-    selObj = null; forcing = false
+    forcing = false
     J = { skill, use: o.use || null, pen0: pen, req: o.req || 1, fxdone: null, name, n, detail, obj: ob ? ob.name + ' +' + ob.bonus : '', dice: [], old: [], notes: [], auto: isBroken(), forced: false, chanced: false, pride: false, busy: false }
-    if (J.auto || n < 1) { renderJet(); render(); return }
+    if (J.auto) { renderJet(); render(); return }
     J.busy = true; renderJet()
     try {
       const v = await rollDice(n, name)
@@ -556,7 +554,7 @@ button{font-family:inherit;color:#111}
       $('rddiff').innerHTML = [1, 2, 3].map((k) => `<button type="button" data-rq="${k}" class="${req === k ? 'on' : ''}"><span>${esc(t('Sheet.Diff' + k))}</span><small>${esc(k === 1 ? t('Sheet.Req1') : tf('Sheet.ReqN', { n: k }))}</small></button>`).join('')
       $('rdobj').innerHTML = [{ k: null, name: t('Sheet.None') }].concat(objs).map((x) => `<button type="button" data-ro="${x.k === null ? '' : esc(x.k)}" class="${ok === x.k ? 'on' : ''}">${esc(x.name)}${x.bonus ? ' +' + x.bonus : ''}</button>`).join('')
       $('rdaid').innerHTML = [0, 1, 2, 3].map((k) => `<button type="button" data-ra="${k}" class="${aid === k ? 'on' : ''}">${k ? '+' + k : '0'}</button>`).join('')
-      $('rdgo').textContent = tf('Sheet.RdGo', { n: diceWord(r.n) }); $('rdgo').disabled = r.n < 1
+      $('rdgo').textContent = tf('Sheet.RdGo', { n: diceWord(r.n) })
     }
     const done = (go) => { ov.hidden = true; ov.onkeydown = null; if (go) startRoll(attr, skill, { req, obj: objs.find((x) => x.k === ok) || null, aid, use }) }
     ov.onclick = (e) => {
@@ -631,8 +629,6 @@ button{font-family:inherit;color:#111}
       const raw = g('data.lastRoll')
       if (raw && !J) { try { J = JSON.parse(raw); J.busy = false; jetSaved = jetSer() } catch (e) { J = null } }
     }
-    const l = objList()
-    if (selObj !== null && !l.find((o) => o.k === selObj)) selObj = null
     const actBtns = (cf, cl, cp, sc) => `<button type="button" data-act="force"${cf ? '' : ' disabled'}>${esc(t('Sheet.Force'))}</button><button type="button" data-act="pride"${cp ? '' : ' disabled'} title="${esc(t('Sheet.ShameTip'))}">${esc(t('Sheet.UseShame'))}</button><button type="button" data-act="scar"${sc ? '' : ' disabled'} title="${esc(t('Sheet.ScarTip'))}">${esc(t('Sheet.UseScar'))}</button>`
     let tagHtml = ''
     let h, acts = actBtns(false, false, false, false)
@@ -647,7 +643,6 @@ button{font-family:inherit;color:#111}
       const resBlock = (big, word, sub, ok) => `<span class="jres ${ok ? 'ok' : 'ko'}"><b>${esc(big)}</b><span>${esc(word)}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</span>`
       const grid = (r1, r3, right) => `<div class="jg"><div class="jc1"><div class="jr1">${nm}${r1}</div>${row2}${r3}</div>${right}</div>${pop}`
       if (J.auto) h = grid('', '<div class="jr3"></div>', resBlock('✕', t('Sheet.BrokenAuto'), '', false))
-      else if (J.n < 1) h = grid('', '<div class="jr3"></div>', resBlock('✕', t('Sheet.NoDice'), '', false))
       else if (J.busy && !J.dice.length) h = grid(`<span class="empty">${esc(t('Sheet.Rolling'))}</span>`, '<div class="jr3"></div>', '')
       else {
         const succ = sixes() + (J.pride ? 1 : 0) + (J.scar || 0), req = J.req || 1, fx = succ > req ? succ - req : 0, brk = isBroken()
@@ -888,7 +883,7 @@ button{font-family:inherit;color:#111}
       h += `<div class="warn">${esc(t('Wiz.RLwarn' + TS))}</div>`
     } else if (S.k === 'type') {
       h += `<p class="hint">${esc(t('Wiz.H1' + TS))}</p><input class="wi" type="text" id="wzq" data-wz-q placeholder="${esc(t('Sheet.Search'))}" value="${esc(W.q)}" autocomplete="off"><div class="sgs" id="wztl" style="margin-top:8px">${wzTypeList()}</div>`
-      h += `<p class="stk" id="wzts">${wzTypeInfo()}</p>`
+      h += `<p class="stk">${wzTypeInfo()}</p>`
     } else if (S.k === 'age') {
       h += `<p class="hint">${esc(t('Wiz.H2' + TS))}</p><div class="chips">${Array.from({ length: AGE_MAX - AGE_MIN + 1 }, (_, i) => AGE_MIN + i).map((a) => `<button type="button" class="chip2${W.age === a ? ' on' : ''}" data-wz-age="${a}">${a}</button>`).join('')}</div>`
     } else if (S.k === 'attrs') {
