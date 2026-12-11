@@ -31,7 +31,8 @@
           "type": "text",
           "value": "{{data.iconicItems}}"
         }
-      ]
+      ],
+      "visibleIf": "{{data.iconicItems}}"
     },
     {
       "type": "vStack",
@@ -45,7 +46,8 @@
           "type": "text",
           "value": "{{data.problems}}"
         }
-      ]
+      ],
+      "visibleIf": "{{data.problems}}"
     },
     {
       "type": "vStack",
@@ -59,7 +61,8 @@
           "type": "text",
           "value": "{{data.drives}}"
         }
-      ]
+      ],
+      "visibleIf": "{{data.drives}}"
     },
     {
       "type": "vStack",
@@ -73,7 +76,23 @@
           "type": "text",
           "value": "{{data.prides}}"
         }
-      ]
+      ],
+      "visibleIf": "{{data.prides}}"
+    },
+    {
+      "type": "vStack",
+      "spacing": 2,
+      "views": [
+        {
+          "style": "heading5",
+          "value": "{{'Type.Shames'|l}}"
+        },
+        {
+          "type": "text",
+          "value": "{{data.shames}}"
+        }
+      ],
+      "visibleIf": "{{data.shames}}"
     },
     {
       "type": "vStack",
@@ -87,7 +106,8 @@
           "type": "text",
           "value": "{{data.kidRelations}}"
         }
-      ]
+      ],
+      "visibleIf": "{{data.kidRelations}}"
     },
     {
       "type": "vStack",
@@ -101,7 +121,8 @@
           "type": "text",
           "value": "{{data.npcRelations}}"
         }
-      ]
+      ],
+      "visibleIf": "{{data.npcRelations}}"
     },
     {
       "type": "vStack",
@@ -115,7 +136,8 @@
           "type": "text",
           "value": "{{data.anchors}}"
         }
-      ]
+      ],
+      "visibleIf": "{{data.anchors}}"
     },
     {
       "type": "vStack",
@@ -129,7 +151,8 @@
           "type": "text",
           "value": "{{data.names}}"
         }
-      ]
+      ],
+      "visibleIf": "{{data.names}}"
     }
   ]
 }

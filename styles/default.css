@@ -1,23 +1,15 @@
-/*
- Tales from the Loop (TFTL) : style des vues HTML du système
- ----------------
- Feuille commune à toutes les vues HTML du système (Stéréotype d'abord ; Objet, PNJ, Règle, Table et la carte de l'Enfant suivront).
- Liée par views/partials/base.html. Les modules peuvent l'ajuster avec styles/custom.css (chargée après).
- Tous les choix visuels sont des jetons sur :root : un module restyle en redéfinissant ces jetons.
- Charte : orange #F28801 et jaune #FBB91E du livre de règles, noir, papier blanc.
- */
 :root {
   color-scheme: light;
   --tl-orange: #F28801;
   --tl-yellow: #FBB91E;
   --tl-ink: #000;
   --tl-text: #111;
-  --tl-root: #E0E4E8; /* sous la page : l'application peint la zone sous sa barre avec la couleur de <html> (gris en clair, noir en sombre) */
+  --tl-root: #E0E4E8;
   --tl-paper: #fff;
   --tl-muted: #777;
   --tl-rule: #ccc;
-  --tl-rail-width: 54px; /* = bande de la carte de l'Enfant */
-  --tl-rail-top: 300px; /* hauteur fixe de la zone haute de la bande (contient toujours le titre vertical : « STÉRÉOTYPE » mesure 155 px) */
+  --tl-rail-width: 54px;
+  --tl-rail-top: 300px;
   --tl-font-body: Arial, Helvetica, sans-serif;
   --tl-font-title: Impact, "Arial Black", sans-serif;
 }
@@ -25,22 +17,22 @@ html { margin: 0; background: var(--tl-root); }
 body { margin: 0; background: transparent; }
 body { font: 15px/1.4 var(--tl-font-body); color: var(--tl-text); }
 
-/* ---------- Page d'entité : bande verticale (marge du livre) + corps ---------- */
-/* Pas de min-height: 100vh : la zone sous la barre de l'application compte dans la hauteur de la fenêtre et faisait défiler même une fiche courte ; la page s'arrête à son contenu */
 .tl-entity { display: flex; background: var(--tl-paper); }
 .tl-rail { width: var(--tl-rail-width); flex: none; min-height: 380px; background: linear-gradient(var(--tl-orange) 0, var(--tl-orange) var(--tl-rail-top), var(--tl-yellow) var(--tl-rail-top));
   display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 14px 0; }
 .tl-rail span { writing-mode: vertical-rl; color: #fff; font: 900 22px var(--tl-font-title); letter-spacing: 5px; text-transform: uppercase; }
 .tl-rail img { width: 40px; filter: brightness(0) invert(1); opacity: .9; }
 .tl-body { padding: 24px 26px; flex: 1; min-width: 0; }
-.tl-fig { float: right; width: 150px; margin: 0 0 8px 12px; mix-blend-mode: multiply; }
+.tl-head { display: flex; gap: 14px; align-items: flex-start; margin: 0 0 12px; }
+.tl-head .tl-intro { flex: 1; min-width: 0; margin: 0; }
+.tl-fig { display: block; flex: none; width: min(150px, 33%); cursor: zoom-in; }
+.tl-fig.tl-float { float: right; margin: 0 0 8px 12px; }
+.tl-fig img { display: block; width: 100%; mix-blend-mode: multiply; }
 
-/* ---------- Titre, introduction ---------- */
 .tl-title { margin: 0 0 10px; font: 900 44px/1 var(--tl-font-title); text-transform: uppercase; color: var(--tl-ink); letter-spacing: 1px; }
 .tl-title::after { content: ""; display: block; width: 56px; height: 5px; background: var(--tl-orange); margin-top: 8px; }
 .tl-intro { font-style: italic; color: #222; margin: 0 0 12px; }
 
-/* ---------- Compétences clés : libellé, puis étiquettes noires sur une ligne ---------- */
 .tl-keys { margin: 14px 0 6px; overflow: hidden; }
 .tl-label { display: block; margin-bottom: 5px; font: 900 12px var(--tl-font-body); text-transform: uppercase; letter-spacing: .1em; color: var(--tl-orange); }
 .tl-tags { display: flex; gap: 5px; flex-wrap: wrap; }
@@ -49,7 +41,6 @@ a.tl-tag { text-decoration: none; }
 a.tl-tag:hover { background: var(--tl-orange); }
 .tl-tag::before { content: "★ "; color: var(--tl-yellow); }
 
-/* ---------- Rubriques : titre orange, consigne, liste à puces carrées orange ---------- */
 .tl-sec { margin: 16px 0 0; padding-top: 8px; border-top: 1px solid var(--tl-rule); }
 .tl-sec h2 { margin: 0; font: 900 12px var(--tl-font-body); text-transform: uppercase; letter-spacing: .1em; color: var(--tl-orange); }
 .tl-hint { margin: 0 0 3px; font-size: 13px; color: var(--tl-muted); }
@@ -60,14 +51,12 @@ a.tl-tag:hover { background: var(--tl-orange); }
 .tl-sec li::before, .tl-text li::before { content: ""; position: absolute; left: 0; top: 8px; width: 7px; height: 7px; background: var(--tl-orange); }
 .tl-alt { font-style: italic; color: #444; }
 
-/* ---------- Source (livre, page) ---------- */
 .tl-source { margin: 22px 0 0; font-size: 13px; font-style: italic; color: var(--tl-muted); text-align: right; clear: both; }
 
 @media (prefers-color-scheme: dark) { :root { --tl-root: #1c1c1e; } }
 .tl-source a { color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
 
 
-/* ---------- Règle ---------- */
 .tl-text { margin-top: 14px; }
 .tl-text p { margin: 0 0 .8em; }
 .tl-text strong { color: var(--tl-ink); }
@@ -76,13 +65,11 @@ a.tl-tag:hover { background: var(--tl-orange); }
 .tl-state + .tl-state::before { content: ", "; }
 .tl-state { display: inline; }
 
-/* ---------- Objet ---------- */
 .tl-bonus { display: flex; align-items: baseline; gap: 10px; margin: 14px 0 4px; }
 .tl-bonus b { font: 900 46px/1 var(--tl-font-title); color: var(--tl-ink); letter-spacing: 1px; }
 .tl-bonus b::before { content: "+"; color: var(--tl-orange); }
 .tl-bonus span { font: 900 12px var(--tl-font-body); text-transform: uppercase; letter-spacing: .1em; color: var(--tl-orange); }
 
-/* ---------- PNJ ---------- */
 .tl-npc .tl-keys { margin: 4px 0 0; }
 .tl-quote { font-style: italic; color: #222; margin: 12px 0 10px; padding-left: 12px; border-left: 4px solid var(--tl-orange); }
 .tl-special { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; padding: 4px 0; }
@@ -90,7 +77,6 @@ a.tl-tag:hover { background: var(--tl-orange); }
 .tl-special .lvl { background: var(--tl-ink); color: #fff; font: 900 12px var(--tl-font-body); padding: 2px 7px; }
 .tl-special .nt { color: var(--tl-muted); font-size: 13px; font-style: italic; }
 
-/* ---------- Table ---------- */
 .tl-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 a.tl-roll { flex: none; margin-top: 6px; background: var(--tl-orange); color: #fff; text-decoration: none; font: 900 12px var(--tl-font-body); text-transform: uppercase; letter-spacing: .06em; padding: 5px 11px; white-space: nowrap; }
 a.tl-roll:hover { background: var(--tl-ink); }
@@ -102,7 +88,6 @@ a.tl-roll:hover { background: var(--tl-ink); }
 .tl-tables td:first-child { width: 64px; font: 900 15px var(--tl-font-title); color: var(--tl-orange); letter-spacing: .5px; }
 .tl-tables a { color: inherit; }
 
-/* Texte d'une Règle : titres comme ceux des sections (PNJ, Stéréotype), listes serrées, tableaux comme ceux de la Table */
 .tl-text h1, .tl-text h2, .tl-text h3, .tl-text h4, .tl-text h5, .tl-text h6 { margin: 16px 0 3px; padding-top: 8px; border-top: 1px solid var(--tl-rule); font: 900 12px var(--tl-font-body); text-transform: uppercase; letter-spacing: .1em; color: var(--tl-orange); }
 .tl-text li > p { margin: 0; }
 .tl-text li { padding: 2px 0 2px 14px; }
@@ -112,21 +97,16 @@ a.tl-roll:hover { background: var(--tl-ink); }
 .tl-text tr:nth-child(even) td { background: rgba(0, 0, 0, .04); }
 .tl-text td:first-child { white-space: nowrap; width: 1%; font: 900 15px var(--tl-font-title); color: var(--tl-orange); letter-spacing: .5px; }
 
-/* ---------- Jets de dés dans les textes (liens /roll/…) ----------
-   XdX : étiquette noire avec un dé jaune, survol orange, lance des dés orange (le script de base.html ajoute l'étiquette [Dé]).
-   +X / -X : simple étiquette noire (comme le niveau d'un attribut spécial), sans dé, non cliquable. */
 a[href^="/roll/"] { display: inline-block; padding: 1px 7px; background: var(--tl-ink); color: #fff; text-decoration: none; font: 900 .8em var(--tl-font-body); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
 a[href^="/roll/"]::before { content: ""; display: inline-block; width: 1em; height: 1em; margin-right: .35em; vertical-align: -.15em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='20' height='20' rx='4' fill='%23FBB91E'/%3E%3Ccircle cx='8' cy='8' r='2' fill='%23111'/%3E%3Ccircle cx='16' cy='8' r='2' fill='%23111'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%23111'/%3E%3Ccircle cx='8' cy='16' r='2' fill='%23111'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23111'/%3E%3C/svg%3E") center / contain no-repeat; }
 a[href^="/roll/"]:hover { background: var(--tl-orange); }
 a.tl-mod, a[href^="/roll/%2B"], a[href^="/roll/-"] { pointer-events: none; cursor: default; text-transform: none; letter-spacing: 0; font-size: .85em; padding: 1px 7px; }
 a.tl-mod::before, a[href^="/roll/%2B"]::before, a[href^="/roll/-"]::before { content: none; display: none; }
 a.tl-mod:hover, a[href^="/roll/%2B"]:hover, a[href^="/roll/-"]:hover { background: var(--tl-ink); }
-/* dans un en-tête de tableau (fond noir) : simple lien blanc */
 .tl-tables th a[href^="/roll/"], .tl-text th a[href^="/roll/"] { padding: 0; background: none; color: #fff; }
 .tl-tables th a[href^="/roll/"]::before, .tl-text th a[href^="/roll/"]::before { content: none; display: none; }
 .tl-tables th a[href^="/roll/"]:hover, .tl-text th a[href^="/roll/"]:hover { background: none; color: var(--tl-yellow); }
 
-/* ---------- Carte de l'Enfant (views/kid.html) : gabarit des entités (rail, titre Impact, libellés orange, étiquettes), s'adapte à la largeur du volet ---------- */
 .tl-card { box-sizing: border-box; width: 100%; margin: 0; padding: 0; container-type: inline-size; background: var(--tl-paper); }
 .tl-card .tl-kid { display: flex; }
 .tl-card .tl-krail { width: 54px; flex: none; min-height: 380px; background: linear-gradient(var(--tl-orange) 0, var(--tl-orange) var(--tl-rail-top), var(--tl-yellow) var(--tl-rail-top)); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 14px 0; }
@@ -184,18 +164,23 @@ a.tl-open, .tl-card a.tl-open { flex: none; margin-top: 6px; background: var(--t
   .tl-card .tl-kat { grid-template-columns: 1fr 1fr; gap: 8px 14px; }
 }
 
-/* ---- Things from the Flood : bande latérale bleue (haut) et violette (bas), couleurs du livre VF (page imprimée 50 : #728DAB et #960848) ---- */
 .tl-tftf { --tl-orange: #960948; --tl-yellow: #728dab; }
 .tl-tftf .tl-rail { background: linear-gradient(#728dab 0, #728dab var(--tl-rail-top), #960948 var(--tl-rail-top)); }
 .tl-tftf .tl-krail { background: linear-gradient(#728dab 0, #728dab var(--tl-rail-top), #960948 var(--tl-rail-top)); }
 @container (max-width: 560px) { .tl-tftf .tl-krail { background: #728dab; } .tl-tftf .tl-krail img.tl-lk { width: 56px; } }
-/* logos : Riksenergi pour Tales from the Loop, Krafta pour Things from the Flood */
 .tl-lk { display: none; }
 .tl-tftf .tl-lr { display: none; }
 .tl-tftf .tl-lk { display: block; }
 .tl-tftf .tl-rail img.tl-lk { width: 46px; }
 .tl-tftf .tl-krail img.tl-lk { width: 44px; }
 
-/* ---- Table : style neutre commun à Tales from the Loop et Things from the Flood (taupe en haut, sable en bas, sans logo) ---- */
 .tl-neutral { --tl-orange: #6e6458; --tl-yellow: #cdbfa6; }
 .tl-neutral .tl-rail { justify-content: flex-start; }
+:is(.tl-text, .tl-list, .tl-intro, .tl-tables td) :is(a[href^="/npc/"], a[href^="/skill/"], a[href^="/attribute/"], a[href^="/condition/"], a[href^="/mechanic/"], a[href^="/other/"], a[href^="/rule/"], a[href^="/item/"], a[href^="/type/"], a[href^="/table/"], a[href^="/kid/"], a[href^="/teen/"]) { --tl-link: var(--tl-muted); display: inline-block; background: var(--tl-ink); color: #fff; font: 900 .72em var(--tl-font-body); text-transform: uppercase; letter-spacing: .04em; line-height: 1.3; padding: 2px 7px 2px 6px; border-left: 5px solid var(--tl-link); vertical-align: .08em; text-decoration: none; font-style: normal; }
+:is(.tl-text, .tl-list, .tl-intro, .tl-tables td) :is(a[href^="/npc/"], a[href^="/skill/"], a[href^="/attribute/"], a[href^="/condition/"], a[href^="/mechanic/"], a[href^="/other/"], a[href^="/rule/"], a[href^="/item/"], a[href^="/type/"], a[href^="/table/"], a[href^="/kid/"], a[href^="/teen/"]):hover { background: var(--tl-link); }
+:is(.tl-text, .tl-list, .tl-intro, .tl-tables td) :is(a[href^="/npc/"]) { --tl-link: #d0342c; }
+:is(.tl-text, .tl-list, .tl-intro, .tl-tables td) :is(a[href^="/skill/"], a[href^="/attribute/"], a[href^="/condition/"], a[href^="/mechanic/"], a[href^="/other/"], a[href^="/rule/"]) { --tl-link: #2b6f9e; }
+:is(.tl-text, .tl-list, .tl-intro, .tl-tables td) :is(a[href^="/item/"]) { --tl-link: #c08a00; }
+:is(.tl-text, .tl-list, .tl-intro, .tl-tables td) :is(a[href^="/type/"]) { --tl-link: var(--tl-orange); }
+:is(.tl-text, .tl-list, .tl-intro, .tl-tables td) :is(a[href^="/table/"]) { --tl-link: #4f7d2c; }
+:is(.tl-text, .tl-list, .tl-intro, .tl-tables td) :is(a[href^="/kid/"], a[href^="/teen/"]) { --tl-link: var(--tl-yellow); }
