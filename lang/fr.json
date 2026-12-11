@@ -173,6 +173,7 @@
   "Sheet.RdDiff": "Difficulté",
   "Sheet.RdGo": "Lancer {n}",
   "Sheet.RdObj": "Objet utilisé (facultatif)",
+  "Sheet.RdUse": "Usage",
   "Sheet.ReadOnly": "Cette session n'a pas le droit de modifier cet Enfant (invité en lecture seule dans le navigateur). Ouvrez la fiche dans l'application, ou connectez-vous avec le code MJ.",
   "Sheet.ReadOnlyTeen": "Cette session n'a pas le droit de modifier cet Ado (invité en lecture seule dans le navigateur). Ouvrez la fiche dans l'application, ou connectez-vous avec le code MJ.",
   "Sheet.Remove": "Retirer",

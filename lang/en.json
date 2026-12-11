@@ -173,6 +173,7 @@
   "Sheet.RdDiff": "Difficulty",
   "Sheet.RdGo": "Roll {n}",
   "Sheet.RdObj": "Item used (optional)",
+  "Sheet.RdUse": "Use",
   "Sheet.ReadOnly": "This session is not allowed to change this Kid (read-only guest in the browser). Open the sheet in the app, or sign in with the GM code.",
   "Sheet.ReadOnlyTeen": "This session is not allowed to change this Teen (read-only guest in the browser). Open the sheet in the app, or sign in with the GM code.",
   "Sheet.Remove": "Remove",

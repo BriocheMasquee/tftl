@@ -95,6 +95,7 @@ h2 .pen{margin-left:auto;color:#fff;opacity:.8}h2 .pen:hover{opacity:1;color:#ff
 #rd .rdd{display:flex;flex-direction:column;gap:6px}#rd .rdd button{display:flex;align-items:baseline;gap:10px;text-align:left;border:2px solid #111;background:#fff;padding:7px 10px;font:700 14px Arial,sans-serif;cursor:pointer;color:#111}#rd .rdd button small{font:400 12px Arial,sans-serif;color:#555}
 #rd .rdd button.on{background:#fdebd0;border-color:var(--or)}#rd .rdr button.on{background:var(--or);color:#fff}
 #rd .rdr{display:flex;gap:8px;flex-wrap:wrap}#rd .rdr button{border:2px solid #111;background:#fff;padding:5px 10px;font:700 13px Arial,sans-serif;cursor:pointer;color:#111}
+#fx .fxg{font:900 11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--or);margin:10px 0 4px}
 #rd .rda button{font:900 18px Arial,sans-serif;width:44px;height:38px;padding:0}
 #rd .rdt{display:flex;gap:10px;justify-content:flex-end;padding:6px 14px 14px}#rd .rdt button{font:700 14px Arial,sans-serif;background:#fff;border:1px solid var(--bord);padding:5px 20px;cursor:pointer;color:#111}#rd .rdt button.on{background:var(--or);color:#fff}#rd .rdt button:disabled{opacity:.35;cursor:not-allowed}
 #fx{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10;display:flex;align-items:flex-start;justify-content:center;padding-top:6vh}
@@ -320,7 +321,7 @@ button{font-family:inherit;color:#111}
 <p id="loading" data-t="Sheet.Loading"></p>
 <div id="lbx" hidden><img alt=""></div>
 <div id="dlg" hidden><div class="dlgbox"><p id="dlgmsg"></p><button type="button" id="dlgok" data-t="Sheet.Ok"></button></div></div>
-<div id="rd" hidden><div class="rdbox" role="dialog"><h3><span id="rdtt"></span><small id="rdsk"></small></h3><div class="rdb"><p id="rdpool" class="rdpool"></p><label id="rdl1"></label><div id="rddiff" class="rdd"></div><label id="rdl2"></label><div id="rdobj" class="rdr"></div><label id="rdl3"></label><div id="rdaid" class="rdr rda"></div></div><div class="rdt"><button type="button" id="rdcancel"></button><button type="button" id="rdgo" class="on"></button></div></div></div>
+<div id="rd" hidden><div class="rdbox" role="dialog"><h3><span id="rdtt"></span><small id="rdsk"></small></h3><div class="rdb"><p id="rdpool" class="rdpool"></p><label id="rdl0" hidden></label><div id="rduse" class="rdr" hidden></div><label id="rdl1"></label><div id="rddiff" class="rdd"></div><label id="rdl2"></label><div id="rdobj" class="rdr"></div><label id="rdl3"></label><div id="rdaid" class="rdr rda"></div></div><div class="rdt"><button type="button" id="rdcancel"></button><button type="button" id="rdgo" class="on"></button></div></div></div>
 <div id="fx" hidden><div class="fxbox" role="dialog"><h3><span id="fxtitle"></span><small id="fxsk"></small><span class="grp" id="fxleft"></span></h3><div class="fxbody"><p id="fxhint"></p><div id="fxlist"></div><div class="fxfree"><input type="text" id="fxfree" autocomplete="off"><button type="button" id="fxadd"></button></div></div><div class="fxbt"><button type="button" id="fxcancel"></button><button type="button" id="fxok" class="on"></button></div></div></div>
 <div id="pk" hidden><div class="pkbox" role="dialog"><h3 id="pktitle"></h3><div class="pkbody"><input type="text" id="pksearch" autocomplete="off"><div id="pklist"></div></div><div class="pkbt"><button type="button" id="pkcancel"></button><button type="button" id="pkclear" hidden></button><button type="button" id="pkok" class="on"></button></div></div></div>
 <div id="wz" hidden><div class="wzbox" role="dialog"><div class="wzrail"><b id="wztitle"></b><small id="wzfrac"></small></div><div class="wzmain"><div class="wzp"><i id="wzbar"></i></div><div class="wzsub" id="wzstep"></div><div class="wzb" id="wzbody"></div><div class="wzf"><button type="button" id="wzcancel" class="sp"></button><button type="button" id="wzprev"></button><button type="button" id="wznext" class="on"></button></div></div></div></div>
@@ -513,11 +514,11 @@ button{font-family:inherit;color:#111}
   }
   async function startRoll(attr, skill, o) {
     o = o || {}
-    const name = skill ? t('Skill.' + cap(skill)) : t('Attribute.' + cap(attr)) + ' (' + t('Sheet.AttrOnly') + ')'
+    const name = (skill ? t('Skill.' + cap(skill)) : t('Attribute.' + cap(attr)) + ' (' + t('Sheet.AttrOnly') + ')') + (o.use ? ' · ' + o.use : '')
     const ob = o.obj || null, pen = penalty()
     const { n, detail } = breakdown(attr, skill, ob, o.aid || 0)
     selObj = null; forcing = false
-    J = { skill, pen0: pen, req: o.req || 1, fxdone: null, name, n, detail, obj: ob ? ob.name + ' +' + ob.bonus : '', dice: [], old: [], notes: [], auto: isBroken(), forced: false, chanced: false, pride: false, busy: false }
+    J = { skill, use: o.use || null, pen0: pen, req: o.req || 1, fxdone: null, name, n, detail, obj: ob ? ob.name + ' +' + ob.bonus : '', dice: [], old: [], notes: [], auto: isBroken(), forced: false, chanced: false, pride: false, busy: false }
     if (J.auto || n < 1) { renderJet(); render(); return }
     J.busy = true; renderJet()
     try {
@@ -542,44 +543,50 @@ button{font-family:inherit;color:#111}
   function askRoll(attr, skill) {
     if (isBroken()) { startRoll(attr, skill); return }
     const ov = $('rd'), name = skill ? t('Skill.' + cap(skill)) : t('Attribute.' + cap(attr)) + ' (' + t('Sheet.AttrOnly') + ')'
-    const objs = objList(); let req = 1, ok = null, aid = 0
+    const objs = objList(); let req = 1, ok = null, aid = 0, use = null, uses = []
+    const tok = askRoll.tok = (askRoll.tok || 0) + 1
     $('rdtt').textContent = t('Sheet.Jet'); $('rdsk').textContent = name; $('rdcancel').textContent = t('Sheet.Cancel')
-    $('rdl1').textContent = t('Sheet.RdDiff'); $('rdl2').textContent = t('Sheet.RdObj'); $('rdl3').textContent = t('Sheet.RdAid')
+    $('rdl0').textContent = t('Sheet.RdUse'); $('rdl1').textContent = t('Sheet.RdDiff'); $('rdl2').textContent = t('Sheet.RdObj'); $('rdl3').textContent = t('Sheet.RdAid')
     const draw = () => {
       const ob = objs.find((x) => x.k === ok) || null, r = breakdown(attr, skill, ob, aid)
       $('rdpool').innerHTML = `<b>${esc(diceWord(r.n))}</b> <small>(${esc(r.detail)})</small>`
+      $('rdl0').hidden = $('rduse').hidden = !uses.length
+      $('rduse').innerHTML = uses.map((u) => `<button type="button" data-ru="${esc(u)}" class="${use === u ? 'on' : ''}">${esc(u)}</button>`).join('')
       $('rddiff').innerHTML = [1, 2, 3].map((k) => `<button type="button" data-rq="${k}" class="${req === k ? 'on' : ''}"><span>${esc(t('Sheet.Diff' + k))}</span><small>${esc(k === 1 ? t('Sheet.Req1') : tf('Sheet.ReqN', { n: k }))}</small></button>`).join('')
       $('rdobj').innerHTML = [{ k: null, name: t('Sheet.None') }].concat(objs).map((x) => `<button type="button" data-ro="${x.k === null ? '' : esc(x.k)}" class="${ok === x.k ? 'on' : ''}">${esc(x.name)}${x.bonus ? ' +' + x.bonus : ''}</button>`).join('')
       $('rdaid').innerHTML = [0, 1, 2, 3].map((k) => `<button type="button" data-ra="${k}" class="${aid === k ? 'on' : ''}">${k ? '+' + k : '0'}</button>`).join('')
       $('rdgo').textContent = tf('Sheet.RdGo', { n: diceWord(r.n) }); $('rdgo').disabled = r.n < 1
     }
-    const done = (go) => { ov.hidden = true; ov.onkeydown = null; if (go) startRoll(attr, skill, { req, obj: objs.find((x) => x.k === ok) || null, aid }) }
+    const done = (go) => { ov.hidden = true; ov.onkeydown = null; if (go) startRoll(attr, skill, { req, obj: objs.find((x) => x.k === ok) || null, aid, use }) }
     ov.onclick = (e) => {
       if (e.target === ov) { done(false); return }
       const b = e.target.closest('button'); if (!b) return
       if (b.dataset.rq) req = Number(b.dataset.rq)
       else if (b.dataset.ro !== undefined) ok = b.dataset.ro === '' ? null : b.dataset.ro
       else if (b.dataset.ra) aid = Number(b.dataset.ra)
+      else if (b.dataset.ru !== undefined) use = b.dataset.ru
       draw()
     }
     $('rdcancel').onclick = () => done(false)
     $('rdgo').onclick = () => done(true)
     ov.onkeydown = (e) => { if (e.key === 'Escape') done(false); else if (e.key === 'Enter' && !$('rdgo').disabled) { e.preventDefault(); done(true) } }
     draw(); ov.hidden = false; $('rdgo').focus()
+    if (skill) skillEffects(skill).then((gs) => { const tt = gs.filter((x) => x.title).map((x) => x.title); if (tt.length > 1 && askRoll.tok === tok && !ov.hidden) { uses = tt; use = tt[0]; draw() } })
   }
+  const fxGroups = (v) => { const gs = []; let cur = null; wzLines(v).forEach((l) => { const m = l.match(/^#+\s*(.*)$/); if (m) { cur = { title: m[1].trim(), items: [] }; gs.push(cur) } else { if (!cur) { cur = { title: '', items: [] }; gs.push(cur) } cur.items.push(l) } }); return gs }
   async function skillEffects(skill) {
     try {
       const r = await EP.query({ entity: 'Rule', search: t('Skill.' + cap(skill)), limit: 20, keys: ['data.ruleset', 'data.effects'] })
       const ents = (r.entries || []).filter(sameSet)
       const e = ents.find((x) => String(x.name).toLowerCase() === t('Skill.' + cap(skill)).toLowerCase() && (!x.type || x.type === 'skill')) || ents[0]
-      return e ? wzLines(e.data && e.data.effects) : []
+      return e ? fxGroups(e.data && e.data.effects) : []
     } catch (err) { return [] }
   }
   function chooseEffects() {
     const succ = sixes() + (J.pride ? 1 : 0) + (J.scar || 0), N = Math.max(0, succ - (J.req || 1))
     if (!N || !J.skill) return
     const ov = $('fx'), list = $('fxlist'), counts = new Map(), free = []
-    let effs = []
+    let effs = [], heads = {}
     $('fxtitle').textContent = N === 1 ? t('Sheet.FxChoose1') : tf('Sheet.FxChooseN', { n: N })
     $('fxsk').textContent = J.name; $('fxhint').textContent = t('Sheet.FxHint')
     $('fxfree').placeholder = t('Sheet.FxFreePh'); $('fxadd').textContent = t('Sheet.Add')
@@ -587,7 +594,7 @@ button{font-family:inherit;color:#111}
     const used = () => [...counts.values()].reduce((a, b) => a + b, 0) + free.length
     const draw = () => {
       const u = used()
-      list.innerHTML = effs.map((x, i) => `<div class="fxe${counts.get(i) ? ' on' : ''}"><span>${esc(x)}</span><span class="q"><button type="button" data-m="${i}"${counts.get(i) ? '' : ' disabled'}>−</button><b>${counts.get(i) || 0}</b><button type="button" data-p="${i}"${u >= N ? ' disabled' : ''}>+</button></span></div>`).join('')
+      list.innerHTML = effs.map((x, i) => (heads[i] ? `<div class="fxg">${esc(heads[i])}</div>` : '') + `<div class="fxe${counts.get(i) ? ' on' : ''}"><span>${esc(x)}</span><span class="q"><button type="button" data-m="${i}"${counts.get(i) ? '' : ' disabled'}>−</button><b>${counts.get(i) || 0}</b><button type="button" data-p="${i}"${u >= N ? ' disabled' : ''}>+</button></span></div>`).join('')
         + free.map((x, i) => `<div class="fxe on"><span>${esc(x)}</span><span class="q"><button type="button" data-f="${i}">×</button></span></div>`).join('')
       $('fxleft').textContent = tf('Sheet.FxLeft', { n: N - u, total: N })
       $('fxok').disabled = u !== N; $('fxadd').disabled = u >= N || !$('fxfree').value.trim()
@@ -610,7 +617,12 @@ button{font-family:inherit;color:#111}
     ov.onclick = (e) => { if (e.target === ov) done(null) }
     list.innerHTML = `<p>${esc(t('Sheet.Loading'))}</p>`
     ov.hidden = false; draw()
-    skillEffects(J.skill).then((l) => { effs = l; draw() })
+    skillEffects(J.skill).then((gs) => {
+      const sel = J.use ? gs.filter((x) => x.title === J.use) : [], show = sel.length ? sel : gs
+      effs = []; heads = {}
+      show.forEach((x) => { if (x.title && show.length > 1) heads[effs.length] = x.title; x.items.forEach((y) => effs.push(y)) })
+      draw()
+    })
   }
   function renderJet() {
     if (!jetRestored && hero.hasState !== false) {
@@ -791,7 +803,7 @@ button{font-family:inherit;color:#111}
     { k: 'text', f: 'appearance', lab: 'Common.Description', rows: 5 },
     { k: 'text', f: 'song', lab: 'Kid.FavoriteSong', line: true }
   ]
-  const wzLines = (v) => String(v || '').split(/\r?\n/).map((s) => s.replace(/^\s*[*•■\-–]+\s*/, '').trim()).filter(Boolean)
+  const wzLines = (v) => String(v || '').split(/\r?\n/).map((s) => s.replace(/^\s*[*•■\-–]+\s*/, '').replace(/\[([^\]]*)\]\([^)\s]*\)/g, '$1').trim()).filter(Boolean)
   const wzSt = () => (W.mode === 'bilan' ? [{ k: 'b1' }, { k: 'b2' }, { k: 'b3' }, { k: 'b4' }, { k: 'b5' }] : W.mode === 'reset' ? [{ k: 'reset' }] : WZ_STEPS)
   let W = null
   const wzCap = (sk) => (W.keySk.includes(sk) ? 3 : 1)

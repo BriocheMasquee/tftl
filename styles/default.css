@@ -23,7 +23,11 @@ body { font: 15px/1.4 var(--tl-font-body); color: var(--tl-text); }
 .tl-rail span { writing-mode: vertical-rl; color: #fff; font: 900 22px var(--tl-font-title); letter-spacing: 5px; text-transform: uppercase; }
 .tl-rail img { width: 40px; filter: brightness(0) invert(1); opacity: .9; }
 .tl-body { padding: 24px 26px; flex: 1; min-width: 0; }
-.tl-fig { float: right; width: 150px; margin: 0 0 8px 12px; mix-blend-mode: multiply; }
+.tl-head { display: flex; gap: 14px; align-items: flex-start; margin: 0 0 12px; }
+.tl-head .tl-intro { flex: 1; min-width: 0; margin: 0; }
+.tl-fig { display: block; flex: none; width: min(150px, 33%); cursor: zoom-in; }
+.tl-fig.tl-float { float: right; margin: 0 0 8px 12px; }
+.tl-fig img { display: block; width: 100%; mix-blend-mode: multiply; }
 
 .tl-title { margin: 0 0 10px; font: 900 44px/1 var(--tl-font-title); text-transform: uppercase; color: var(--tl-ink); letter-spacing: 1px; }
 .tl-title::after { content: ""; display: block; width: 56px; height: 5px; background: var(--tl-orange); margin-top: 8px; }
@@ -172,3 +176,11 @@ a.tl-open, .tl-card a.tl-open { flex: none; margin-top: 6px; background: var(--t
 
 .tl-neutral { --tl-orange: #6e6458; --tl-yellow: #cdbfa6; }
 .tl-neutral .tl-rail { justify-content: flex-start; }
+:is(.tl-text, .tl-list, .tl-intro, .tl-tables td) :is(a[href^="/npc/"], a[href^="/skill/"], a[href^="/attribute/"], a[href^="/condition/"], a[href^="/mechanic/"], a[href^="/other/"], a[href^="/rule/"], a[href^="/item/"], a[href^="/type/"], a[href^="/table/"], a[href^="/kid/"], a[href^="/teen/"]) { --tl-link: var(--tl-muted); display: inline-block; background: var(--tl-ink); color: #fff; font: 900 .72em var(--tl-font-body); text-transform: uppercase; letter-spacing: .04em; line-height: 1.3; padding: 2px 7px 2px 6px; border-left: 5px solid var(--tl-link); vertical-align: .08em; text-decoration: none; font-style: normal; }
+:is(.tl-text, .tl-list, .tl-intro, .tl-tables td) :is(a[href^="/npc/"], a[href^="/skill/"], a[href^="/attribute/"], a[href^="/condition/"], a[href^="/mechanic/"], a[href^="/other/"], a[href^="/rule/"], a[href^="/item/"], a[href^="/type/"], a[href^="/table/"], a[href^="/kid/"], a[href^="/teen/"]):hover { background: var(--tl-link); }
+:is(.tl-text, .tl-list, .tl-intro, .tl-tables td) :is(a[href^="/npc/"]) { --tl-link: #d0342c; }
+:is(.tl-text, .tl-list, .tl-intro, .tl-tables td) :is(a[href^="/skill/"], a[href^="/attribute/"], a[href^="/condition/"], a[href^="/mechanic/"], a[href^="/other/"], a[href^="/rule/"]) { --tl-link: #2b6f9e; }
+:is(.tl-text, .tl-list, .tl-intro, .tl-tables td) :is(a[href^="/item/"]) { --tl-link: #c08a00; }
+:is(.tl-text, .tl-list, .tl-intro, .tl-tables td) :is(a[href^="/type/"]) { --tl-link: var(--tl-orange); }
+:is(.tl-text, .tl-list, .tl-intro, .tl-tables td) :is(a[href^="/table/"]) { --tl-link: #4f7d2c; }
+:is(.tl-text, .tl-list, .tl-intro, .tl-tables td) :is(a[href^="/kid/"], a[href^="/teen/"]) { --tl-link: var(--tl-yellow); }
